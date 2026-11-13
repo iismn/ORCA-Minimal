@@ -1,2 +1,93 @@
 # OpenGPT
-Personallized OpenCode 
+
+개인용 OpenCode 수정 모음입니다. Windows용 OpenCode 2.2.7의 한국어 번역과 모델 선택 목록을 정리합니다.
+
+## 한국어 번역
+
+앱·공통 UI·기본 확장 기능 15개의 번역 키 2,134개를 확인했습니다. 누락된 한국어 852개를 추가하고 기존 번역 166개를 수정했습니다. 제품명, 명령어, URL 예시와 기술 약어는 필요한 경우 원문을 유지합니다.
+
+| 기존 표현 | 수정한 표현 |
+| --- | --- |
+| 어느 | 자동 선택 |
+| 할 수 있게 하다 | 사용 |
+| 검색을 사용하지 마세요 | 검색 사용 안 함 |
+| 일하고 있는 | 작업 중 |
+| 껍데기 | 셸 명령 |
+| 관습 | 사용자 지정 |
+| 고급의 | 고급 설정 |
+| 에 대한 | OpenCode 정보 |
+| 출구 | 셸 모드 종료 |
+| 1 웹 검색 사용됨 | 웹 검색 1회 사용 |
+| Favorites | 즐겨찾기 |
+
+검색 설정, 모델 메뉴, 작업 상태, 타임라인, 알림, 파일·브라우저·터미널·MCP 화면, Office 미리보기, 기기 연결, 업데이트 화면을 포함합니다. 모델이 생성하는 답변이나 외부 웹사이트의 본문은 번역 대상이 아닙니다.
+
+## 적용
+
+Node.js 22.18 이상이 필요합니다. 이 패치는 **Windows x64 OpenCode 2.2.7의 검증된 빌드**에만 적용됩니다. 다른 버전이나 다른 빌드를 발견하면 덮어쓰지 않고 중단합니다.
+
+```powershell
+npm ci --ignore-scripts
+npm run check -- --install-root D:\Workspace\LLM\OpenCode
+```
+
+OpenCode를 종료한 뒤 적용합니다. 실행 중인 앱이나 진행 중인 세션을 강제로 종료하지 않습니다.
+
+```powershell
+npm run apply -- --install-root D:\Workspace\LLM\OpenCode
+```
+
+다음 파일은 설치 폴더 아래에만 생성되며 저장소에 포함하지 않습니다.
+
+- 원본: `customizations/korean-ui/backups/app.original-2.2.7.asar`
+- 수정본: `customizations/korean-ui/build/app.asar`
+- 검증 결과: `customizations/korean-ui/verification.json`
+- 항목별 수정 내역: `customizations/korean-ui/changes.json`
+
+원본 복구:
+
+```powershell
+npm run restore -- --install-root D:\Workspace\LLM\OpenCode
+```
+
+업데이트로 앱 파일이 교체되면 패치도 사라질 수 있습니다. 새 버전에는 그대로 적용하지 말고 대상 빌드와 번역 키를 다시 확인해야 합니다. 서명 검사나 앱의 보안 설정을 해제하는 기능은 포함하지 않습니다.
+
+## 검증 방식
+
+- 기본 번역 키의 한국어 누락과 `{{count}}` 같은 자리표시자를 검사합니다.
+- 생성한 JavaScript 문법과 번역 모듈의 내보내기를 검사합니다.
+- 기본 확장 기능의 한국어 보완은 영어 사전의 전체 내용이 일치하는 경우에만 적용합니다. 다른 언어와 사용자 플러그인의 번역 동작도 확인합니다.
+- 다시 만든 ASAR의 파일 11,822개를 원본과 비교합니다. 수정 대상 25개 외의 11,797개는 내용이 동일해야 합니다. 압축 해제 여부, 실행 속성 및 파일별 무결성 해시도 확인합니다.
+- 원본을 먼저 백업하고, 설치 중 검증이 실패하면 백업을 복원합니다.
+
+## 모델 목록 정리
+
+`plugins/model-categories`는 기존 인증 플러그인에 추가하는 작은 로컬 플러그인입니다.
+
+- ChatGPT, Google, 로컬 Qwen의 공급자 표시 이름을 구분합니다.
+- Google 모델의 Low·Medium·High·XHigh 중복 행을 모델별 한 줄과 기본 옵션 메뉴로 합칩니다.
+- 선택한 단계는 실제 해당 단계의 원본 모델 ID로 연결합니다.
+- 예전 모델 ID가 저장된 세션은 다음 메시지를 보낼 때 해당 단계가 보존되는 새 선택값으로 전환합니다.
+- 계정이나 모델 이용 권한을 추가하지 않습니다. 사용 가능한 모델과 단계는 기존 공급자의 목록을 따릅니다.
+
+OpenCode의 기존 `plugins` 배열에 이 폴더의 `file:///` 경로를 추가합니다. 예:
+
+```json
+"file:///D:/Workspace/LLM/OpenGPT/plugins/model-categories"
+```
+
+기존 `plugins` 배열과 공급자 설정은 유지하세요. 자세한 내용은 [모델 목록 플러그인](plugins/model-categories/README.md)을 확인하세요.
+
+## 공개 범위
+
+이 저장소에는 수정 소스, 번역문과 적용 방법만 포함합니다. API 키, OAuth 토큰, 로그인 계정 파일, 인증 DB, 대화·체크포인트 기록, 실제 사용자 설정, 모델 파일, 앱 실행 파일과 ASAR 백업은 포함하지 않습니다. 공개 가능한 파일 경로를 허용 목록으로 제한하고 일반적인 인증 정보 패턴을 검사합니다.
+
+```powershell
+npm run check:public
+```
+
+번역 검사는 설치된 원본 앱의 사전을 사용하므로 OpenCode 설치가 필요합니다. `check:public`은 Git에 추가된 공개 소스만 검사합니다.
+
+## 출처
+
+OpenCode는 [anomalyco/opencode](https://github.com/anomalyco/opencode)의 MIT 라이선스 소프트웨어입니다. 원본 라이선스와 출처는 [NOTICE](NOTICE)에 포함되어 있습니다. 이 저장소는 별도 배포되는 로컬 수정 모음이며 OpenCode의 공식 배포판이 아닙니다.
