@@ -78,6 +78,20 @@ OpenCode의 기존 `plugins` 배열에 이 폴더의 `file:///` 경로를 추가
 
 기존 `plugins` 배열과 공급자 설정은 유지하세요. 자세한 내용은 [모델 목록 플러그인](plugins/model-categories/README.md)을 확인하세요.
 
+## 로컬 Qwen 이름과 추론 단계
+
+기존 Strata 연결이 있다면 다음 명령으로 표시 이름을 **Qwen 3.8 FLN**으로 바꾸고 추론 옵션을 추가합니다. 실제 모델 ID와 인증·주소 설정은 유지합니다.
+
+```powershell
+node scripts/configure-qwen.mjs --install-root D:\Workspace\LLM\OpenCode
+```
+
+OpenCode 설정을 다시 불러오면 모델 옵션 메뉴에서 `None`(끔), `Low`(낮음), `Medium`(보통), `High`(높음)를 선택할 수 있습니다. 기존 연결의 기본값은 계속 추론 끔이며, 각 옵션은 `reasoning_effort`와 `enable_thinking`을 함께 지정합니다. Strata의 `reasoning_content`를 추론 과정으로 읽도록 설정하고, 추론과 답변을 함께 담을 수 있도록 출력 상한을 8,192토큰으로 설정합니다. 컨텍스트 한도는 변경하지 않습니다.
+
+이 단계들은 모델의 추론 지시 수준이며 고정 토큰 수나 일정한 응답 시간을 의미하지 않습니다. 간단한 질문에서는 High도 짧게 답할 수 있습니다. 네 단계의 실제 전송 값과 응답을 확인했고, Low·Medium·High에서는 추론 과정이 저장되는 것도 확인했습니다.
+
+원래 설정은 설치 폴더의 `config/opencode/backups`에 보관합니다. 이 백업과 실제 사용자 설정은 Git에 추가하지 마세요. 공개 예제인 `examples/strata-qwen.json`에는 이름·추론 옵션만 있으며 API 키나 로그인 정보는 없습니다.
+
 ## 공개 범위
 
 이 저장소에는 수정 소스, 번역문과 적용 방법만 포함합니다. API 키, OAuth 토큰, 로그인 계정 파일, 인증 DB, 대화·체크포인트 기록, 실제 사용자 설정, 모델 파일, 앱 실행 파일과 ASAR 백업은 포함하지 않습니다. 공개 가능한 파일 경로를 허용 목록으로 제한하고 일반적인 인증 정보 패턴을 검사합니다.

@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 const git = process.env.OPENGPT_GIT || 'git';
 const files = execFileSync(git, ['ls-files', '-z'], { encoding: 'utf8', windowsHide: true }).split('\0').filter(Boolean);
-const permitted = /^(?:README\.md|LICENSE|NOTICE|\.gitignore|package(?:-lock)?\.json|scripts\/[a-z-]+\.mjs|translations\/[a-z0-9-]+\.json|plugins\/model-categories\/(?:index\.js|package\.json|README\.md))$/;
+const permitted = /^(?:README\.md|LICENSE|NOTICE|\.gitignore|package(?:-lock)?\.json|scripts\/[a-z-]+\.mjs|examples\/strata-qwen\.json|translations\/[a-z0-9-]+\.json|plugins\/model-categories\/(?:index\.js|package\.json|README\.md))$/;
 const patterns = [
   /-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----/,
   /\b(?:ghp_|gho_|ghu_|ghs_|github_pat_)[A-Za-z0-9_]{20,}/,

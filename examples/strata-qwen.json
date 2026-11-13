@@ -1,0 +1,40 @@
+{
+  "name": "Qwen 3.8 FLN",
+  "limit": { "output": 8192 },
+  "capabilities": {
+    "reasoning": { "supported": true }
+  },
+  "compatibility": {
+    "reasoningField": "reasoning_content"
+  },
+  "variants": [
+    {
+      "id": "none",
+      "body": {
+        "reasoning_effort": "none",
+        "chat_template_kwargs": { "enable_thinking": false }
+      }
+    },
+    {
+      "id": "low",
+      "body": {
+        "reasoning_effort": "low",
+        "chat_template_kwargs": { "enable_thinking": true }
+      }
+    },
+    {
+      "id": "medium",
+      "body": {
+        "reasoning_effort": "medium",
+        "chat_template_kwargs": { "enable_thinking": true }
+      }
+    },
+    {
+      "id": "high",
+      "body": {
+        "reasoning_effort": "high",
+        "chat_template_kwargs": { "enable_thinking": true }
+      }
+    }
+  ]
+}
