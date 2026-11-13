@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import path from 'node:path';
+const argv = process.argv.slice(2);
+const i = argv.indexOf('--strata-root');
+const root = path.resolve(i >= 0 ? argv[i + 1] : 'D:/Workspace/LLM/OllamaLLM');
+const file = path.join(root, 'data', 'install', 'strata-iq2_xs.json');
+const original = fs.readFileSync(file, 'utf8');
+const config = JSON.parse(original);
+Object.assign(config, { reasoning_loop_recovery: 'recover', reasoning_close_retry: true, answer_room: true });
+fs.writeFileSync(file + '.before-recovery-' + Date.now(), original, { flag: 'wx' });
+fs.writeFileSync(file, JSON.stringify(config, null, 2) + '\n');
+console.log('Strata 복구 옵션 설정 완료. OllamaLLM 컨테이너를 다시 시작하면 적용됩니다.');

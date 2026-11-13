@@ -1,17 +1,23 @@
 {
   "name": "opengpt-local-customizations",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Korean UI corrections and grouped model selection for a local OpenCode installation",
   "license": "MIT",
-  "engines": { "node": ">=22.18.0" },
+  "engines": {
+    "node": ">=22.18.0"
+  },
   "scripts": {
     "check": "node --disable-warning=ExperimentalWarning scripts/patch-korean.mjs --check",
     "build": "node --disable-warning=ExperimentalWarning scripts/patch-korean.mjs --build",
     "apply": "node --disable-warning=ExperimentalWarning scripts/patch-korean.mjs --apply",
     "restore": "node --disable-warning=ExperimentalWarning scripts/patch-korean.mjs --restore",
-    "check:public": "node scripts/check-public.mjs"
+    "check:public": "node scripts/check-public.mjs",
+    "test": "node --test plugins/local-chat/helpers.test.js plugins/local-chat/index.test.js",
+    "configure:chat": "node scripts/configure-local-chat.mjs"
   },
-  "dependencies": { "@electron/asar": "3.4.1" }
+  "dependencies": {
+    "@electron/asar": "3.4.1"
+  }
 }
