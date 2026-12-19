@@ -1,6 +1,6 @@
 # Orca desktop customizations
 
-This patch applies the customized Orca UI to upstream Orca v1.4.314. It includes the black and white themes, the unified model picker and provider icons, the remaining-quota display, sidebar fold fixes, and five transparent 3D Orca Bots avatars.
+This patch applies the customized Orca UI to upstream Orca v1.4.314. It includes the black and white themes, the unified model picker and provider icons, the remaining-quota display, sidebar fold fixes, and five transparent 3D Orca Bots avatars. New bots start with a random 3D avatar, and a picture you pick takes precedence.
 
 Run these commands from a clean directory on macOS, Linux, or Git Bash.
 
