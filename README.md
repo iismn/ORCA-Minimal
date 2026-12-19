@@ -1,15 +1,15 @@
-# Orca desktop customizations
+# ORCA-Minimal
 
-This patch applies the customized Orca UI to upstream Orca v1.4.314. It includes the black and white themes, the unified model picker and provider icons, the remaining-quota display, sidebar fold fixes, and five transparent 3D Orca Bots avatars. New bots start with a random 3D avatar, and a picture you pick takes precedence.
+Orca v1.4.314에 적용하는 데스크톱 UI 패치입니다.
 
-Run these commands from a clean directory on macOS, Linux, or Git Bash.
+## 패치 적용
 
 ```sh
 git clone --depth 1 --branch v1.4.314 https://github.com/stablyai/orca.git orca
-git clone --depth 1 --branch codex/orca-custom https://github.com/iismn/OpenGPT.git orca-customizations
+git clone --depth 1 --branch codex/orca-custom https://github.com/iismn/OpenGPT.git orca-minimal
 cd orca
-git apply --check ../orca-customizations/orca-custom.patch
-git apply ../orca-customizations/orca-custom.patch
+git apply --check ../orca-minimal/orca-custom.patch
+git apply ../orca-minimal/orca-custom.patch
 ```
 
-See the [Orca v1.4.314 source](https://github.com/stablyai/orca/tree/v1.4.314) for build instructions and licensing.
+[빌드 안내](https://github.com/stablyai/orca/blob/v1.4.314/.github/CONTRIBUTING.md) · [라이선스](./LICENSE)
