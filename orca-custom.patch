@@ -1001,22 +1001,22 @@ index 79a0b7644f5704cfcf9d303996d8655ea6cd708e..4330aa6cb5ab2b938724b1fb2878ad50
 +  <path fill="#effaf6" fill-rule="evenodd" d="M5 25c4 0 8 2 12 6 4-7 11-12 19-14l3-10c4 1 7 5 7 10 8 1 14 6 15 13 1 8-8 13-18 13-7 0-14-2-19-5-4 3-10 4-16 3l5-6c-4-3-7-7-8-10Zm49 1c-3-2-6-2-8 0-2 2-1 4 1 4 3 1 6-1 7-4Z"/>
  </svg>
 diff --git a/src/renderer/src/App.tsx b/src/renderer/src/App.tsx
-index acee9c34225919a2f6a6028cff778ee762251bda..5e700a0e5698fe5ba6a0f313fa11c29c3addc7ae 100644
+index 16b9d79576305ca206001e844c8f678356473a9b..6f43e1fb779376cd64ec654a809c235708364b3d 100644
 --- a/src/renderer/src/App.tsx
 +++ b/src/renderer/src/App.tsx
-@@ -49,6 +49,7 @@ import { installActiveWorktreeRemovalSuccessor } from './lib/workspace/activatio
+@@ -54,6 +54,7 @@ import { installActiveWorktreeRemovalSuccessor } from './lib/workspace/activatio
  import { isManagedAuthBlocked } from '../../shared/orca-profiles/orca-managed-auth-gate'
  import { ManagedSignInGate } from './components/orca-profiles/ManagedSignInGate'
  import { useAppStore } from './store'
 +import './app-shell/appearance/glass-window-theme.css'
  
- // Only the macOS desktop app has a Dock badge.
- const showsDockBadge = isMac && !isWebClientLocation()
+ // Local browser pages and the Space window have no event source on paired web clients.
+ const desktop = !isWebClientLocation()
 diff --git a/src/renderer/src/app-shell/AppWorkspaceShell.tsx b/src/renderer/src/app-shell/AppWorkspaceShell.tsx
-index cc2aa7aab8838f2e45888bc5b768a3517f187fec..2ea85db3f87699b5cce85b7630d2764514b306e5 100644
+index 4550a56f5f68268d9a0336630e83ac9fab3853c3..d3b5304ada7c715aca92b10c21bd889557bdbc04 100644
 --- a/src/renderer/src/app-shell/AppWorkspaceShell.tsx
 +++ b/src/renderer/src/app-shell/AppWorkspaceShell.tsx
-@@ -22,6 +22,7 @@ import { RightSidebarToggle } from './chrome/RightSidebarToggle'
+@@ -25,6 +25,7 @@ import { RightSidebarToggle } from './chrome/RightSidebarToggle'
  import { TitlebarMainStrip } from './chrome/TitlebarMainStrip'
  import type { AppChromeLayout } from './chrome/use-app-chrome-layout'
  import type { FloatingWorkspacePanelState } from '../components/floating-terminal/workspace/use-floating-workspace-panel'
@@ -40479,10 +40479,10 @@ HcmV?d00001
 
 diff --git a/src/renderer/src/app-shell/appearance/glass-window-theme.css b/src/renderer/src/app-shell/appearance/glass-window-theme.css
 new file mode 100644
-index 0000000000000000000000000000000000000000..46ede6a3faa1cc3528481ed7281cb3ebe419c218
+index 0000000000000000000000000000000000000000..99422465c74d7f7cdb0205b6b3fdc4a6bd0d1cd5
 --- /dev/null
 +++ b/src/renderer/src/app-shell/appearance/glass-window-theme.css
-@@ -0,0 +1,547 @@
+@@ -0,0 +1,734 @@
 +@font-face {
 +  font-family: 'Pretendard Variable';
 +  font-style: normal;
@@ -40651,12 +40651,7 @@ index 0000000000000000000000000000000000000000..46ede6a3faa1cc3528481ed7281cb3eb
 +      background-color: var(--background);
 +    }
 +
-+    #root
-+      :is(
-+        .app-layout,
-+        .settings-view-shell,
-+        [data-tab-group-body-id]:has([data-native-chat-root])
-+      ) {
++    #root :is(.app-layout, .settings-view-shell, [data-tab-group-body-id]) {
 +      background-color: transparent;
 +    }
 +
@@ -40719,8 +40714,8 @@ index 0000000000000000000000000000000000000000..46ede6a3faa1cc3528481ed7281cb3eb
 +
 +      &
 +        :is(
-+          [data-app-left-column]:has([data-sidebar-content-shell]),
-+          .bg-sidebar:has([data-right-sidebar-panel]),
++          [data-app-left-column],
++          [data-orca-sidebar-width='right'],
 +          [data-orca-caption-lane],
 +          [data-workspace-context-bar],
 +          [data-tab-group-strip-id],
@@ -40728,9 +40723,7 @@ index 0000000000000000000000000000000000000000..46ede6a3faa1cc3528481ed7281cb3eb
 +          [data-orca-status-bar],
 +          [data-orca-settings-page-title],
 +          .titlebar,
-+          .titlebar-left:not(
-+            [data-app-left-column]:has([data-sidebar-content-shell]) .titlebar-left
-+          )
++          .titlebar-left:not([data-app-left-column] .titlebar-left)
 +        ) {
 +        --foreground: var(--orca-window-ink);
 +        --muted-foreground: var(--orca-window-muted);
@@ -40751,7 +40744,7 @@ index 0000000000000000000000000000000000000000..46ede6a3faa1cc3528481ed7281cb3eb
 +        :is(
 +          [data-app-page-column],
 +          [data-sidebar-content-shell],
-+          [data-app-left-column]:has([data-sidebar-content-shell]) .titlebar-left,
++          [data-app-left-column] .titlebar-left,
 +          [data-tab-strip-scroller],
 +          [data-orca-inspector-title],
 +          [data-right-sidebar-panel]
@@ -41029,6 +41022,200 @@ index 0000000000000000000000000000000000000000..46ede6a3faa1cc3528481ed7281cb3eb
 +      background-color: var(--accent);
 +    }
 +  }
++}
++
++:root.native-shell {
++  @media (forced-colors: none) {
++    #root .app-shell-frame[data-shell-card],
++    #root [data-workspace-shell-content],
++    #root .tab-group-canvas,
++    #root [data-tab-group-body-id] {
++      background-color: transparent;
++      --shell-card-surface: transparent;
++      --shell-card-border: var(--orca-window-line);
++      --worktree-sidebar: transparent;
++      --sidebar: #0e2422;
++      --border: var(--orca-window-line);
++      --foreground: var(--orca-window-ink);
++      --muted-foreground: var(--orca-window-muted);
++    }
++    #root [class~='group/rail'],
++    #root [data-tab-group-strip-id],
++    #root [data-app-rail],
++    #root [data-workspace-context-bar] {
++      color: var(--orca-window-ink);
++      background-color: var(--orca-window-glass);
++      backdrop-filter: var(--orca-window-blur);
++    }
++    #root [data-tab-strip-slot] > * {
++      --background: #12342e;
++      --foreground: var(--orca-window-ink);
++    }
++    #root .titlebar-app-name,
++    #root .titlebar-app-name-main,
++    #root [data-tab-strip-slot] [data-tab-id][data-active='true'],
++    #root
++      [data-orca-sidebar-width='right']
++      .right-sidebar-header-no-drag[aria-pressed='true']
++      > span {
++      color: var(--orca-window-ink);
++    }
++    #root [data-tab-strip-slot] [data-tab-id][data-active='true'],
++    #root
++      [data-orca-sidebar-width='right']
++      .right-sidebar-header-no-drag[aria-pressed='true']
++      > span,
++    #root [data-orca-sidebar-width='right'] .bg-pill-active-bg {
++      background-color: #245447;
++      border-color: var(--orca-window-line);
++    }
++    #root [data-orca-sidebar-width='right'] [data-right-sidebar-panel-column] {
++      background: transparent;
++    }
++
++    #root [data-native-chat-root] {
++      --orca-chat-pane-tint: #06161466;
++      --orca-chat-pane-blur: blur(2px) saturate(1.1);
++      font-family: 'Pretendard Variable', 'Geist', system-ui, sans-serif;
++    }
++  }
++  @media (prefers-reduced-transparency: reduce) {
++    #root [data-native-chat-root] {
++      --orca-chat-pane-tint: #061614;
++      --orca-chat-pane-blur: none;
++    }
++  }
++}
++
++:root.native-shell [data-composer-label] > .truncate + .shrink-0::before {
++  display: inline-block;
++  width: 3px;
++  height: 3px;
++  margin: 0 5px 2px 1px;
++  border-radius: 50%;
++  background: currentColor;
++  opacity: 0.8;
++  content: '';
++}
++
++:root.native-shell {
++  body,
++  #root {
++    --radius: 0px;
++    --radius-xs: 0px;
++    --radius-sm: 0px;
++    --radius-md: 0px;
++    --radius-lg: 0px;
++    --radius-xl: 0px;
++    --radius-2xl: 0px;
++    --radius-3xl: 0px;
++  }
++  body
++    :is(
++      div,
++      span,
++      main,
++      aside,
++      section,
++      article,
++      header,
++      footer,
++      nav,
++      form,
++      button,
++      input,
++      label,
++      select,
++      textarea,
++      fieldset,
++      ul,
++      li,
++      table,
++      dialog,
++      pre,
++      code,
++      kbd,
++      a,
++      [class*='rounded-'],
++      [role='dialog'],
++      [role='menu']
++    ),
++  body :is(button, [data-tab-id], [data-slot], [class*='rounded-'])::before,
++  body :is(button, [data-tab-id], [data-slot], [class*='rounded-'])::after {
++    border-radius: 0 !important;
++  }
++  @media (forced-colors: none) {
++    body,
++    #root,
++    #root .app-shell-frame,
++    #root .settings-view-shell,
++    #root [data-tab-group-body-id] {
++      --worktree-sidebar-foreground: #fff;
++      --worktree-sidebar-accent: #204a41;
++      --worktree-sidebar-accent-foreground: #fff;
++      --worktree-sidebar-border: #35564f;
++      --worktree-sidebar-section-divider: #35564f;
++      --worktree-sidebar-ring: #86e2c9;
++      --sidebar-foreground: #fff;
++      --sidebar-accent-foreground: #fff;
++      --tab-active-foreground: #fff;
++      --tab-inactive-foreground: #e9f3ef;
++      --sidebar-border: #35564f;
++      --foreground: #fff;
++      --muted-foreground: #fff;
++      --popover-foreground: #fff;
++      --card-foreground: #fff;
++      --accent-foreground: #fff;
++      --orca-window-ink: #fff;
++      --orca-window-muted: #fff;
++      --orca-nothing-ink: #fff;
++      --orca-nothing-muted: #fff;
++      --orca-window-line: #35564f;
++      --app-canvas: #0b211f;
++      --pill-active-bg: #245447;
++      --pill-active-fg: #fff;
++      color: white;
++    }
++    #root [data-native-chat-root] {
++      --chat-foreground: #fff;
++      --chat-foreground-strong: #fff;
++      --chat-foreground-faint: #fff;
++      --chat-composer-placeholder: #fff;
++    }
++    #root
++      .settings-view-shell
++      :is(
++        [class*='text-worktree-sidebar-foreground'],
++        [class*='text-worktree-sidebar-accent-foreground']
++      ),
++    #root [data-sidebar-section-title],
++    #root [data-orca-sidebar-navigation] button,
++    #root [data-composer-label],
++    #root [data-orca-status-bar] {
++      color: white;
++    }
++    #root .settings-view-shell :is(button[aria-current='page'], .bg-worktree-sidebar-accent) {
++      background: #245447;
++      color: white;
++    }
++    #root [data-sidebar-section-title] {
++      position: relative;
++      padding-inline-start: 24px;
++    }
++    #root [data-orca-sidebar-width='right'],
++    #root [data-sidebar-content-shell] {
++      border-color: var(--orca-window-line);
++    }
++  }
++}
++
++:root.native-shell [data-compact='true'][data-terminal='false'] [data-model-short]::before {
++  content: attr(data-model-short);
++  max-inline-size: clamp(56px, 11vw, 124px);
++  white-space: nowrap;
++  overflow: hidden;
++  text-overflow: ellipsis;
++  color: var(--chat-foreground);
 +}
 diff --git a/src/renderer/src/app-shell/appearance/orca-chat-terrain.png b/src/renderer/src/app-shell/appearance/orca-chat-terrain.png
 new file mode 100644
@@ -75079,7 +75266,7 @@ literal 0
 HcmV?d00001
 
 diff --git a/src/renderer/src/app-shell/appearance/use-document-appearance.ts b/src/renderer/src/app-shell/appearance/use-document-appearance.ts
-index f137ec931afa82420eaa8ba49a685106059579b6..f6c0411625ce78d3abc8d5b2285a49f2cccae477 100644
+index f2817ac8f2dd522cde2493d5078e8dadc9578509..41597d383a4576dc38c0834c131c3f5f3f177c44 100644
 --- a/src/renderer/src/app-shell/appearance/use-document-appearance.ts
 +++ b/src/renderer/src/app-shell/appearance/use-document-appearance.ts
 @@ -6,6 +6,7 @@ import { applyMarkdownCodeFontFamily } from '@/lib/editor/appearance/markdown-co
@@ -75184,10 +75371,10 @@ index 0000000000000000000000000000000000000000..e2d518e9a4cd07fbc5525ec7cbf5053f
 +}
 diff --git a/src/renderer/src/app-shell/chrome/sidebar-motion.css b/src/renderer/src/app-shell/chrome/sidebar-motion.css
 new file mode 100644
-index 0000000000000000000000000000000000000000..c29a35cf5cb9b664b4793fadb3c24fb204323118
+index 0000000000000000000000000000000000000000..e993959b20e70467cab07b73f01d6f25b750d5c7
 --- /dev/null
 +++ b/src/renderer/src/app-shell/chrome/sidebar-motion.css
-@@ -0,0 +1,31 @@
+@@ -0,0 +1,29 @@
 +#root [data-workspace-context-bar]:has(> [data-orca-panel-switches]) {
 +  justify-content: flex-start;
 +}
@@ -75203,13 +75390,11 @@ index 0000000000000000000000000000000000000000..c29a35cf5cb9b664b4793fadb3c24fb2
 +  overflow: hidden;
 +}
 +
-+#root [data-app-left-column]:has([data-orca-sidebar-width='left']) {
++#root [data-app-left-column] {
 +  inline-size: auto;
 +}
 +
-+#root
-+  [data-app-left-column]:has([data-orca-sidebar-width='left'])
-+  > .titlebar-left:not(.titlebar-left-floating) {
++#root [data-app-left-column] > .titlebar-left:not(.titlebar-left-floating) {
 +  contain: inline-size;
 +  min-inline-size: 0;
 +}
@@ -75219,83 +75404,76 @@ index 0000000000000000000000000000000000000000..c29a35cf5cb9b664b4793fadb3c24fb2
 +    transition: width 210ms cubic-bezier(0.22, 0.68, 0.32, 1);
 +  }
 +}
-diff --git a/src/renderer/src/components/agent/AgentPickerAgentRail.tsx b/src/renderer/src/components/agent/AgentPickerAgentRail.tsx
-index 126caea3b0ecd290c54dbcada1096db51677cb53..4e790e57c8af22e33ad630a4d90977dc77658197 100644
---- a/src/renderer/src/components/agent/AgentPickerAgentRail.tsx
-+++ b/src/renderer/src/components/agent/AgentPickerAgentRail.tsx
-@@ -122,12 +122,13 @@ export function AgentPickerAgentTabs({
-   )
- }
- 
--function AgentPickerRailTab({
-+export function AgentPickerRailTab({
-   label,
-   selected,
-   missing,
+diff --git a/src/renderer/src/components/agent/AgentPickerRailTab.tsx b/src/renderer/src/components/agent/AgentPickerRailTab.tsx
+index 64607ff7636f9136cc77f1495392da855b7ba1a9..c78ca82c651508c9ccd65b2444517e9dc639ac84 100644
+--- a/src/renderer/src/components/agent/AgentPickerRailTab.tsx
++++ b/src/renderer/src/components/agent/AgentPickerRailTab.tsx
+@@ -15,6 +15,7 @@ export function AgentPickerRailTab({
    onClick,
    children,
+   ref,
 +  className,
    ...trigger
  }: ComponentProps<'button'> & {
    label: string
-@@ -155,7 +156,8 @@ function AgentPickerRailTab({
-             selected
-               ? 'border-foreground text-foreground'
-               : 'border-transparent text-muted-foreground hover:text-foreground',
--            missing && (selected ? 'opacity-60' : 'opacity-40 hover:opacity-70')
-+            missing && (selected ? 'opacity-60' : 'opacity-40 hover:opacity-70'),
+@@ -97,7 +98,8 @@ export function AgentPickerRailTab({
+                     missing &&
+                     (selected ? 'opacity-60' : 'opacity-40 hover:opacity-70'),
+                   dimmed && 'opacity-25 hover:opacity-[.78]'
+-                )
++                ),
 +            className
            )}
          >
-           {children}
+           {matched ? (
 diff --git a/src/renderer/src/components/bots/SidebarBotsEmptyState.tsx b/src/renderer/src/components/bots/SidebarBotsEmptyState.tsx
-index cba3c216e3becad6de47b97ddcc6f461a22f2ce8..3911aad6e6cb4dfb28ed90d890b04dbe7a09cf40 100644
+index 36c05fbc5a0b1885ed5aad117e33b44977c379e6..338449b15f3b10926063b81e77e9002bbe6beb69 100644
 --- a/src/renderer/src/components/bots/SidebarBotsEmptyState.tsx
 +++ b/src/renderer/src/components/bots/SidebarBotsEmptyState.tsx
-@@ -1,15 +1,10 @@
+@@ -1,17 +1,12 @@
  import type { JSX } from 'react'
 -import { Plus } from 'lucide-react'
 +import { Bot, Plus } from 'lucide-react'
  import { Button } from '@/components/ui/button'
  import { ContextMenu, ContextMenuTrigger } from '@/components/ui/context-menu'
  import { HideSidebarMenu } from '@/components/sidebar/chrome/sidebar-nav-controls'
+ import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
  import { useTranslate } from '@/i18n/use-translate'
- import { useAppStore } from '@/store'
 -import { BotAvatarTile } from './BotAvatar'
 -import { BOT_MASCOT_URLS } from './bot-mascots'
--
+ import { appStoreActions } from '@/store/actions'
+ 
 -// Three faces hint at a team of bots, the intro's fleet story in miniature.
 -const FACES = [BOT_MASCOT_URLS.A1, BOT_MASCOT_URLS.E1, BOT_MASCOT_URLS.M1]
- 
- /** The Bots section before the first bot: a raised card to make one, or skip/right-click to hide it. */
- export function SidebarBotsEmptyState({ onNewBot }: { onNewBot: () => void }): JSX.Element {
-@@ -22,20 +17,9 @@ export function SidebarBotsEmptyState({ onNewBot }: { onNewBot: () => void }): J
-   return (
-     <ContextMenu>
-       <ContextMenuTrigger asChild>
--        {/* Opaque fill (not alpha) so the faces' ring can match the card and leave no halo. */}
-         <div className="mx-2 rounded-[10px] bg-(--bots-onboarding-card) p-3 shadow-xs ring-1 ring-foreground/[0.08] ring-inset [--bots-onboarding-card:var(--background)] dark:shadow-none dark:ring-foreground/10 dark:[--bots-onboarding-card:color-mix(in_srgb,var(--foreground)_7%,var(--sidebar))]">
--          {/* The title wraps beside the faces, and drops below them before it would split a word. */}
-           <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
--            <span className="flex shrink-0 -space-x-1" aria-hidden="true">
--              {FACES.map((src) => (
--                <BotAvatarTile
--                  key={src}
--                  src={src}
--                  fallback=""
--                  className="size-5 rounded-[5px] ring-2 ring-(--bots-onboarding-card)"
--                />
--              ))}
--            </span>
-+            <Bot data-orca-sidebar-bot-icon aria-hidden="true" className="size-5 shrink-0" />
-             <div className="max-w-full grow basis-16 text-[13px] leading-tight font-semibold break-words text-foreground">
-               {t('bots.section.emptyCardTitle', 'Your AI teammate')}
-             </div>
+-
+ /**
+  * The Bots section before the first bot: a raised card to make one. Skip (or right-click › Hide) turns
+  * bots off, the same switch as Settings › Bots › Enable bots, so turning that on brings the section back.
+@@ -28,18 +23,8 @@ export function SidebarBotsEmptyState({ onNewBot }: { onNewBot: () => void }): J
+   // Opaque fill (not alpha) so the faces' ring can match the card and leave no halo.
+   const card = (
+     <div className="mx-2 rounded-[10px] bg-(--bots-onboarding-card) p-3 shadow-xs ring-1 ring-foreground/[0.08] ring-inset [--bots-onboarding-card:var(--background)] dark:shadow-none dark:ring-foreground/10 dark:[--bots-onboarding-card:color-mix(in_srgb,var(--foreground)_7%,var(--sidebar))]">
+-      {/* The title wraps beside the faces, and drops below them before it would split a word. */}
+       <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
+-        <span className="flex shrink-0 -space-x-1" aria-hidden="true">
+-          {FACES.map((src) => (
+-            <BotAvatarTile
+-              key={src}
+-              src={src}
+-              fallback=""
+-              className="size-5 rounded-[5px] ring-2 ring-(--bots-onboarding-card)"
+-            />
+-          ))}
+-        </span>
++        <Bot data-orca-sidebar-bot-icon aria-hidden="true" className="size-5 shrink-0" />
+         <div className="max-w-full grow basis-16 text-[13px] leading-tight font-semibold break-words text-foreground">
+           {t('bots.section.emptyCardTitle', 'Your AI teammate')}
+         </div>
 diff --git a/src/renderer/src/components/native-chat/NativeChatResolvedView.tsx b/src/renderer/src/components/native-chat/NativeChatResolvedView.tsx
-index 533fb253df0c8d8a7516329d475943413886b201..51cab27fa57269aa60eaded7a8b8a4f579b724c1 100644
+index aaeceaab45faeebbb75bfbd8527b703593e1e814..00f3f3583b8cc510963eb43e0383bf0d504e2b60 100644
 --- a/src/renderer/src/components/native-chat/NativeChatResolvedView.tsx
 +++ b/src/renderer/src/components/native-chat/NativeChatResolvedView.tsx
-@@ -289,7 +289,7 @@ export function NativeChatResolvedView({
+@@ -291,7 +291,7 @@ export function NativeChatResolvedView({
            ) : viewState.kind === 'error' ? (
              <NativeChatEmptyState kind="error" message={viewState.message} />
            ) : viewState.kind === 'empty' ? (
@@ -75305,10 +75483,10 @@ index 533fb253df0c8d8a7516329d475943413886b201..51cab27fa57269aa60eaded7a8b8a4f5
              <NativeChatSubagentTranscripts
                find={surface.find}
 diff --git a/src/renderer/src/components/native-chat/composer/controls/NativeChatComposerWorkspace.tsx b/src/renderer/src/components/native-chat/composer/controls/NativeChatComposerWorkspace.tsx
-index 3a9b40684a166b92ced6fbb1d7490672fe3f7dbc..d420d45e00ffe7da2bce50751ac430e294996f53 100644
+index 381c75437fa5b5a353905aa58145904362e2f785..1861da3b76505a72ee4547c348a511ad7849b117 100644
 --- a/src/renderer/src/components/native-chat/composer/controls/NativeChatComposerWorkspace.tsx
 +++ b/src/renderer/src/components/native-chat/composer/controls/NativeChatComposerWorkspace.tsx
-@@ -124,9 +124,13 @@ export function NativeChatComposerWorkspace({
+@@ -134,9 +134,13 @@ export function NativeChatComposerWorkspace({
      ) : null
  
    return (
@@ -75323,7 +75501,7 @@ index 3a9b40684a166b92ced6fbb1d7490672fe3f7dbc..d420d45e00ffe7da2bce50751ac430e2
            className={
              identity
                ? 'hidden min-w-0 max-w-40 shrink items-center gap-1 @lg:flex'
-@@ -150,6 +154,7 @@ export function NativeChatComposerWorkspace({
+@@ -160,6 +164,7 @@ export function NativeChatComposerWorkspace({
                type="button"
                variant="ghost"
                size="xs"
@@ -75331,7 +75509,7 @@ index 3a9b40684a166b92ced6fbb1d7490672fe3f7dbc..d420d45e00ffe7da2bce50751ac430e2
                className={
                  identity
                    ? 'hidden h-5.5 min-w-0 max-w-56 shrink justify-start @sm:flex'
-@@ -180,7 +185,10 @@ export function NativeChatComposerWorkspace({
+@@ -190,7 +195,10 @@ export function NativeChatComposerWorkspace({
        )}
        <NativeChatSlackMirrorItem />
        {identity && (
@@ -75367,10 +75545,10 @@ index b5f32b193c41869f0ea9f84b67bcf9114c45d63d..c86265ad61c54a6ff4ec4357e511434d
 +  return t('components.native-chat.composer.simplePlaceholder', 'Ask anything')
  }
 diff --git a/src/renderer/src/components/native-chat/host-access/NativeChatEmptyPane.tsx b/src/renderer/src/components/native-chat/host-access/NativeChatEmptyPane.tsx
-index faa10c7eef0077ee92516fafc00a799acc11279d..4af493bf738cf9cbdd47720db84caed5d2e40dae 100644
+index 4c605009bb2aa8370ed547f8cb015732fb4bf105..f7056759394708ca2d643bde47195ad27879eb4b 100644
 --- a/src/renderer/src/components/native-chat/host-access/NativeChatEmptyPane.tsx
 +++ b/src/renderer/src/components/native-chat/host-access/NativeChatEmptyPane.tsx
-@@ -17,6 +17,6 @@ export function NativeChatEmptyPane(props: {
+@@ -16,6 +16,6 @@ export function NativeChatEmptyPane(props: {
    return slot.kind === 'install' ? (
      <NativeChatInstallHero slot={slot} agentLabel={structuredAgentLabel(agent)} />
    ) : (
@@ -75391,12 +75569,12 @@ index 0cb1fca6d93e484525d9a40842c4828d55829ba4..3139ec1dfc64ee7345f5bf036730abb5
                name: 'Layout Bot',
                subtitle: purpose,
 diff --git a/src/renderer/src/components/native-chat/host-access/NativeChatEmptyState.tsx b/src/renderer/src/components/native-chat/host-access/NativeChatEmptyState.tsx
-index 096de3810c233ac13cb7a335d64565987a0b02dd..43a0f59d6dcfcc495bd26fa6cb476d8d017d520b 100644
+index c6bd9c68ba9faa99c7e6193007851232ac80bebe..350ba460b1d6dc6840637bf7711813a0d9adee32 100644
 --- a/src/renderer/src/components/native-chat/host-access/NativeChatEmptyState.tsx
 +++ b/src/renderer/src/components/native-chat/host-access/NativeChatEmptyState.tsx
-@@ -3,9 +3,7 @@ import { translate } from '@/i18n/i18n'
- import { useTranslate, type Translate } from '@/i18n/use-translate'
+@@ -4,9 +4,7 @@ import { useTranslate, type Translate } from '@/i18n/use-translate'
  import { cn } from '@/lib/class-names'
+ import { hostCopyMessageText } from '@/lib/host-copy/host-copy-text'
  import { useScrollEdgeFades } from '@/lib/list-interaction/use-scroll-edge-fades'
 -import { formatAgentTypeLabel } from '../../../../../shared/agent-status/presentation/agent-type-label'
  import { NATIVE_CHAT_EMPTY_STATE_COPY } from '../../../../../shared/native-chat/native-chat-empty-state'
@@ -75404,15 +75582,15 @@ index 096de3810c233ac13cb7a335d64565987a0b02dd..43a0f59d6dcfcc495bd26fa6cb476d8d
  import './native-chat-empty-state.css'
  
  /** Who an empty chat introduces in the agent's place, e.g. a bot. */
-@@ -15,7 +13,6 @@ export function NativeChatEmptyState({
+@@ -16,7 +14,6 @@ export function NativeChatEmptyState({
    kind,
    message,
    headline,
 -  agent,
    persona,
-   retrying = false
- }: {
-@@ -23,7 +20,6 @@ export function NativeChatEmptyState({
+   retrying = false,
+   status
+@@ -25,7 +22,6 @@ export function NativeChatEmptyState({
    message?: string
    /** The chat's own sentence for the failure, said once: it takes the generic title's place. */
    headline?: string
@@ -75420,7 +75598,7 @@ index 096de3810c233ac13cb7a335d64565987a0b02dd..43a0f59d6dcfcc495bd26fa6cb476d8d
    persona?: NativeChatPersona | null
    /** Structured reads retry automatically; show a loading failure without directing users back to a terminal. */
    retrying?: boolean
-@@ -35,6 +31,7 @@ export function NativeChatEmptyState({
+@@ -39,6 +35,7 @@ export function NativeChatEmptyState({
      scrollable
    } = useScrollEdgeFades<HTMLDivElement>()
    const shownPersona = kind === 'empty' ? persona : null
@@ -75428,7 +75606,7 @@ index 096de3810c233ac13cb7a335d64565987a0b02dd..43a0f59d6dcfcc495bd26fa6cb476d8d
    const copy = shownPersona
      ? {
          title: t(
-@@ -46,9 +43,12 @@ export function NativeChatEmptyState({
+@@ -50,9 +47,12 @@ export function NativeChatEmptyState({
          ),
          subtitle: shownPersona.subtitle
        }
@@ -75443,7 +75621,7 @@ index 096de3810c233ac13cb7a335d64565987a0b02dd..43a0f59d6dcfcc495bd26fa6cb476d8d
        <div
          ref={scrollRef}
          role={scrollable ? 'region' : undefined}
-@@ -59,33 +59,39 @@ export function NativeChatEmptyState({
+@@ -63,34 +63,40 @@ export function NativeChatEmptyState({
            fadeClassName
          )}
        >
@@ -75504,12 +75682,14 @@ index 096de3810c233ac13cb7a335d64565987a0b02dd..43a0f59d6dcfcc495bd26fa6cb476d8d
 -              {copy.subtitle}
 -            </p>
 -          ) : null}
+-          {status}
 -        </div>
 +        )}
++        {status}
        </div>
      </div>
    )
-@@ -94,7 +100,6 @@ export function NativeChatEmptyState({
+@@ -99,7 +105,6 @@ export function NativeChatEmptyState({
  function emptyStateCopy(
    kind: 'loading' | 'empty' | 'error' | 'not-agent',
    words: { message?: string; headline?: string },
@@ -75517,7 +75697,7 @@ index 096de3810c233ac13cb7a335d64565987a0b02dd..43a0f59d6dcfcc495bd26fa6cb476d8d
    retrying = false,
    t: Translate = translate
  ): { title: string; subtitle: string | null } {
-@@ -139,20 +144,10 @@ function emptyStateCopy(
+@@ -145,20 +150,10 @@ function emptyStateCopy(
            NATIVE_CHAT_EMPTY_STATE_COPY.notAgent.subtitle
          )
        }
@@ -75594,9 +75774,375 @@ index 0000000000000000000000000000000000000000..4baffc0470d6acee094b208bd1646614
 +  ) {
 +  display: none;
 +}
+diff --git a/src/renderer/src/components/native-chat/session/options/controls/NativeChatCustomSwitcherPopover.tsx b/src/renderer/src/components/native-chat/session/options/controls/NativeChatCustomSwitcherPopover.tsx
+new file mode 100644
+index 0000000000000000000000000000000000000000..f4ef36694fb8e7df8ea60b3e81daedc6c5bd83cf
+--- /dev/null
++++ b/src/renderer/src/components/native-chat/session/options/controls/NativeChatCustomSwitcherPopover.tsx
+@@ -0,0 +1,360 @@
++import { NativeChatHarnessSwitcherPopover } from './NativeChatHarnessSwitcherPopover'
++import { useMemo, useState } from 'react'
++import { Button } from '@/components/ui/button'
++import { useTranslate } from '@/i18n/use-translate'
++import { structuredAgentLabel } from '@/lib/agent-session/launch/structured-agent-session-launch-label'
++import { useAgentDetectionTargetForWorktree } from '@/lib/agent-session/launch/inventory/useAgentDetectionTarget'
++import { useAgentMenuObservation } from '../../../../agent/launch-menu/use-new-tab-agent-menu-rows'
++import { useAgentLaunchPickerInventory } from '../../../../agent/use-agent-launch-picker-inventory'
++import { useAgentPickerDraftScope } from '../../../../agent/agent-launch-picker-drafts'
++import { agentMenuRowSupportsChat } from '../../../../../../../shared/agent-launch/picker/agent-launch-picker-rows'
++import { isTuiAgent } from '../../../../../../../shared/agent-launch/catalog/tui-agent-config'
++import type { TuiAgent } from '../../../../../../../shared/agent-launch/catalog/tui-agent'
++import type { AgentPickerEntry } from '../../../../../../../shared/agent-launch/picker/agent-launch-picker'
++import type {
++  SessionOptionDescriptor,
++  SessionOptionValue
++} from '../../../../../../../shared/native-chat/input/native-chat-session-options'
++import { nativeChatSessionOptionActionLabel } from '../../../../../../../shared/native-chat/input/session-options/native-chat-session-option-labels'
++import { sayNativeChatSessionOptionTranslated as say } from './native-chat-session-option-labels-text'
++import { NativeChatModelCombobox } from './NativeChatModelCombobox'
++import { NativeChatHarnessModelTabs } from './NativeChatHarnessModelTabs'
++import { NativeChatHarnessModelSetup } from './NativeChatHarnessModelSetup'
++import { NativeChatSessionOptionRows } from './NativeChatSessionOptionRows'
++import { NativeChatSessionOptionWriteGroup } from './NativeChatSessionOptionWriteGroup'
++import type { NativeChatComposerPickedSwitch } from './native-chat-harness-switcher-options'
++import type { NativeChatHarnessSwitchControl } from '../structured/use-native-chat-harness-switch'
++import { useHarnessSwitcherAccounts } from './native-chat-harness-switcher-accounts'
++import {
++  buildHarnessSwitcherChatEntries,
++  buildHarnessSwitcherModelChoices,
++  displayHarnessModels,
++  isInlineHarnessOptionRow
++} from './native-chat-custom-options'
++
++type NativeChatCustomSwitcherPopoverProps = {
++  harnessSwitch: NativeChatHarnessSwitchControl
++  model: SessionOptionDescriptor
++  modelReason: string | null
++  options: readonly SessionOptionDescriptor[]
++  pendingIds: ReadonlySet<string>
++  onSetOption: (descriptor: SessionOptionDescriptor, value: SessionOptionValue) => void
++  onAction: (descriptor: SessionOptionDescriptor) => void
++  onClose: () => void
++  onNotePick: () => void
++}
++
++function HarnessSwitcherBody({
++  entries,
++  harnessSwitch,
++  paneAgent,
++  onSelectPane,
++  model,
++  modelReason,
++  options,
++  pendingIds,
++  onSetOption,
++  onAction,
++  onClose,
++  onNotePick,
++  showActiveAgent = true
++}: NativeChatCustomSwitcherPopoverProps & {
++  entries: AgentPickerEntry[]
++  paneAgent: TuiAgent | null
++  onSelectPane: (agent: TuiAgent | null) => void
++  showActiveAgent?: boolean
++}): React.JSX.Element {
++  const t = useTranslate()
++  const draftScope = useAgentPickerDraftScope()
++  const [modelDraft, setModelDraft] = useState<NativeChatComposerPickedSwitch | null>(null)
++  const chatEntries = useMemo(
++    () => buildHarnessSwitcherChatEntries(entries, harnessSwitch.activeAgent, showActiveAgent),
++    [entries, harnessSwitch.activeAgent, showActiveAgent]
++  )
++
++  const paneEntry = chatEntries.find((entry) => entry.agent === paneAgent)
++  const allModels = !paneEntry
++  const showingLiveActive = paneEntry?.agent === harnessSwitch.activeAgent
++  const modelMenu = model.kind.type === 'select' && !model.action ? model.kind : null
++  const inlineOptions = options.filter(isInlineHarnessOptionRow)
++  const extraOptions = options.filter((row) => !isInlineHarnessOptionRow(row))
++  const modelPending = pendingIds.has(model.id) || harnessSwitch.switching
++  const inlinePendingIds = modelPending
++    ? new Set([
++        ...pendingIds,
++        ...inlineOptions.filter((row) => row.category === 'thought_level').map((row) => row.id)
++      ])
++    : pendingIds
++  const orderedInlineOptions = [
++    ...inlineOptions.filter((row) => row.category === 'thought_level'),
++    ...inlineOptions.filter((row) => row.category !== 'thought_level')
++  ]
++  const otherModels = useMemo(
++    () => buildHarnessSwitcherModelChoices(chatEntries, harnessSwitch.activeAgent),
++    [chatEntries, harnessSwitch.activeAgent]
++  )
++  const currentModel = model.fallbackModel ?? modelMenu?.currentValue
++  const queuedAntigravityOptions =
++    harnessSwitch.activeAgent === 'antigravity' && model.valueSource === 'dispatched'
++  const liveChoices = showActiveAgent
++    ? displayHarnessModels(modelMenu?.choices ?? [], currentModel)
++    : []
++  const choices = allModels
++    ? [...liveChoices, ...Array.from(otherModels.values(), (row) => row.choice)]
++    : liveChoices
++
++  const selectModel = (value: string): void => {
++    const other = otherModels.get(value)
++    if (other) {
++      if (other.hasEffort) {
++        setModelDraft({ agent: other.agent, model: other.model })
++        onSelectPane(other.agent)
++        return
++      }
++      onNotePick()
++      onClose()
++      void harnessSwitch.switchTo(other.agent, { model: other.model })
++    } else if (queuedAntigravityOptions) {
++      onNotePick()
++      void harnessSwitch.switchTo('antigravity', { model: value })
++    } else {
++      onSetOption(model, value)
++    }
++  }
++
++  return (
++    <div
++      className="scrollbar-sleek flex min-h-0 flex-col overflow-y-auto [&_[cmdk-list]]:min-h-18 [&_[cmdk-root]]:min-h-28"
++      data-agent-launch-picker="true"
++      onKeyDownCapture={(event) => {
++        // Shift+Tab from search returns focus to the active agent tab.
++        if (
++          event.key === 'Tab' &&
++          event.shiftKey &&
++          event.target instanceof HTMLElement &&
++          event.target.matches('[cmdk-input]')
++        ) {
++          event.preventDefault()
++          event.stopPropagation()
++          event.currentTarget
++            .querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')
++            ?.focus()
++        }
++      }}
++    >
++      <NativeChatHarnessModelTabs
++        entries={chatEntries}
++        pane={paneEntry?.agent ?? null}
++        onSelect={(agent) => {
++          setModelDraft(null)
++          onSelectPane(agent)
++        }}
++      />
++      {showingLiveActive || !paneEntry ? (
++        <>
++          {modelMenu || (allModels && otherModels.size > 0) ? (
++            <NativeChatModelCombobox
++              choices={choices}
++              currentValue={currentModel}
++              readOnly={!model.settable}
++              readOnlyReason={modelReason}
++              busy={modelPending}
++              onSelect={selectModel}
++              showDescriptions={false}
++              canSelectIndependent={(value) => otherModels.has(value)}
++            />
++          ) : (
++            <NativeChatSessionOptionWriteGroup
++              busy={pendingIds.has(model.id)}
++              className="flex flex-col p-1"
++            >
++              {modelReason && !model.settable ? (
++                <div className="px-2 py-1 text-xs text-muted-foreground">{modelReason}</div>
++              ) : null}
++              <Button
++                type="button"
++                variant="ghost"
++                size="xs"
++                disabled={!model.settable}
++                className="w-full justify-start"
++                onClick={() => onAction(model)}
++              >
++                {nativeChatSessionOptionActionLabel(model, say)}
++              </Button>
++            </NativeChatSessionOptionWriteGroup>
++          )}
++          {showActiveAgent && orderedInlineOptions.length > 0 ? (
++            <div className="flex min-h-9 min-w-0 shrink-0 items-center border-t border-border px-2.5 py-1.5">
++              <div className="min-w-0 flex-1">
++                <NativeChatSessionOptionRows
++                  options={orderedInlineOptions}
++                  shownReason={model.settable ? null : modelReason}
++                  pendingIds={inlinePendingIds}
++                  divided={false}
++                  layout="inline"
++                  onSet={(descriptor, value) => {
++                    if (descriptor.category === 'thought_level') {
++                      if (modelPending) {
++                        return
++                      }
++                      if (queuedAntigravityOptions && typeof value === 'string') {
++                        onNotePick()
++                        void harnessSwitch.switchTo('antigravity', { effort: value }).then((ok) => {
++                          if (ok) {
++                            onClose()
++                          }
++                        })
++                        return
++                      }
++                    }
++                    onSetOption(descriptor, value)
++                  }}
++                  onAction={onAction}
++                />
++              </div>
++            </div>
++          ) : null}
++          {showActiveAgent && extraOptions.length > 0 ? (
++            <NativeChatSessionOptionRows
++              options={extraOptions}
++              shownReason={model.settable ? null : modelReason}
++              pendingIds={pendingIds}
++              onSet={onSetOption}
++              onAction={onAction}
++            />
++          ) : null}
++        </>
++      ) : (
++        <NativeChatHarnessModelSetup
++          key={paneEntry.agent}
++          entry={paneEntry}
++          draftScope={draftScope}
++          pendingSwitch={
++            modelDraft?.agent === paneEntry.agent
++              ? modelDraft
++              : harnessSwitch.pendingSwitch?.agent === paneEntry.agent
++                ? harnessSwitch.pendingSwitch
++                : undefined
++          }
++          disabled={harnessSwitch.switching}
++          onCommit={(agent, nextOptions) => {
++            onNotePick()
++            void harnessSwitch.switchTo(agent, nextOptions)
++          }}
++          onClose={onClose}
++        />
++      )}
++      {harnessSwitch.pendingSwitch ? (
++        <div
++          role="status"
++          className="flex items-center justify-between gap-2 border-t border-border px-2.5 py-1.5 text-xs text-muted-foreground"
++        >
++          <span>
++            {t(
++              'components.native-chat.harnessSwitch.pendingNextTurn',
++              'Switches to {{agent}} for your next message',
++              { agent: structuredAgentLabel(harnessSwitch.pendingSwitch.agent) }
++            )}
++          </span>
++          <Button
++            type="button"
++            variant="ghost"
++            size="xs"
++            disabled={harnessSwitch.switching}
++            onClick={() => {
++              onNotePick()
++              void harnessSwitch.switchTo(harnessSwitch.activeAgent)
++            }}
++          >
++            {t('common.cancel', 'Cancel')}
++          </Button>
++        </div>
++      ) : null}
++    </div>
++  )
++}
++
++function ObservedHarnessSwitcherPopover(
++  props: NativeChatCustomSwitcherPopoverProps & {
++    paneAgent: TuiAgent | null
++    onSelectPane: (agent: TuiAgent | null) => void
++  }
++): React.JSX.Element {
++  const { harnessSwitch, paneAgent } = props
++  const connected = useHarnessSwitcherAccounts(harnessSwitch.target)
++  const showActiveAgent =
++    isTuiAgent(harnessSwitch.activeAgent) && connected.has(harnessSwitch.activeAgent)
++  const worktreeDetectionTarget = useAgentDetectionTargetForWorktree(
++    harnessSwitch.worktreeId ?? null
++  )
++  const fallbackDetectionTarget = useMemo(() => {
++    if (harnessSwitch.worktreeId) {
++      return undefined
++    }
++    if (harnessSwitch.target?.kind === 'environment') {
++      return { kind: 'runtime' as const, environmentId: harnessSwitch.target.environmentId }
++    }
++    return { kind: 'local' as const }
++  }, [harnessSwitch.worktreeId, harnessSwitch.target])
++  const detectionTarget = worktreeDetectionTarget ?? fallbackDetectionTarget
++  const observation = useAgentMenuObservation(
++    harnessSwitch.worktreeId ?? null,
++    true,
++    detectionTarget
++  )
++  // The active agent reads its model options from its live session.
++  const chatModel = useMemo(
++    () =>
++      observation.model.state === 'settled'
++        ? {
++            ...observation.model,
++            rows: observation.model.rows.filter(
++              (row) =>
++                row.agent !== harnessSwitch.activeAgent &&
++                connected.has(row.agent) &&
++                (agentMenuRowSupportsChat(row) || row.agent === harnessSwitch.selectedAgent)
++            )
++          }
++        : observation.model,
++    [observation.model, harnessSwitch.activeAgent, harnessSwitch.selectedAgent, connected]
++  )
++  const observedEntries = useAgentLaunchPickerInventory(
++    harnessSwitch.worktreeId,
++    chatModel,
++    true,
++    paneAgent && paneAgent !== harnessSwitch.activeAgent ? paneAgent : undefined
++  )
++  return (
++    <HarnessSwitcherBody {...props} entries={observedEntries} showActiveAgent={showActiveAgent} />
++  )
++}
++
++/** Mounted only while the composer model/harness popover is open so closed chats add zero overhead. */
++export function NativeChatCustomSwitcherPopover(
++  props: NativeChatCustomSwitcherPopoverProps &
++    Pick<
++      React.ComponentProps<typeof NativeChatHarnessSwitcherPopover>,
++      'cliUpdate' | 'onActiveCliUpdated'
++    >
++): React.JSX.Element {
++  const [paneAgent, setPaneAgent] = useState<TuiAgent | null>(null)
++  if (
++    props.harnessSwitch.unavailable ||
++    !document.documentElement.classList.contains('native-shell')
++  ) {
++    return <NativeChatHarnessSwitcherPopover {...props} />
++  }
++  if (props.harnessSwitch.entries) {
++    return (
++      <HarnessSwitcherBody
++        {...props}
++        entries={props.harnessSwitch.entries}
++        paneAgent={paneAgent}
++        onSelectPane={setPaneAgent}
++      />
++    )
++  }
++  return (
++    <ObservedHarnessSwitcherPopover {...props} paneAgent={paneAgent} onSelectPane={setPaneAgent} />
++  )
++}
 diff --git a/src/renderer/src/components/native-chat/session/options/controls/NativeChatHarnessModelSetup.tsx b/src/renderer/src/components/native-chat/session/options/controls/NativeChatHarnessModelSetup.tsx
 new file mode 100644
-index 0000000000000000000000000000000000000000..270db75e1e22583c37adafe805ed39cd48944a35
+index 0000000000000000000000000000000000000000..b6ce3d2a873438c812c03f58c9daad3cb190d517
 --- /dev/null
 +++ b/src/renderer/src/components/native-chat/session/options/controls/NativeChatHarnessModelSetup.tsx
 @@ -0,0 +1,115 @@
@@ -75613,12 +76159,12 @@ index 0000000000000000000000000000000000000000..270db75e1e22583c37adafe805ed39cd
 +} from '../../../../../../../shared/agent-launch/picker/agent-launch-picker'
 +import { agentPickerEffectiveChoices } from '../../../../../../../shared/agent-launch/picker/agent-launch-picker-effective-choices'
 +import { agentPickerEntryOptions } from '../../../../../../../shared/agent-launch/picker/agent-launch-picker-catalog'
-+import type { AgentSessionPendingProviderSwitchSummary } from '../../../../../../../shared/agent-session/agent-session-wire'
++import type { NativeChatComposerPickedSwitch } from './native-chat-harness-switcher-options'
 +import {
 +  pendingDraftForEntry,
 +  presentHarnessEntry,
 +  switchOptionsFromChoices
-+} from './native-chat-harness-switcher-options'
++} from './native-chat-custom-options'
 +
 +export function NativeChatHarnessModelSetup({
 +  entry,
@@ -75630,7 +76176,7 @@ index 0000000000000000000000000000000000000000..270db75e1e22583c37adafe805ed39cd
 +}: {
 +  entry: AgentPickerEntry
 +  draftScope: AgentPickerDraftOwner
-+  pendingSwitch: AgentSessionPendingProviderSwitchSummary | undefined
++  pendingSwitch: NativeChatComposerPickedSwitch | undefined
 +  disabled: boolean
 +  onCommit: (agent: TuiAgent, options: Record<string, string> | undefined) => void
 +  onClose: () => void
@@ -75717,7 +76263,7 @@ index 0000000000000000000000000000000000000000..270db75e1e22583c37adafe805ed39cd
 +}
 diff --git a/src/renderer/src/components/native-chat/session/options/controls/NativeChatHarnessModelTabs.tsx b/src/renderer/src/components/native-chat/session/options/controls/NativeChatHarnessModelTabs.tsx
 new file mode 100644
-index 0000000000000000000000000000000000000000..5163b6771b3edcb15c3a4cb7d577f6c9349f9912
+index 0000000000000000000000000000000000000000..139ba8ecf7d63a96c25e183c8ef4f9014ba8b394
 --- /dev/null
 +++ b/src/renderer/src/components/native-chat/session/options/controls/NativeChatHarnessModelTabs.tsx
 @@ -0,0 +1,166 @@
@@ -75731,7 +76277,7 @@ index 0000000000000000000000000000000000000000..5163b6771b3edcb15c3a4cb7d577f6c9
 +} from '@dnd-kit/sortable'
 +import { CSS } from '@dnd-kit/utilities'
 +import { LayoutGrid } from 'lucide-react'
-+import { AgentPickerRailTab } from '../../../../agent/AgentPickerAgentRail'
++import { AgentPickerRailTab } from '../../../../agent/AgentPickerRailTab'
 +import { AgentVariantIcon } from '@/components/agent/icons/AgentVariantIcon'
 +import { TooltipProvider } from '@/components/ui/tooltip'
 +import { useTranslate } from '@/i18n/use-translate'
@@ -75887,436 +76433,11 @@ index 0000000000000000000000000000000000000000..5163b6771b3edcb15c3a4cb7d577f6c9
 +    </DndContext>
 +  )
 +}
-diff --git a/src/renderer/src/components/native-chat/session/options/controls/NativeChatHarnessSwitcherPopover.tsx b/src/renderer/src/components/native-chat/session/options/controls/NativeChatHarnessSwitcherPopover.tsx
-index 663647e7a8e8979107aee763a3017eb1bddc271c..9594b342d84159631534b7c0401684d8fc88ca9d 100644
---- a/src/renderer/src/components/native-chat/session/options/controls/NativeChatHarnessSwitcherPopover.tsx
-+++ b/src/renderer/src/components/native-chat/session/options/controls/NativeChatHarnessSwitcherPopover.tsx
-@@ -5,38 +5,30 @@ import { structuredAgentLabel } from '@/lib/agent-session/launch/structured-agen
- import { useAgentDetectionTargetForWorktree } from '@/lib/agent-session/launch/inventory/useAgentDetectionTarget'
- import { useAgentMenuObservation } from '../../../../agent/launch-menu/use-new-tab-agent-menu-rows'
- import { useAgentLaunchPickerInventory } from '../../../../agent/use-agent-launch-picker-inventory'
--import { AgentPickerAgentTabs } from '../../../../agent/AgentPickerAgentRail'
--import { AgentLaunchSetupPanel } from '../../../../agent/AgentLaunchSetupPanel'
--import {
--  useAgentPickerDraftScope,
--  useAgentPickerSetup
--} from '../../../../agent/agent-launch-picker-drafts'
-+import { useAgentPickerDraftScope } from '../../../../agent/agent-launch-picker-drafts'
- import { agentMenuRowSupportsChat } from '../../../../../../../shared/agent-launch/picker/agent-launch-picker-rows'
- import { isTuiAgent } from '../../../../../../../shared/agent-launch/catalog/tui-agent-config'
- import type { TuiAgent } from '../../../../../../../shared/agent-launch/catalog/tui-agent'
--import type {
--  AgentPickerDraft,
--  AgentPickerDraftOwner,
--  AgentPickerEntry
--} from '../../../../../../../shared/agent-launch/picker/agent-launch-picker'
--import { agentPickerEffectiveChoices } from '../../../../../../../shared/agent-launch/picker/agent-launch-picker-effective-choices'
-+import type { AgentPickerEntry } from '../../../../../../../shared/agent-launch/picker/agent-launch-picker'
- import type {
-   SessionOptionDescriptor,
--  SessionOptionsCliUpdate,
-   SessionOptionValue
- } from '../../../../../../../shared/native-chat/input/native-chat-session-options'
- import { nativeChatSessionOptionActionLabel } from '../../../../../../../shared/native-chat/input/session-options/native-chat-session-option-labels'
- import { sayNativeChatSessionOptionTranslated as say } from './native-chat-session-option-labels-text'
- import { NativeChatModelCombobox } from './NativeChatModelCombobox'
-+import { NativeChatHarnessModelTabs } from './NativeChatHarnessModelTabs'
-+import { NativeChatHarnessModelSetup } from './NativeChatHarnessModelSetup'
- import { NativeChatSessionOptionRows } from './NativeChatSessionOptionRows'
- import { NativeChatSessionOptionWriteGroup } from './NativeChatSessionOptionWriteGroup'
- import type { AgentSessionPendingProviderSwitchSummary } from '../../../../../../../shared/agent-session/agent-session-wire'
- import type { NativeChatHarnessSwitchControl } from '../structured/use-native-chat-harness-switch'
-+import { useHarnessSwitcherAccounts } from './native-chat-harness-switcher-accounts'
- import {
-   buildHarnessSwitcherChatEntries,
--  isInlineHarnessOptionRow,
--  pendingDraftForEntry,
--  switchOptionsFromChoices
-+  buildHarnessSwitcherModelChoices,
-+  displayHarnessModels,
-+  isInlineHarnessOptionRow
- } from './native-chat-harness-switcher-options'
- 
- type NativeChatHarnessSwitcherPopoverProps = {
-@@ -45,101 +37,12 @@ type NativeChatHarnessSwitcherPopoverProps = {
-   modelReason: string | null
-   options: readonly SessionOptionDescriptor[]
-   pendingIds: ReadonlySet<string>
--  cliUpdate?: SessionOptionsCliUpdate
-   onSetOption: (descriptor: SessionOptionDescriptor, value: SessionOptionValue) => void
-   onAction: (descriptor: SessionOptionDescriptor) => void
-   onClose: () => void
-   onNotePick: () => void
- }
- 
--function OtherAgentSetupPane({
--  entry,
--  draftScope,
--  pendingSwitch,
--  disabled,
--  onCommit,
--  onClose
--}: {
--  entry: AgentPickerEntry
--  draftScope: AgentPickerDraftOwner
--  pendingSwitch: AgentSessionPendingProviderSwitchSummary | undefined
--  disabled: boolean
--  onCommit: (agent: TuiAgent, options: Record<string, string> | undefined) => void
--  onClose: () => void
--}): React.JSX.Element | null {
--  const t = useTranslate()
--  const seed = useMemo(() => pendingDraftForEntry(entry, pendingSwitch), [entry, pendingSwitch])
--  const setup = useAgentPickerSetup({
--    entry,
--    initial: seed,
--    seed,
--    surface: 'chat',
--    draftScope,
--    mode: 'select',
--    open: true
--  })
--  if (!setup.ready) {
--    return null
--  }
--  const commitDraft = (draft: AgentPickerDraft, close: boolean): void => {
--    const chatDraft: AgentPickerDraft = { ...draft, surface: 'chat' }
--    if (!setup.accept(chatDraft, !close)) {
--      return
--    }
--    const effective = agentPickerEffectiveChoices(entry, chatDraft)
--    onCommit(entry.agent, switchOptionsFromChoices(effective))
--    if (close) {
--      onClose()
--    }
--  }
--  return (
--    <AgentLaunchSetupPanel
--      entry={entry}
--      mode="select"
--      draft={setup.draft}
--      getDraft={setup.getDraft}
--      disabled={disabled}
--      autoFocus
--      onDraftChange={(next, edit) => {
--        const previousEffort = setup.getDraft()?.choices.options?.effort
--        setup.change(next)
--        if (edit === 'choice' || edit === 'speed') {
--          const effortPicked = edit === 'choice' && next.choices.options?.effort !== previousEffort
--          commitDraft(next, effortPicked)
--        }
--      }}
--      onPickModel={(next, close) => {
--        setup.change(next)
--        commitDraft(next, close)
--      }}
--      onUse={(next) => {
--        commitDraft(next, true)
--        return true
--      }}
--    >
--      {entry.surfaces.includes('chat') ? (
--        <div className="flex items-center justify-end border-t border-border px-2.5 py-2">
--          <Button
--            type="button"
--            size="xs"
--            disabled={disabled}
--            onClick={() => {
--              const current = setup.getDraft()
--              if (current) {
--                commitDraft(current, true)
--              }
--            }}
--          >
--            {t('components.native-chat.harnessSwitch.switchTo', 'Switch to {{agent}}', {
--              agent: entry.label
--            })}
--          </Button>
--        </div>
--      ) : null}
--    </AgentLaunchSetupPanel>
--  )
--}
--
- function HarnessSwitcherBody({
-   entries,
-   harnessSwitch,
-@@ -149,48 +52,75 @@ function HarnessSwitcherBody({
-   modelReason,
-   options,
-   pendingIds,
--  cliUpdate,
-   onSetOption,
-   onAction,
-   onClose,
--  onNotePick
-+  onNotePick,
-+  showActiveAgent = true
- }: NativeChatHarnessSwitcherPopoverProps & {
-   entries: AgentPickerEntry[]
-   paneAgent: TuiAgent | null
--  onSelectPane: (agent: TuiAgent) => void
-+  onSelectPane: (agent: TuiAgent | null) => void
-+  showActiveAgent?: boolean
- }): React.JSX.Element {
-   const t = useTranslate()
-   const draftScope = useAgentPickerDraftScope()
-+  const [modelDraft, setModelDraft] = useState<AgentSessionPendingProviderSwitchSummary | null>(
-+    null
-+  )
-   const chatEntries = useMemo(
--    () =>
--      buildHarnessSwitcherChatEntries(
--        entries,
--        harnessSwitch.activeAgent,
--        harnessSwitch.selectedAgent
--      ),
--    [entries, harnessSwitch.activeAgent, harnessSwitch.selectedAgent]
-+    () => buildHarnessSwitcherChatEntries(entries, harnessSwitch.activeAgent, showActiveAgent),
-+    [entries, harnessSwitch.activeAgent, showActiveAgent]
-   )
- 
--  const activeTuiAgent = isTuiAgent(harnessSwitch.activeAgent) ? harnessSwitch.activeAgent : null
--  const currentPaneAgent =
--    paneAgent ??
--    (isTuiAgent(harnessSwitch.selectedAgent) ? harnessSwitch.selectedAgent : activeTuiAgent)
--  const paneEntry = currentPaneAgent
--    ? (chatEntries.find((entry) => entry.agent === currentPaneAgent) ?? null)
--    : null
--  const showingLiveActive = currentPaneAgent === harnessSwitch.activeAgent
-+  const paneEntry = chatEntries.find((entry) => entry.agent === paneAgent)
-+  const allModels = !paneEntry
-+  const showingLiveActive = paneEntry?.agent === harnessSwitch.activeAgent
-+  const modelMenu = model.kind.type === 'select' && !model.action ? model.kind : null
-   const inlineOptions = options.filter(isInlineHarnessOptionRow)
-   const extraOptions = options.filter((row) => !isInlineHarnessOptionRow(row))
-+  const modelPending = pendingIds.has(model.id) || harnessSwitch.switching
-+  const inlinePendingIds = modelPending
-+    ? new Set([
-+        ...pendingIds,
-+        ...inlineOptions.filter((row) => row.category === 'thought_level').map((row) => row.id)
-+      ])
-+    : pendingIds
-   const orderedInlineOptions = [
-     ...inlineOptions.filter((row) => row.category === 'thought_level'),
-     ...inlineOptions.filter((row) => row.category !== 'thought_level')
-   ]
--  const activeAgentLabel = structuredAgentLabel(harnessSwitch.activeAgent)
-+  const otherModels = useMemo(
-+    () => buildHarnessSwitcherModelChoices(chatEntries, harnessSwitch.activeAgent),
-+    [chatEntries, harnessSwitch.activeAgent]
-+  )
-+  const currentModel = model.fallbackModel ?? modelMenu?.currentValue
-+  const queuedAntigravityOptions =
-+    harnessSwitch.activeAgent === 'antigravity' && model.valueSource === 'dispatched'
-+  const liveChoices = showActiveAgent
-+    ? displayHarnessModels(modelMenu?.choices ?? [], currentModel)
-+    : []
-+  const choices = allModels
-+    ? [...liveChoices, ...Array.from(otherModels.values(), (row) => row.choice)]
-+    : liveChoices
- 
--  // Clicking a tab browses that agent's models without committing until the user picks a model,
--  // effort, Enter, or Switch — matching the launch picker.
--  const handleSelectTab = (next: TuiAgent): void => {
--    onSelectPane(next)
-+  const selectModel = (value: string): void => {
-+    const other = otherModels.get(value)
-+    if (other) {
-+      if (other.hasEffort) {
-+        setModelDraft({ agent: other.agent, model: other.model })
-+        onSelectPane(other.agent)
-+        return
-+      }
-+      onNotePick()
-+      onClose()
-+      void harnessSwitch.switchTo(other.agent, { model: other.model })
-+    } else if (queuedAntigravityOptions) {
-+      onNotePick()
-+      void harnessSwitch.switchTo('antigravity', { model: value })
-+    } else {
-+      onSetOption(model, value)
-+    }
-   }
- 
-   return (
-@@ -213,27 +143,26 @@ function HarnessSwitcherBody({
-         }
-       }}
-     >
--      {chatEntries.length > 0 ? (
--        <AgentPickerAgentTabs
--          entries={chatEntries}
--          pane={currentPaneAgent}
--          onSelect={handleSelectTab}
--        />
--      ) : null}
-+      <NativeChatHarnessModelTabs
-+        entries={chatEntries}
-+        pane={paneEntry?.agent ?? null}
-+        onSelect={(agent) => {
-+          setModelDraft(null)
-+          onSelectPane(agent)
-+        }}
-+      />
-       {showingLiveActive || !paneEntry ? (
-         <>
--          {model.kind.type === 'select' && !model.action ? (
-+          {modelMenu || (allModels && otherModels.size > 0) ? (
-             <NativeChatModelCombobox
--              choices={model.kind.choices}
--              currentValue={model.fallbackModel ?? model.kind.currentValue}
-+              choices={choices}
-+              currentValue={currentModel}
-               readOnly={!model.settable}
-               readOnlyReason={modelReason}
--              busy={pendingIds.has(model.id) || harnessSwitch.switching}
--              onSelect={(value) => onSetOption(model, value)}
--              cliUpdate={cliUpdate}
--              placeholder={t('agentPicker.searchAgentModels', 'Search {{agent}} models…', {
--                agent: activeAgentLabel
--              })}
-+              busy={modelPending}
-+              onSelect={selectModel}
-+              showDescriptions={false}
-+              canSelectIndependent={(value) => otherModels.has(value)}
-             />
-           ) : (
-             <NativeChatSessionOptionWriteGroup
-@@ -255,22 +184,38 @@ function HarnessSwitcherBody({
-               </Button>
-             </NativeChatSessionOptionWriteGroup>
-           )}
--          {orderedInlineOptions.length > 0 ? (
-+          {showActiveAgent && orderedInlineOptions.length > 0 ? (
-             <div className="flex min-h-9 min-w-0 shrink-0 items-center border-t border-border px-2.5 py-1.5">
-               <div className="min-w-0 flex-1">
-                 <NativeChatSessionOptionRows
-                   options={orderedInlineOptions}
-                   shownReason={model.settable ? null : modelReason}
--                  pendingIds={pendingIds}
-+                  pendingIds={inlinePendingIds}
-                   divided={false}
-                   layout="inline"
--                  onSet={onSetOption}
-+                  onSet={(descriptor, value) => {
-+                    if (descriptor.category === 'thought_level') {
-+                      if (modelPending) {
-+                        return
-+                      }
-+                      if (queuedAntigravityOptions && typeof value === 'string') {
-+                        onNotePick()
-+                        void harnessSwitch.switchTo('antigravity', { effort: value }).then((ok) => {
-+                          if (ok) {
-+                            onClose()
-+                          }
-+                        })
-+                        return
-+                      }
-+                    }
-+                    onSetOption(descriptor, value)
-+                  }}
-                   onAction={onAction}
-                 />
-               </div>
-             </div>
-           ) : null}
--          {extraOptions.length > 0 ? (
-+          {showActiveAgent && extraOptions.length > 0 ? (
-             <NativeChatSessionOptionRows
-               options={extraOptions}
-               shownReason={model.settable ? null : modelReason}
-@@ -281,14 +226,16 @@ function HarnessSwitcherBody({
-           ) : null}
-         </>
-       ) : (
--        <OtherAgentSetupPane
-+        <NativeChatHarnessModelSetup
-           key={paneEntry.agent}
-           entry={paneEntry}
-           draftScope={draftScope}
-           pendingSwitch={
--            harnessSwitch.pendingSwitch?.agent === paneEntry.agent
--              ? harnessSwitch.pendingSwitch
--              : undefined
-+            modelDraft?.agent === paneEntry.agent
-+              ? modelDraft
-+              : harnessSwitch.pendingSwitch?.agent === paneEntry.agent
-+                ? harnessSwitch.pendingSwitch
-+                : undefined
-           }
-           disabled={harnessSwitch.switching}
-           onCommit={(agent, nextOptions) => {
-@@ -331,10 +278,13 @@ function HarnessSwitcherBody({
- function ObservedHarnessSwitcherPopover(
-   props: NativeChatHarnessSwitcherPopoverProps & {
-     paneAgent: TuiAgent | null
--    onSelectPane: (agent: TuiAgent) => void
-+    onSelectPane: (agent: TuiAgent | null) => void
-   }
- ): React.JSX.Element {
-   const { harnessSwitch, paneAgent } = props
-+  const connected = useHarnessSwitcherAccounts(harnessSwitch.target)
-+  const showActiveAgent =
-+    isTuiAgent(harnessSwitch.activeAgent) && connected.has(harnessSwitch.activeAgent)
-   const worktreeDetectionTarget = useAgentDetectionTargetForWorktree(
-     harnessSwitch.worktreeId ?? null
-   )
-@@ -354,8 +304,7 @@ function ObservedHarnessSwitcherPopover(
-     detectionTarget,
-     { wakeOnOpen: true }
-   )
--  // Filter out terminal-only rows and the active agent (whose options come from the live session)
--  // before inventory acquisition so neither starts unused model-catalog jobs.
-+  // The active agent reads its model options from its live session.
-   const chatModel = useMemo(
-     () =>
-       observation.model.state === 'settled'
-@@ -364,11 +313,12 @@ function ObservedHarnessSwitcherPopover(
-             rows: observation.model.rows.filter(
-               (row) =>
-                 row.agent !== harnessSwitch.activeAgent &&
-+                connected.has(row.agent) &&
-                 (agentMenuRowSupportsChat(row) || row.agent === harnessSwitch.selectedAgent)
-             )
-           }
-         : observation.model,
--    [observation.model, harnessSwitch.activeAgent, harnessSwitch.selectedAgent]
-+    [observation.model, harnessSwitch.activeAgent, harnessSwitch.selectedAgent, connected]
-   )
-   const observedEntries = useAgentLaunchPickerInventory(
-     harnessSwitch.worktreeId,
-@@ -376,22 +326,16 @@ function ObservedHarnessSwitcherPopover(
-     true,
-     paneAgent && paneAgent !== harnessSwitch.activeAgent ? paneAgent : undefined
-   )
--  return <HarnessSwitcherBody {...props} entries={observedEntries} />
-+  return (
-+    <HarnessSwitcherBody {...props} entries={observedEntries} showActiveAgent={showActiveAgent} />
-+  )
- }
- 
- /** Mounted only while the composer model/harness popover is open so closed chats add zero overhead. */
- export function NativeChatHarnessSwitcherPopover(
-   props: NativeChatHarnessSwitcherPopoverProps
- ): React.JSX.Element {
--  const selectedTuiAgent = isTuiAgent(props.harnessSwitch.selectedAgent)
--    ? props.harnessSwitch.selectedAgent
--    : null
--  const [paneAgent, setPaneAgent] = useState<TuiAgent | null>(selectedTuiAgent)
--  const [seenSelected, setSeenSelected] = useState(selectedTuiAgent)
--  if (selectedTuiAgent !== seenSelected) {
--    setSeenSelected(selectedTuiAgent)
--    setPaneAgent(selectedTuiAgent)
--  }
-+  const [paneAgent, setPaneAgent] = useState<TuiAgent | null>(null)
-   if (props.harnessSwitch.entries) {
-     return (
-       <HarnessSwitcherBody
 diff --git a/src/renderer/src/components/native-chat/session/options/controls/NativeChatModelCombobox.tsx b/src/renderer/src/components/native-chat/session/options/controls/NativeChatModelCombobox.tsx
-index ba383edd71c3af853797892514567063e055687f..aa8929bc7b101e85da7ae0c68bd20c116c05e44e 100644
+index 5a0c6093b32eafe68125198dd84bbde068ca6e61..d3769976c703e9897e8b483dd064d2a7d53b5a6f 100644
 --- a/src/renderer/src/components/native-chat/session/options/controls/NativeChatModelCombobox.tsx
 +++ b/src/renderer/src/components/native-chat/session/options/controls/NativeChatModelCombobox.tsx
-@@ -41,6 +41,8 @@ type NativeChatModelComboboxProps = {
+@@ -44,6 +44,8 @@ type NativeChatModelComboboxProps = {
    cliUpdate?: SessionOptionsCliUpdate
    /** Override search placeholder, e.g. "Search Claude models…" inside the many-harness switcher. */
    placeholder?: string
@@ -76325,7 +76446,7 @@ index ba383edd71c3af853797892514567063e055687f..aa8929bc7b101e85da7ae0c68bd20c11
  }
  
  export function NativeChatModelCombobox({
-@@ -51,7 +53,9 @@ export function NativeChatModelCombobox({
+@@ -54,7 +56,9 @@ export function NativeChatModelCombobox({
    busy,
    onSelect,
    cliUpdate,
@@ -76336,195 +76457,103 @@ index ba383edd71c3af853797892514567063e055687f..aa8929bc7b101e85da7ae0c68bd20c11
  }: NativeChatModelComboboxProps): React.JSX.Element {
    const t = useTranslate()
    const searchLabel =
-@@ -97,7 +101,7 @@ export function NativeChatModelCombobox({
+@@ -105,10 +109,10 @@ export function NativeChatModelCombobox({
+         key={choice.value}
          value={choice.value}
-         keywords={[label, choice.description ?? '']}
-         selection="palette"
+         label={label}
+-        detail={duplicateDetails.get(choice.value)}
++        detail={showDescriptions ? duplicateDetails.get(choice.value) : undefined}
+         legacy={Boolean(searching && choice.legacy)}
+         current={current}
 -        disabled={readOnly}
 +        disabled={readOnly && !canSelectIndependent?.(choice.value)}
-         aria-current={current || undefined}
          onSelect={() => {
            if (!current) {
-@@ -107,7 +111,11 @@ export function NativeChatModelCombobox({
-       >
-         <NativeChatSessionOptionChoiceBody
-           label={label}
--          description={nativeChatModelDescription(choice.value, choice.description, t)}
-+          description={
-+            showDescriptions
-+              ? nativeChatModelDescription(choice.value, choice.description, t)
-+              : undefined
-+          }
-         />
-         {/* Reserve the check slot so selecting a model cannot rewrap its label. */}
-         <span className="ml-auto flex size-3.5 shrink-0 items-center justify-center">
+             onSelect(choice.value)
+diff --git a/src/renderer/src/components/native-chat/session/options/controls/NativeChatSessionOptionPickerTrigger.tsx b/src/renderer/src/components/native-chat/session/options/controls/NativeChatSessionOptionPickerTrigger.tsx
+index cf4fe80e36b883700bfc54c23b1c18569ff29269..6282d24eca6d57cb205af152d8cad415f5b86720 100644
+--- a/src/renderer/src/components/native-chat/session/options/controls/NativeChatSessionOptionPickerTrigger.tsx
++++ b/src/renderer/src/components/native-chat/session/options/controls/NativeChatSessionOptionPickerTrigger.tsx
+@@ -34,6 +34,7 @@ export function NativeChatSessionOptionPickerTrigger({
+             type="button"
+             variant="ghost"
+             size="xs"
++            data-model-short={props.modelLabel.split(' · ')[0]}
+             aria-label={props.accessibleName}
+             aria-description={props.ariaDescription || undefined}
+             aria-disabled={props.disabled || undefined}
 diff --git a/src/renderer/src/components/native-chat/session/options/controls/NativeChatSessionOptionPickers.tsx b/src/renderer/src/components/native-chat/session/options/controls/NativeChatSessionOptionPickers.tsx
-index 85389c1b7c279cd095b463efabb267c4df783ee5..2594ff0b2421afac720f4c9fd8e9bd362ca6a19b 100644
+index f0aa8ac3541562c6ee638fc3d9e4511e3e76b12c..8bad485165a3925ac12fe4c58722daf1fac30377 100644
 --- a/src/renderer/src/components/native-chat/session/options/controls/NativeChatSessionOptionPickers.tsx
 +++ b/src/renderer/src/components/native-chat/session/options/controls/NativeChatSessionOptionPickers.tsx
-@@ -32,6 +32,7 @@ import { NativeChatSessionOptionWriteGroup } from './NativeChatSessionOptionWrit
+@@ -1,3 +1,5 @@
++import { NativeChatCustomSwitcherPopover } from './NativeChatCustomSwitcherPopover'
++import { harnessModelName } from './native-chat-custom-options'
+ import { memo, useEffect, useRef, useState } from 'react'
+ import { Button } from '@/components/ui/button'
+ import { Popover, PopoverContent } from '@/components/ui/popover'
+@@ -29,7 +31,6 @@ import { NativeChatSessionOptionRows } from './NativeChatSessionOptionRows'
+ import { NativeChatSessionOptionWriteGroup } from './NativeChatSessionOptionWriteGroup'
  import { NativeChatSessionOptionPickerTrigger } from './NativeChatSessionOptionPickerTrigger'
  import { structuredAgentLabel } from '@/lib/agent-session/launch/structured-agent-session-launch-label'
- import { NativeChatHarnessSwitcherPopover } from './NativeChatHarnessSwitcherPopover'
-+import { harnessModelName } from './native-chat-harness-switcher-options'
- import type { NativeChatHarnessSwitchControl } from '../structured/use-native-chat-harness-switch'
- import { isAgentSessionProviderSwitchReleased } from '../../../../../../../shared/agent-session/lifecycle/provider-switch/agent-session-provider-switch-release'
- import { useNativeChatViewGuard } from '../../../pane/ownership/native-chat-view-memory'
-@@ -145,9 +146,10 @@ function SessionOptionPopover(props: {
-   const pendingSwitch = harnessSwitch?.pendingSwitch ?? null
+-import { NativeChatHarnessSwitcherPopover } from './NativeChatHarnessSwitcherPopover'
+ import {
+   harnessSwitchOptionsLabel,
+   sessionOptionTriggerCopy
+@@ -144,10 +145,11 @@ function SessionOptionPopover(props: {
+   const targetSelection = harnessSwitch?.pickedTargetSelection
    const shownAgent = harnessSwitch ? harnessSwitch.selectedAgent : null
    const shownAgentLabel = shownAgent ? structuredAgentLabel(shownAgent) : null
--  const modelLabel = pendingSwitch
-+  const rawModelLabel = pendingSwitch
-     ? (pendingSwitch.model ?? shownAgentLabel ?? liveModelLabel)
-     : liveModelLabel
+-  const modelLabel =
++  const rawModelLabel =
+     harnessSwitch?.targetModelLabel ??
+     targetSelection?.options?.model ??
+     (pendingSwitch ? (pendingSwitch.model ?? shownAgentLabel ?? liveModelLabel) : liveModelLabel)
 +  const modelLabel = harnessSwitch ? harnessModelName(rawModelLabel) : rawModelLabel
    const liveOptionsLabel = nativeChatOptionValuesLabel(options, say)
-   const optionsLabel = pendingSwitch
-     ? pendingSwitch.effort
-@@ -224,9 +226,8 @@ function SessionOptionPopover(props: {
-     <Popover open={open} onOpenChange={(next) => setOpen(next && canOpen)}>
-       <NativeChatSessionOptionPickerTrigger
-         agentIcon={shownAgent}
--        agentLabel={shownAgentLabel}
-         modelLabel={modelLabel}
--        optionsLabel={optionsLabel}
-+        optionsLabel={shownAgentLabel && optionsLabel ? `· ${optionsLabel}` : optionsLabel}
-         tooltipLabel={baseTooltipLabel}
-         pendingSwitchHint={pendingSwitchHint}
-         accessibleName={
-@@ -309,7 +310,6 @@ function SessionOptionPopover(props: {
-               modelReason={modelReason}
+   const optionsLabel = harnessSwitch
+     ? harnessSwitchOptionsLabel(pendingSwitch, liveOptionsLabel, say)
+@@ -296,13 +298,15 @@ function SessionOptionPopover(props: {
+       >
+         {harnessSwitch ? (
+           open ? (
+-            <NativeChatHarnessSwitcherPopover
++            <NativeChatCustomSwitcherPopover
+               harnessSwitch={harnessSwitch}
+               model={model}
                options={options}
                pendingIds={pendingIds}
--              cliUpdate={props.cliUpdate}
+               cliUpdate={props.cliUpdate}
+               onActiveCliUpdated={demandModelCatalog}
++              modelReason={modelReason}
++              onAction={act}
                onSetOption={set}
-               onAction={act}
                onClose={() => setOpen(false)}
-diff --git a/src/renderer/src/components/native-chat/session/options/controls/native-chat-harness-switcher-accounts.ts b/src/renderer/src/components/native-chat/session/options/controls/native-chat-harness-switcher-accounts.ts
+               onNotePick={focusReturn.notePick}
+diff --git a/src/renderer/src/components/native-chat/session/options/controls/native-chat-custom-options.ts b/src/renderer/src/components/native-chat/session/options/controls/native-chat-custom-options.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..91aa4d284efd4fec0c3236a1a497c74ce035f262
+index 0000000000000000000000000000000000000000..344b4b1823c3059251a9b3756f052f4785e1c6f7
 --- /dev/null
-+++ b/src/renderer/src/components/native-chat/session/options/controls/native-chat-harness-switcher-accounts.ts
-@@ -0,0 +1,95 @@
-+import { useEffect, useState } from 'react'
-+import { callAntigravityAccounts } from '@/runtime/provider-accounts/sign-in/runtime-antigravity-accounts-client'
-+import { callRuntimeRpc } from '@/runtime/rpc/calls/runtime-rpc-call'
-+import type { AntigravityAccountState } from '../../../../../../../shared/agent-accounts/antigravity/antigravity-account-types'
-+import type {
-+  ClaudeRateLimitAccountsState,
-+  CodexRateLimitAccountsState,
-+  ManagedDataAccountsState
-+} from '../../../../../../../shared/agent-accounts/managed-account-types'
-+import type { TuiAgent } from '../../../../../../../shared/agent-launch/catalog/tui-agent'
-+import type { RateLimitState } from '../../../../../../../shared/agent-usage/rate-limits/rate-limit-types'
-+import type { RuntimeClientTarget } from '../../../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
-+
-+type PickerAccountsSnapshot = {
-+  antigravity?: AntigravityAccountState
-+  claude?: ClaudeRateLimitAccountsState
-+  codex?: CodexRateLimitAccountsState
-+  devin?: ManagedDataAccountsState
-+  opencode?: ManagedDataAccountsState
-+  rateLimits?: RateLimitState | null
-+}
-+
-+const localModelAgents: ReadonlySet<TuiAgent> = new Set(['opencode2'])
-+
-+function connectedAgents({
-+  antigravity,
-+  claude,
-+  codex,
-+  devin,
-+  opencode,
-+  rateLimits
-+}: PickerAccountsSnapshot): ReadonlySet<TuiAgent> {
-+  const checks = [
-+    ['codex', codex?.activeAccountId || codex?.systemDefault?.hasAuth],
-+    [
-+      'antigravity',
-+      !antigravity?.chatAgySignedOut &&
-+        (antigravity?.currentAccount ||
-+          antigravity?.activeAccountId ||
-+          rateLimits?.antigravity?.status === 'ok')
-+    ],
-+    [
-+      'claude',
-+      claude?.systemDefaultEmail ||
-+        claude?.accounts.some(
-+          (account) => account.id === claude.activeAccountId && !account.needsSignIn
-+        ) ||
-+        rateLimits?.claude?.status === 'ok'
-+    ],
-+    ['grok', rateLimits?.grokAuthConfigured],
-+    ['cursor', rateLimits?.cursorAuthConfigured],
-+    ['copilot', rateLimits?.copilotAuthConfigured],
-+    ['kimi', rateLimits?.kimi?.status === 'ok'],
-+    ['muse', rateLimits?.muse?.status === 'ok'],
-+    ['zcode', rateLimits?.zcodePlanApiKeyConfigured],
-+    ['dsh', rateLimits?.deepseekApiKeyConfigured],
-+    ['opencode', opencode?.activeAccountId],
-+    ['devin', devin?.activeAccountId]
-+  ] as const
-+  return new Set([
-+    ...localModelAgents,
-+    ...checks.filter(([, connected]) => connected).map(([agent]) => agent)
-+  ])
-+}
-+
-+export function useHarnessSwitcherAccounts(
-+  target: RuntimeClientTarget | undefined
-+): ReadonlySet<TuiAgent> {
-+  const [snapshot, setSnapshot] = useState<{
-+    target: RuntimeClientTarget
-+    available: ReadonlySet<TuiAgent>
-+  } | null>(null)
-+  useEffect(() => {
-+    if (!target) {
-+      return
-+    }
-+    let cancelled = false
-+    let accounts: PickerAccountsSnapshot = {}
-+    const publish = (source: PickerAccountsSnapshot) => {
-+      if (!cancelled) {
-+        accounts = { ...accounts, ...source }
-+        setSnapshot({ target, available: connectedAgents(accounts) })
-+      }
-+    }
-+    void callRuntimeRpc<PickerAccountsSnapshot>(target, 'accounts.list', {}).then(publish, () => {})
-+    void callAntigravityAccounts(target, { runtime: 'host' }, 'List').then(
-+      (antigravity) => publish({ antigravity }),
-+      () => {}
-+    )
-+    return () => {
-+      cancelled = true
-+    }
-+  }, [target])
-+  return snapshot && snapshot.target === target ? snapshot.available : localModelAgents
-+}
-diff --git a/src/renderer/src/components/native-chat/session/options/controls/native-chat-harness-switcher-options.ts b/src/renderer/src/components/native-chat/session/options/controls/native-chat-harness-switcher-options.ts
-index 51d20f32dc8ab9cdc5fca35aec4bbae6610716f9..8f77a82b0fee156c35a0503feca9f4e2e2279288 100644
---- a/src/renderer/src/components/native-chat/session/options/controls/native-chat-harness-switcher-options.ts
-+++ b/src/renderer/src/components/native-chat/session/options/controls/native-chat-harness-switcher-options.ts
-@@ -1,12 +1,105 @@
- import { structuredAgentLabel } from '@/lib/agent-session/launch/structured-agent-session-launch-label'
- import { isTuiAgent } from '../../../../../../../shared/agent-launch/catalog/tui-agent-config'
++++ b/src/renderer/src/components/native-chat/session/options/controls/native-chat-custom-options.ts
+@@ -0,0 +1,191 @@
++import { structuredAgentLabel } from '@/lib/agent-session/launch/structured-agent-session-launch-label'
++import { isTuiAgent } from '../../../../../../../shared/agent-launch/catalog/tui-agent-config'
 +import { agentPickerModels } from '../../../../../../../shared/agent-launch/picker/agent-launch-picker-catalog'
 +import { structuredModelEfforts } from '../../../../../../../shared/agent-session/options/model-catalog/structured-agent-session-discovered-model'
 +import type { TuiAgent } from '../../../../../../../shared/agent-launch/catalog/tui-agent'
- import type { AgentDedicatedChoices } from '../../../../../../../shared/agent-launch/choices/agent-launch-choices'
- import type {
-   AgentPickerDraft,
-   AgentPickerEntry
- } from '../../../../../../../shared/agent-launch/picker/agent-launch-picker'
- import type { AgentSessionPendingProviderSwitchSummary } from '../../../../../../../shared/agent-session/agent-session-wire'
--import type { SessionOptionDescriptor } from '../../../../../../../shared/native-chat/input/native-chat-session-options'
++import type { AgentDedicatedChoices } from '../../../../../../../shared/agent-launch/choices/agent-launch-choices'
++import type {
++  AgentPickerDraft,
++  AgentPickerEntry
++} from '../../../../../../../shared/agent-launch/picker/agent-launch-picker'
++import type { NativeChatComposerPickedSwitch } from './native-chat-harness-switcher-options'
 +import type {
 +  SessionOptionDescriptor,
 +  SessionOptionSelectChoice
 +} from '../../../../../../../shared/native-chat/input/native-chat-session-options'
 +
 +const LOCAL_QWEN4_ROUTES = [
++  'qwen-local/Qwen4-35B-A3B-IQ4_XS',
 +  'strata-qwen4/qwen4-35b-a3b',
 +  'strata/qwen4-35b-a3b',
 +  'strata/qwen3.8-fln',
@@ -76610,21 +76639,64 @@ index 51d20f32dc8ab9cdc5fca35aec4bbae6610716f9..8f77a82b0fee156c35a0503feca9f4e2
 +  }
 +  return rows
 +}
- 
- export function switchOptionsFromChoices(
-   choices: AgentDedicatedChoices
-@@ -63,15 +156,21 @@ export function isInlineHarnessOptionRow(descriptor: SessionOptionDescriptor): b
- export function buildHarnessSwitcherChatEntries(
-   entries: AgentPickerEntry[],
-   activeAgent: string,
--  selectedAgent: string
++
++export function switchOptionsFromChoices(
++  choices: AgentDedicatedChoices
++): Record<string, string> | undefined {
++  const result: Record<string, string> = {}
++  if (typeof choices.model === 'string' && choices.model.length > 0) {
++    result.model = choices.model
++  }
++  if (choices.options) {
++    for (const [key, value] of Object.entries(choices.options)) {
++      if (typeof value === 'string' && value.length > 0) {
++        result[key] = value
++      }
++    }
++  }
++  return Object.keys(result).length > 0 ? result : undefined
++}
++
++export function pendingDraftForEntry(
++  entry: AgentPickerEntry,
++  pendingSwitch: NativeChatComposerPickedSwitch | undefined
++): AgentPickerDraft | undefined {
++  if (!pendingSwitch) {
++    return undefined
++  }
++  const options: Record<string, string> = {}
++  if (pendingSwitch.effort) {
++    options.effort = pendingSwitch.effort
++  }
++  if (pendingSwitch.fastMode) {
++    options.fastMode = pendingSwitch.fastMode
++  }
++  if (pendingSwitch.serviceTier) {
++    options.serviceTier = pendingSwitch.serviceTier
++  }
++  return {
++    agent: entry.agent,
++    surface: 'chat',
++    choices: {
++      ...(pendingSwitch.model ? { model: pendingSwitch.model } : {}),
++      ...(Object.keys(options).length > 0 ? { options } : {})
++    }
++  }
++}
++
++export function isInlineHarnessOptionRow(descriptor: SessionOptionDescriptor): boolean {
++  return (
++    (descriptor.category === 'thought_level' && descriptor.kind.type === 'select') ||
++    descriptor.id === 'fastMode' ||
++    descriptor.id === 'serviceTier'
++  )
++}
++
++export function buildHarnessSwitcherChatEntries(
++  entries: AgentPickerEntry[],
++  activeAgent: string,
 +  showActiveAgent: boolean
- ): AgentPickerEntry[] {
--  const filtered = entries.filter(
--    (entry) =>
--      entry.surfaces.includes('chat') ||
--      entry.agent === activeAgent ||
--      entry.agent === selectedAgent
++): AgentPickerEntry[] {
 +  const filtered = entries.filter((entry) =>
 +    entry.agent === activeAgent
 +      ? showActiveAgent
@@ -76632,30 +76704,145 @@ index 51d20f32dc8ab9cdc5fca35aec4bbae6610716f9..8f77a82b0fee156c35a0503feca9f4e2
 +        entry.catalog.origin !== 'unknown' &&
 +        !entry.catalog.unavailable &&
 +        entry.catalog.models.length > 0
-   )
--  if (isTuiAgent(activeAgent) && !filtered.some((entry) => entry.agent === activeAgent)) {
++  )
 +  if (
 +    showActiveAgent &&
 +    isTuiAgent(activeAgent) &&
 +    !filtered.some((entry) => entry.agent === activeAgent)
 +  ) {
-     return [
-       {
-         agent: activeAgent,
++    return [
++      {
++        agent: activeAgent,
++        label: structuredAgentLabel(activeAgent),
++        rows: [],
++        surfaces: ['chat'],
++        defaultSurface: 'chat',
++        terminal: {},
++        structured: {},
++        catalog: { origin: 'unknown' },
++        catalogRead: 'settled'
++      },
++      ...filtered
++    ]
++  }
++  return filtered
++}
+diff --git a/src/renderer/src/components/native-chat/session/options/controls/native-chat-harness-switcher-accounts.ts b/src/renderer/src/components/native-chat/session/options/controls/native-chat-harness-switcher-accounts.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..57123c52d7640542b799cdfe508af80627ea34bd
+--- /dev/null
++++ b/src/renderer/src/components/native-chat/session/options/controls/native-chat-harness-switcher-accounts.ts
+@@ -0,0 +1,95 @@
++import { useEffect, useState } from 'react'
++import { callAntigravityAccounts } from '@/runtime/provider-accounts/sign-in/runtime-antigravity-accounts-client'
++import { callRuntimeRpc } from '@/runtime/rpc/calls/runtime-rpc-call'
++import type { AntigravityAccountState } from '../../../../../../../shared/agent-accounts/antigravity/antigravity-account-types'
++import type {
++  ClaudeRateLimitAccountsState,
++  CodexRateLimitAccountsState,
++  ManagedDataAccountsState
++} from '../../../../../../../shared/agent-accounts/managed-account-types'
++import type { TuiAgent } from '../../../../../../../shared/agent-launch/catalog/tui-agent'
++import type { RateLimitState } from '../../../../../../../shared/agent-usage/rate-limits/rate-limit-types'
++import type { RuntimeClientTarget } from '../../../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
++
++type PickerAccountsSnapshot = {
++  antigravity?: AntigravityAccountState
++  claude?: ClaudeRateLimitAccountsState
++  codex?: CodexRateLimitAccountsState
++  devin?: ManagedDataAccountsState
++  opencode?: ManagedDataAccountsState
++  rateLimits?: RateLimitState | null
++}
++
++const localModelAgents: ReadonlySet<TuiAgent> = new Set(['opencode2', 'pi'])
++
++function connectedAgents({
++  antigravity,
++  claude,
++  codex,
++  devin,
++  opencode,
++  rateLimits
++}: PickerAccountsSnapshot): ReadonlySet<TuiAgent> {
++  const checks = [
++    ['codex', codex?.activeAccountId || codex?.systemDefault?.hasAuth],
++    [
++      'antigravity',
++      !antigravity?.chatAgySignedOut &&
++        (antigravity?.currentAccount ||
++          antigravity?.activeAccountId ||
++          rateLimits?.antigravity?.status === 'ok')
++    ],
++    [
++      'claude',
++      claude?.systemDefaultEmail ||
++        claude?.accounts.some(
++          (account) => account.id === claude.activeAccountId && !account.needsSignIn
++        ) ||
++        rateLimits?.claude?.status === 'ok'
++    ],
++    ['grok', rateLimits?.grokAuthConfigured],
++    ['cursor', rateLimits?.cursorAuthConfigured],
++    ['copilot', rateLimits?.copilotAuthConfigured],
++    ['kimi', rateLimits?.kimi?.status === 'ok'],
++    ['muse', rateLimits?.muse?.status === 'ok'],
++    ['zcode', rateLimits?.zcodePlanApiKeyConfigured],
++    ['dsh', rateLimits?.deepseekApiKeyConfigured],
++    ['opencode', opencode?.activeAccountId],
++    ['devin', devin?.activeAccountId]
++  ] as const
++  return new Set([
++    ...localModelAgents,
++    ...checks.filter(([, connected]) => connected).map(([agent]) => agent)
++  ])
++}
++
++export function useHarnessSwitcherAccounts(
++  target: RuntimeClientTarget | undefined
++): ReadonlySet<TuiAgent> {
++  const [snapshot, setSnapshot] = useState<{
++    target: RuntimeClientTarget
++    available: ReadonlySet<TuiAgent>
++  } | null>(null)
++  useEffect(() => {
++    if (!target) {
++      return
++    }
++    let cancelled = false
++    let accounts: PickerAccountsSnapshot = {}
++    const publish = (source: PickerAccountsSnapshot) => {
++      if (!cancelled) {
++        accounts = { ...accounts, ...source }
++        setSnapshot({ target, available: connectedAgents(accounts) })
++      }
++    }
++    void callRuntimeRpc<PickerAccountsSnapshot>(target, 'accounts.list', {}).then(publish, () => {})
++    void callAntigravityAccounts(target, { runtime: 'host' }, 'List').then(
++      (antigravity) => publish({ antigravity }),
++      () => {}
++    )
++    return () => {
++      cancelled = true
++    }
++  }, [target])
++  return snapshot && snapshot.target === target ? snapshot.available : localModelAgents
++}
 diff --git a/src/renderer/src/components/onboarding/landing/Landing.tsx b/src/renderer/src/components/onboarding/landing/Landing.tsx
-index 2ce5179158e7a520168211fed1065e3500cbcd41..563a7f65b0af5aa2f11a647a0e9a5ac33a58b90c 100644
+index ff065170890f2072e535d819412134bb4879c292..dd788f2bdd282f06a6cc9e3d1168da4c577c99fe 100644
 --- a/src/renderer/src/components/onboarding/landing/Landing.tsx
 +++ b/src/renderer/src/components/onboarding/landing/Landing.tsx
-@@ -1,6 +1,5 @@
+@@ -1,6 +1,6 @@
 -import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
 -import { AlertTriangle, ExternalLink, FolderPlus, GitBranchPlus, Star, X } from 'lucide-react'
 -import { cn } from '../../../lib/class-names'
++import { appStoreActions } from '@/store/actions'
 +import { useEffect, useEffectEvent, useState } from 'react'
 +import { AlertTriangle, ExternalLink, FolderPlus, GitBranchPlus, X } from 'lucide-react'
  import { useAppStore } from '../../../store/index'
  import { isGitRepoKind } from '../../../../../shared/repository/repo-kind'
  import type { Repo } from '../../../../../shared/repository/repo-types'
-@@ -9,134 +8,11 @@ import {
+@@ -9,137 +9,11 @@ import {
    githubProjectKeys,
    isPreflightIssueDismissed
  } from './landing-preflight-dismissal'
@@ -76667,12 +76854,15 @@ index 2ce5179158e7a520168211fed1065e3500cbcd41..563a7f65b0af5aa2f11a647a0e9a5ac3
  import { useLandingPreflightRuntime } from './landing-preflight-runtime'
 -import { useLandingOrcaStarState, type LandingStarState } from './landing-github-star-state'
  import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
+-import { openProjectWindowCreateComposer } from '@/lib/workspace/creation/project-window-create-target'
+-import { isProjectWindow } from '@/lib/workspace/ownership/window-ownership-client'
 -import {
 -  LANDING_ACTION_BUTTON_CLASS,
 -  LandingBrand,
 -  LandingShortcutList,
 -  type LandingShortcutItem
 -} from './landing-layout'
+-import { appStoreActions } from '@/store/actions'
 -
 -// Do not deep-link to /stargazers: GitHub 404s that page for users without repo write access.
 -const ORCA_GITHUB_URL = 'https://github.com/stablyai/orca'
@@ -76792,7 +76982,7 @@ index 2ce5179158e7a520168211fed1065e3500cbcd41..563a7f65b0af5aa2f11a647a0e9a5ac3
  
  function dismissedPreflightIssueIds(issues: PreflightIssue[], repos: readonly Repo[]): Set<string> {
    return new Set(
-@@ -178,14 +54,10 @@ function PreflightBanner({
+@@ -181,14 +55,10 @@ function PreflightBanner({
      setDismissed((prev) => new Set(prev).add(issue.id))
    }
  
@@ -76810,7 +77000,7 @@ index 2ce5179158e7a520168211fed1065e3500cbcd41..563a7f65b0af5aa2f11a647a0e9a5ac3
            <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-500/70" />
            <div className="min-w-0 flex-1 space-y-0.5">
              <p className="text-[13px] font-medium leading-snug text-foreground">{issue.title}</p>
-@@ -211,6 +83,19 @@ function PreflightBanner({
+@@ -214,6 +84,19 @@ function PreflightBanner({
        ))}
      </div>
    )
@@ -76830,7 +77020,7 @@ index 2ce5179158e7a520168211fed1065e3500cbcd41..563a7f65b0af5aa2f11a647a0e9a5ac3
  }
  
  export default function Landing(): React.JSX.Element {
-@@ -222,75 +107,38 @@ export default function Landing(): React.JSX.Element {
+@@ -225,82 +108,38 @@ export default function Landing(): React.JSX.Element {
      repos.length > 0 && repos.every((repo) => isGitRepoKind(repo))
        ? t('auto.components.NewWorkspaceComposerModal.createWorktree', 'Create worktree')
        : t('auto.components.NewWorkspaceComposerModal.createWorkspace', 'Create workspace')
@@ -76861,6 +77051,14 @@ index 2ce5179158e7a520168211fed1065e3500cbcd41..563a7f65b0af5aa2f11a647a0e9a5ac3
 -    nextWorktreeShortcut,
 -    previousWorktreeShortcut
 -  ])
+-
+-  const projectScoped = isProjectWindow()
+-  const handleCreateWorkspace = (): void => {
+-    if (projectScoped && openProjectWindowCreateComposer('unknown')) {
+-      return
+-    }
+-    openModal('new-workspace-composer', { telemetrySource: 'unknown' })
+-  }
  
    return (
 -    <div className="absolute inset-0 flex items-center justify-center bg-background">
@@ -76880,15 +77078,14 @@ index 2ce5179158e7a520168211fed1065e3500cbcd41..563a7f65b0af5aa2f11a647a0e9a5ac3
 -          </p>
 -
 -          <div className="flex items-center justify-center gap-2.5 flex-wrap">
--            <button className={LANDING_ACTION_BUTTON_CLASS} onClick={() => openModal('add-repo')}>
--              <FolderPlus className="size-3.5" />
--              {t('auto.components.Landing.f9eaa9e12d', 'Add project')}
--            </button>
+-            {!projectScoped && (
+-              <button className={LANDING_ACTION_BUTTON_CLASS} onClick={() => openModal('add-repo')}>
+-                <FolderPlus className="size-3.5" />
+-                {t('auto.components.Landing.f9eaa9e12d', 'Add project')}
+-              </button>
+-            )}
 -
--            <button
--              className={LANDING_ACTION_BUTTON_CLASS}
--              onClick={() => openModal('new-workspace-composer', { telemetrySource: 'unknown' })}
--            >
+-            <button className={LANDING_ACTION_BUTTON_CLASS} onClick={handleCreateWorkspace}>
 -              <GitBranchPlus className="size-3.5" />
 -              {createActionLabel}
 -            </button>
@@ -77032,21 +77229,18 @@ index a01e8f7c15ac8abe4e289fdcf2d581434ea9b660..ec1eddfc59202d87cf1f6f9d297d2e49
 -  )
 -}
 diff --git a/src/renderer/src/components/right-sidebar/RightSidebar.tsx b/src/renderer/src/components/right-sidebar/RightSidebar.tsx
-index 8d8371845c17c852a79b133118f9a41aaea2d0ea..8116f9105933717ebb6115979a71933b9cccaf06 100644
+index cc7bd06316c83c201734be292e6c2fa49a1449f3..9255a9150ff31a13bad4ddf111d13dc52a56ce51 100644
 --- a/src/renderer/src/components/right-sidebar/RightSidebar.tsx
 +++ b/src/renderer/src/components/right-sidebar/RightSidebar.tsx
-@@ -4,6 +4,7 @@ import { useAppStore } from '@/store/index'
- import { useShallow } from 'zustand/react/shallow'
- import { cn } from '@/lib/class-names'
- import { useSidebarResize } from '@/hooks/useSidebarResize'
+@@ -1,3 +1,4 @@
 +import { useSidebarTransitionPresence } from '@/hooks/use-sidebar-transition-presence'
- import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from '@/components/ui/tooltip'
- import { ContextMenu, ContextMenuTrigger } from '@/components/ui/context-menu'
- import { DndContext, PointerSensor, useSensor, useSensors, closestCenter } from '@dnd-kit/core'
-@@ -209,8 +210,11 @@ function RightSidebarInner(): React.JSX.Element {
-     [containerRef]
-   )
- 
+ import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+ import { useSharedBotPendingBot } from '@/lib/shared-bot-pending-open'
+ import { RightSidebarPendingBotChats } from './RightSidebarPendingBotChats'
+@@ -198,8 +199,11 @@ function RightSidebarInner(): React.JSX.Element {
+   // takes the panel space instead, so the plugin panel is hidden (and kept if it opted in).
+   const showsPanels = rightSidebarOpen && !creatingWorktree && !pendingBot
+   const shownPluginPanel = shownPluginPanelTab(showsPanels, effectiveTab)
 -  const panelContent = rightSidebarOpen ? (
 -    <div className="flex flex-col flex-1 min-h-0 overflow-hidden scrollbar-sleek-parent">
 +  const panelContent = useSidebarTransitionPresence(rightSidebarOpen) ? (
@@ -77054,19 +77248,19 @@ index 8d8371845c17c852a79b133118f9a41aaea2d0ea..8116f9105933717ebb6115979a71933b
 +      inert={!rightSidebarOpen}
 +      className="flex flex-col flex-1 min-h-0 overflow-hidden scrollbar-sleek-parent"
 +    >
-       {creatingWorktree ? (
-         <div className="flex flex-1 items-center justify-center px-4 text-center text-[11px] text-muted-foreground">
-           {t(
-@@ -311,6 +315,7 @@ function RightSidebarInner(): React.JSX.Element {
-     >
+       {pendingBot ? (
+         <RightSidebarPendingBotChats bot={pendingBot} />
+       ) : creatingWorktree ? (
+@@ -318,6 +322,7 @@ function RightSidebarInner(): React.JSX.Element {
        <div
          ref={containerRef}
+         // main.css [data-shell-card] lets the open panel reach the window's right edge.
 +        data-orca-sidebar-width="right"
+         data-right-sidebar-open={rightSidebarOpen ? '' : undefined}
          className={cn(
            'relative flex-shrink-0 flex flex-row',
-           // Allow the open resize handle to overflow; at width zero, clip mounted content and icons.
 diff --git a/src/renderer/src/components/settings/appearance/AppearancePane.tsx b/src/renderer/src/components/settings/appearance/AppearancePane.tsx
-index fe7c96d56082aac467b5ec183c4f190974398a56..c2eaac807e1ba3e28b2cf368306f15acbdbd577d 100644
+index 3953e007c62d92dcbd690ec26efbfbc7262eeb75..d8d2240f6947170f400732f5a9edf6be994b2534 100644
 --- a/src/renderer/src/components/settings/appearance/AppearancePane.tsx
 +++ b/src/renderer/src/components/settings/appearance/AppearancePane.tsx
 @@ -5,6 +5,7 @@ import type { GlobalSettings } from '../../../../../shared/settings/global-setti
@@ -77077,7 +77271,7 @@ index fe7c96d56082aac467b5ec183c4f190974398a56..c2eaac807e1ba3e28b2cf368306f15ac
  import { SearchableSetting } from '../section-layout/SearchableSetting'
  import { SettingsGroup } from '../section-layout/SettingsGroup'
  import { matchesSettingsSearch } from '../search/settings-search'
-@@ -163,6 +164,12 @@ export function AppearancePane({
+@@ -170,6 +171,12 @@ export function AppearancePane({
  
    return (
      <>
@@ -77212,18 +77406,18 @@ index 0000000000000000000000000000000000000000..afd8e16c35532d67264475bf7f9e325a
 +  )
 +}
 diff --git a/src/renderer/src/components/settings/appearance/appearance-search.ts b/src/renderer/src/components/settings/appearance/appearance-search.ts
-index b9a7f4414cad1e019b09e021a7cc6b33244bbab1..cbdc3eed5afbe7033fcff2e1df8f0d6d6245fba5 100644
+index 21663f9352f3c2692ea2d6dae9a46bc6b395a24c..c5e1fb8fea25c2878b200663900fefc2e80e19a1 100644
 --- a/src/renderer/src/components/settings/appearance/appearance-search.ts
 +++ b/src/renderer/src/components/settings/appearance/appearance-search.ts
-@@ -13,6 +13,7 @@ import { getStatusBarUsageFormatEntry } from './appearance-status-bar-usage-form
- import { getMenuBarIconEntries, getSystemTrayEntries } from './appearance-system-presence-search'
- import { getReduceVisualEffectsEntries } from './appearance-reduce-visual-effects-search'
- import { getAppIconEntries } from './appearance-app-icon-search'
+@@ -18,6 +18,7 @@ import {
+   getThemeEntries,
+   getThemeSlotSearchEntries
+ } from './appearance-theme-slot-search'
 +import { windowWallpaperSearchEntry } from './WindowWallpaperSetting'
  
- export const getThemeEntries = createLocalizedCatalog((): SettingsSearchEntry[] => [
-   {
-@@ -267,6 +268,7 @@ export const getStatusBarEntries = createLocalizedCatalog((): SettingsSearchEntr
+ export { getThemeEntries }
+ 
+@@ -255,6 +256,7 @@ export const getStatusBarEntries = createLocalizedCatalog((): SettingsSearchEntr
  ])
  
  const getAppearanceSectionEntries = createLocalizedCatalog((): SettingsSearchEntry[] => [
@@ -77232,10 +77426,10 @@ index b9a7f4414cad1e019b09e021a7cc6b33244bbab1..cbdc3eed5afbe7033fcff2e1df8f0d6d
      title: translate('auto.components.settings.AppearancePane.interfaceTitle', 'Interface')
    },
 diff --git a/src/renderer/src/components/sidebar/SidebarBotsSplit.tsx b/src/renderer/src/components/sidebar/SidebarBotsSplit.tsx
-index 71b397996e2e262234082df96d1908e4dd5b2e07..f562e9feea6cecd4c3acaac4c4906be66f2da2fa 100644
+index a4590a71d413619b8cfcd92a598d7cac43128e35..29d9bbfa914869b60dde2f6c273d98ad1cf58493 100644
 --- a/src/renderer/src/components/sidebar/SidebarBotsSplit.tsx
 +++ b/src/renderer/src/components/sidebar/SidebarBotsSplit.tsx
-@@ -83,7 +83,7 @@ export function SidebarBotsSplit({
+@@ -84,7 +84,7 @@ export function SidebarBotsSplit({
    projectsFirst = false,
    children
  }: {
@@ -77244,15 +77438,15 @@ index 71b397996e2e262234082df96d1908e4dd5b2e07..f562e9feea6cecd4c3acaac4c4906be6
    projectsCollapsed?: boolean
    projectsFirst?: boolean
    children: React.ReactNode
-@@ -92,7 +92,6 @@ export function SidebarBotsSplit({
+@@ -93,7 +93,6 @@ export function SidebarBotsSplit({
    const savedHeight = useAppStore((s) => s.sidebarBotsHeight)
-   const setSidebarBotsHeight = useAppStore((s) => s.setSidebarBotsHeight)
+   const setSidebarBotsHeight = appStoreActions.setSidebarBotsHeight
    const collapsed = useAppStore((s) => s.collapsedGroups.has(BOTS_GROUP_KEY))
 -  const fillsSidebar = projectsCollapsed && !collapsed
    const resizeDirection = projectsFirst ? -1 : 1
    // Set from drag start until the drag ends: only then do applied sizes move the search hold.
    const dragRef = useRef<ResizeStart | null>(null)
-@@ -100,7 +99,7 @@ export function SidebarBotsSplit({
+@@ -101,7 +100,7 @@ export function SidebarBotsSplit({
    const { containerRef, onResizeStart, isResizing } = useSidebarResize<HTMLDivElement>({
      axis: 'y',
      isOpen: true,
@@ -77261,7 +77455,7 @@ index 71b397996e2e262234082df96d1908e4dd5b2e07..f562e9feea6cecd4c3acaac4c4906be6
      minWidth: SIDEBAR_BOTS_MIN_HEIGHT,
      maxWidth: Infinity,
      deltaSign: resizeDirection,
-@@ -175,8 +174,7 @@ export function SidebarBotsSplit({
+@@ -176,8 +175,7 @@ export function SidebarBotsSplit({
        className={cn(
          'relative flex min-h-12 flex-col border-worktree-sidebar-section-divider pb-2',
          projectsFirst ? 'scroll-mt-1 border-t' : 'scroll-mb-1 border-b',
@@ -77272,51 +77466,47 @@ index 71b397996e2e262234082df96d1908e4dd5b2e07..f562e9feea6cecd4c3acaac4c4906be6
      >
        {children}
 diff --git a/src/renderer/src/components/sidebar/chrome/SidebarNav.tsx b/src/renderer/src/components/sidebar/chrome/SidebarNav.tsx
-index 49274617f8088906d7a445e698888fff6f030fd0..e68c60dff7d36f94dc65612d771d3618d145a32e 100644
+index ac351eca314578546bc288dbc57ce5e138cc0285..d0f5ad59d6261fdee2631fcf6bd356def97fd1ba 100644
 --- a/src/renderer/src/components/sidebar/chrome/SidebarNav.tsx
 +++ b/src/renderer/src/components/sidebar/chrome/SidebarNav.tsx
-@@ -16,6 +16,7 @@ import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
- import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
- import { useBotsEnabled } from '@/lib/bot-catalog'
- import { selectAppRailVisible } from '../../app-rail/app-rail-layout'
+@@ -1,3 +1,4 @@
 +import './sidebar-nav-layout.css'
- 
- export function shouldShowMobileButton(
-   settings: Partial<Pick<GlobalSettings, 'showMobileButton'>> | null | undefined
-@@ -102,9 +103,11 @@ const SidebarNav = React.memo(function SidebarNav() {
+ import React from 'react'
+ import { BookOpen, CalendarClock, EyeOff, Files, Search, Smartphone } from 'lucide-react'
+ import { useTranslation } from 'react-i18next'
+@@ -119,8 +120,10 @@ const SidebarNav = React.memo(function SidebarNav({
      <div
        className="flex flex-col gap-0.5 px-2 pt-2 pb-1"
        data-contextual-tour-target="sidebar-navigation"
 +      data-orca-sidebar-navigation
      >
        <button
-         type="button"
 +        data-orca-sidebar-search
+         type="button"
          onClick={() => openModal('worktree-palette')}
          aria-label={
-           botsEnabled
-@@ -206,6 +209,7 @@ const SidebarNav = React.memo(function SidebarNav() {
-             <button
-               type="button"
-               onClick={openAutomationsPage}
-+              data-sidebar-nav-entry
-               aria-current={automationsActive ? 'page' : undefined}
-               className={cn(
-                 'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] font-medium tracking-tight transition-colors',
-@@ -238,6 +242,7 @@ const SidebarNav = React.memo(function SidebarNav() {
-         <ContextMenu>
-           <ContextMenuTrigger asChild>
-             <div
-+              data-sidebar-nav-entry
-               className={cn(
-                 'group flex w-full items-center rounded-md text-[13px] font-medium tracking-tight transition-colors',
-                 mobileActive
+@@ -233,6 +236,7 @@ const SidebarNav = React.memo(function SidebarNav({
+                 <button
+                   type="button"
+                   onClick={openAutomationsPage}
++                  data-sidebar-nav-entry
+                   aria-current={automationsActive ? 'page' : undefined}
+                   className={cn(
+                     'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] font-medium tracking-tight transition-colors',
+@@ -265,6 +269,7 @@ const SidebarNav = React.memo(function SidebarNav({
+             <ContextMenu>
+               <ContextMenuTrigger asChild>
+                 <div
++                  data-sidebar-nav-entry
+                   className={cn(
+                     'group flex w-full items-center rounded-md text-[13px] font-medium tracking-tight transition-colors',
+                     mobileActive
 diff --git a/src/renderer/src/components/sidebar/chrome/sidebar-nav-layout.css b/src/renderer/src/components/sidebar/chrome/sidebar-nav-layout.css
 new file mode 100644
-index 0000000000000000000000000000000000000000..e40f3d6e9871f5675738a873f0264ec866979c2e
+index 0000000000000000000000000000000000000000..f7e8ec158fb8c3bcb33b4a841d4649733250ad66
 --- /dev/null
 +++ b/src/renderer/src/components/sidebar/chrome/sidebar-nav-layout.css
-@@ -0,0 +1,262 @@
+@@ -0,0 +1,266 @@
 +#root [data-orca-sidebar-navigation] {
 +  --orca-sidebar-row-height: 36px;
 +  --orca-sidebar-row-inset: 12px;
@@ -77326,7 +77516,11 @@ index 0000000000000000000000000000000000000000..e40f3d6e9871f5675738a873f0264ec8
 +
 +#root
 +  [data-orca-sidebar-navigation]
-+  :is([data-orca-sidebar-shortcuts] > *, [data-orca-sidebar-search], [data-sidebar-nav-entry]) {
++  :is(
++    [data-orca-sidebar-shortcuts] > :is(div, button),
++    [data-orca-sidebar-search],
++    [data-sidebar-nav-entry]
++  ) {
 +  box-sizing: border-box;
 +  inline-size: 100%;
 +  block-size: var(--orca-sidebar-row-height);
@@ -77580,18 +77774,28 @@ index 0000000000000000000000000000000000000000..e40f3d6e9871f5675738a873f0264ec8
 +  }
 +}
 diff --git a/src/renderer/src/components/sidebar/index.tsx b/src/renderer/src/components/sidebar/index.tsx
-index 8e5ef72143c0f17dc519a7602fefa35c9b592914..bf223c6b6921d7b8230f3e309f9ad330a3ea4bc9 100644
+index 23926bbd5f858d1aa177bfecf0488fcbf6b96080..f1ffcf5e989cb8f0854692706f9cf6f749df8037 100644
 --- a/src/renderer/src/components/sidebar/index.tsx
 +++ b/src/renderer/src/components/sidebar/index.tsx
-@@ -11,6 +11,7 @@ import {
+@@ -10,6 +10,7 @@ import {
  import { useAppStore } from '@/store/index'
  import { TooltipProvider } from '@/components/ui/tooltip'
  import { useSidebarResize } from '@/hooks/useSidebarResize'
 +import { useSidebarTransitionPresence } from '@/hooks/use-sidebar-transition-presence'
  import SidebarHeader from './chrome/SidebarHeader'
  import SidebarNav from './chrome/SidebarNav'
- import { setSidebarLiveWidth } from './chrome/sidebar-live-width'
-@@ -97,7 +98,7 @@ function Sidebar({
+ import { ScopedWindowSidebarHost } from './chrome/TabWindowSidebarHost'
+@@ -73,9 +74,6 @@ const AgentDashboardSidebarHost = lazyWithRetry(
+   () => import('../dashboard/sidebar/AgentDashboardSidebarHost')
+ )
+ 
+-const MIN_WIDTH = 220
+-const MAX_WIDTH = 500
+-
+ type SidebarProps = {
+   worktreeScrollOffsetRef: React.MutableRefObject<number>
+   worktreeScrollAnchorRef: React.MutableRefObject<VirtualizedScrollAnchor>
+@@ -89,7 +87,7 @@ function Sidebar({
    const sidebarOpen = useAppStore(selectWorkspaceListOpen)
    // Why the saved choice: a rail page only hides the rows (zero width, inert), so their drafts, open dialogs, sort
    // session and smart-sort latch survive the visit; only the user's own collapse unmounts them.
@@ -77600,10 +77804,21 @@ index 8e5ef72143c0f17dc519a7602fefa35c9b592914..bf223c6b6921d7b8230f3e309f9ad330
    const hiddenByRailPage = useAppStore(selectRailPageHidesWorkspaceList)
    useRailPageListFocusRelease(hiddenByRailPage)
    const sidebarWidth = useAppStore((s) => s.sidebarWidth)
-@@ -300,12 +301,13 @@ function Sidebar({
-         <div
-           ref={sidebarRef}
+@@ -190,8 +188,8 @@ function Sidebar({
+   const { containerRef, onResizeStart } = useSidebarResize<HTMLDivElement>({
+     isOpen: sidebarOpen,
+     width: sidebarWidth,
+-    minWidth: MIN_WIDTH,
+-    maxWidth: MAX_WIDTH,
++    minWidth: 220,
++    maxWidth: 500,
+     deltaSign: 1,
+     setWidth: setSidebarWidth,
+     onDraftWidthChange: setSidebarLiveWidth
+@@ -319,12 +317,13 @@ function Sidebar({
            data-sidebar-content-shell=""
+           // Lets the app-rail shell fill the content panel's rounded corners with the tint (main.css).
+           data-sidebar-tinted={leftSidebarStyle ? '' : undefined}
 +          data-orca-sidebar-width="left"
            id={WORKSPACE_LIST_REGION_ID}
            className="relative min-h-0 flex-shrink-0 bg-worktree-sidebar flex flex-col overflow-hidden"
@@ -77613,7 +77828,7 @@ index 8e5ef72143c0f17dc519a7602fefa35c9b592914..bf223c6b6921d7b8230f3e309f9ad330
 -          aria-hidden={hiddenByRailPage || undefined}
 +          inert={!sidebarOpen || hiddenByRailPage || undefined}
 +          aria-hidden={!sidebarOpen || hiddenByRailPage || undefined}
-           {...dropHandlers}
+           {...(setScoped ? {} : dropHandlers)}
          >
            {rowsMounted && (
 diff --git a/src/renderer/src/components/sidebar/sidebar-entry-icons.tsx b/src/renderer/src/components/sidebar/sidebar-entry-icons.tsx
@@ -77732,18 +77947,18 @@ index 0000000000000000000000000000000000000000..971bd1232689e850e2288b155d5564dc
 +  )
 +}
 diff --git a/src/renderer/src/components/sidebar/workspace-actions/context-menu/WorktreeContextMenuPopup.tsx b/src/renderer/src/components/sidebar/workspace-actions/context-menu/WorktreeContextMenuPopup.tsx
-index 398abeb4e7e11eb5d6458538e8998cd882139be9..58df83751b80fa07facf8e1f6551c5183494329c 100644
+index 00af7b7d3f1e1baa19eddf0ab62aca87a3dc76a9..a8a839114977b8ffe519abea3c8c0f8b05d2bac4 100644
 --- a/src/renderer/src/components/sidebar/workspace-actions/context-menu/WorktreeContextMenuPopup.tsx
 +++ b/src/renderer/src/components/sidebar/workspace-actions/context-menu/WorktreeContextMenuPopup.tsx
-@@ -21,6 +21,7 @@ import { WorktreeNotificationMuteMenuItem } from './WorktreeNotificationMuteMenu
- import { WslMovedWorkspaceUseHereMenuItem } from '@/components/wsl-move/WslMovedUseHereMenuItem'
- import { WslMoveFolderWorkspaceMenuItem } from '@/components/wsl-move/WslMoveProjectMenuItem'
+@@ -26,6 +26,7 @@ import {
+   WslMoveProjectMenuItem
+ } from '@/components/wsl-move/WslMoveProjectMenuItem'
  import { WorktreeContextMenuDeleteItems } from './WorktreeContextMenuDeleteItems'
 +import { SidebarEntryIconMenu } from '../../sidebar-entry-icons'
  import {
    WorktreeCopySubMenu,
    WorktreeLineageSubMenu,
-@@ -176,6 +177,10 @@ export function WorktreeContextMenuPopup({
+@@ -197,6 +198,10 @@ export function WorktreeContextMenuPopup({
                  <Pencil className="size-3.5" />
                  {t('auto.components.sidebar.WorktreeContextMenu.editDetails', 'Edit Details…')}
                </DropdownMenuItem>
@@ -77755,17 +77970,14 @@ index 398abeb4e7e11eb5d6458538e8998cd882139be9..58df83751b80fa07facf8e1f6551c518
                  {worktree.isPinned ? <PinOff className="size-3.5" /> : <Pin className="size-3.5" />}
                  {worktree.isPinned
 diff --git a/src/renderer/src/components/sidebar/workspace-card/template/card-identity-parts.tsx b/src/renderer/src/components/sidebar/workspace-card/template/card-identity-parts.tsx
-index 250883898bd6b49aeb15843f92b7e9e5550234e2..1b0b383f514a2182b02e8cb25eac5dc34732ddd6 100644
+index d5fefc350f31292f77d399cb1d2b3a69f989ec1a..f39c584f3a1cba35788b1c0939447c71adaa4023 100644
 --- a/src/renderer/src/components/sidebar/workspace-card/template/card-identity-parts.tsx
 +++ b/src/renderer/src/components/sidebar/workspace-card/template/card-identity-parts.tsx
-@@ -55,6 +55,7 @@ import { useTranslate } from '@/i18n/use-translate'
- import { cn } from '@/lib/class-names'
- import { observeOffscreenAnimation } from '@/lib/window-activity/offscreen-animation-pause'
- import { handleShimmerAnimationStart } from '@/components/ui/shared-animation-clock'
+@@ -1,3 +1,4 @@
 +import { SidebarEntryIcon } from '../../sidebar-entry-icons'
- import { cardElement } from './card-template-compiler'
- 
- type Card = WorktreeCardController
+ import React from 'react'
+ import { useWslHostDistro, WslHostMark } from '@/components/wsl-host-mark/WslHostMark'
+ import { getWorktreeExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
 @@ -74,21 +75,24 @@ function CardTitle({
    // Bold and the unread dot are one signal: any unread the card speaks for, its own or a hidden one.
    const rolledUpUnread = useWorktreeCardRolledUpUnread()
@@ -77773,8 +77985,8 @@ index 250883898bd6b49aeb15843f92b7e9e5550234e2..1b0b383f514a2182b02e8cb25eac5dc3
 -    <WorktreeTitleInlineRename
 -      displayName={card.visibleCardTitle}
 -      disabled={card.isDeleting || affiliateListMode}
--      showUnreadEmphasis={card.showUnreadEmphasis || rolledUpUnread}
--      dimReadTitle={props.dimWhenRead === true && !card.isActiveSurface}
+-      showUnreadEmphasis={!isWindowMarker && (card.showUnreadEmphasis || rolledUpUnread)}
+-      dimReadTitle={!isWindowMarker && props.dimWhenRead === true && !card.isActiveSurface}
 -      className="text-[13px] leading-5"
 -      editingClassName="flex-1"
 -      titleWrapper={props.tooltip === false ? withoutTitleTooltip : undefined}
@@ -77790,8 +78002,8 @@ index 250883898bd6b49aeb15843f92b7e9e5550234e2..1b0b383f514a2182b02e8cb25eac5dc3
 +      <WorktreeTitleInlineRename
 +        displayName={card.visibleCardTitle}
 +        disabled={card.isDeleting || affiliateListMode}
-+        showUnreadEmphasis={card.showUnreadEmphasis || rolledUpUnread}
-+        dimReadTitle={props.dimWhenRead === true && !card.isActiveSurface}
++        showUnreadEmphasis={!isWindowMarker && (card.showUnreadEmphasis || rolledUpUnread)}
++        dimReadTitle={!isWindowMarker && props.dimWhenRead === true && !card.isActiveSurface}
 +        className="text-[13px] leading-5"
 +        editingClassName="flex-1"
 +        titleWrapper={props.tooltip === false ? withoutTitleTooltip : undefined}
@@ -77807,37 +78019,34 @@ index 250883898bd6b49aeb15843f92b7e9e5550234e2..1b0b383f514a2182b02e8cb25eac5dc3
  }
  
 diff --git a/src/renderer/src/components/sidebar/worktree-list/listing/WorktreeList.tsx b/src/renderer/src/components/sidebar/worktree-list/listing/WorktreeList.tsx
-index 295aac2143f9e6236e54ea1162f063f89e7171c7..615305953dd2510e95988ec3885591b6298ff3d0 100644
+index 4454fbce561f1a70bf9987666ca46bc2bd6a8b88..50ff0056efd832c58162e30d0778d91c30e4f60f 100644
 --- a/src/renderer/src/components/sidebar/worktree-list/listing/WorktreeList.tsx
 +++ b/src/renderer/src/components/sidebar/worktree-list/listing/WorktreeList.tsx
-@@ -37,6 +37,7 @@ import { useSidebarRevealRequests } from '../navigation/use-reveal-requests'
+@@ -40,6 +40,7 @@ import { useSidebarRevealRequests } from '../navigation/use-reveal-requests'
  import { useSidebarWorktreeFilters } from './use-filters'
  import { useSidebarWorktreeSelection } from '../navigation/use-selection'
  import { useWindowSidebarListModel } from './use-window-list-model'
 +import { buildRenderableRows } from './renderable-rows'
  import { useMainSidebarListModel } from './use-main-list-model'
+ import { useCurrentWindowProjectScope } from '@/lib/workspace/ownership/window-ownership-client'
  import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrome'
- import { ORCA_SIDEBAR_INPUTS_IS_MAIN } from '../../../../../../shared/sidebar-list/feed/sidebar-inputs-switch'
-@@ -171,6 +172,10 @@ const WorktreeList = React.memo(function WorktreeList({
-     () => (groupBy === 'repo' ? getRenderedProjectCollapseKeys(rowModel.sectionRows) : []),
-     [groupBy, rowModel.sectionRows]
+@@ -195,7 +196,7 @@ const WorktreeList = React.memo(function WorktreeList({
+     [rowModel.occurrencePlan]
    )
-+  const renderableRows = useMemo(
-+    () => buildRenderableRows(rowModel.sectionRows),
-+    [rowModel.sectionRows]
-+  )
+   const effectiveCollapsedGroups = rowModel.effectiveCollapsedGroups
+-  const { markedSectionRows, projectCollapseKeys } = useMarkedSidebarRows(rowModel, {
++  const { markedSectionRows: originalRows, projectCollapseKeys } = useMarkedSidebarRows(rowModel, {
+     visibleWorktrees,
+     groupBy,
+     repoMap,
+@@ -204,6 +205,7 @@ const WorktreeList = React.memo(function WorktreeList({
+     hidePoppedOut: filterState.hidePoppedOutWorkspaces,
+     projectWindowScope
+   })
++  const markedSectionRows = useMemo(() => buildRenderableRows(originalRows), [originalRows])
    const projectSectionCount = useMemo(
      () =>
        new Set([
-@@ -324,7 +329,7 @@ const WorktreeList = React.memo(function WorktreeList({
-       <VirtualizedWorktreeViewport
-         // Wake moves status headers; preserve viewport identity across those changes.
-         key={`group:${groupBy}:host:${filterState.visibleWorkspaceHostIds?.join(',') ?? 'all'}:lineage`}
--        rows={rowModel.sectionRows}
-+        rows={renderableRows}
-         hostOptions={rowModel.hostOptions}
-         occurrencePlan={rowModel.occurrencePlan}
-         visibleProjectRepoIdsBySection={visibleProjectRepoIdsBySection}
 diff --git a/src/renderer/src/components/sidebar/worktree-list/listing/renderable-rows.ts b/src/renderer/src/components/sidebar/worktree-list/listing/renderable-rows.ts
 index a76eca4f073e3bf3df7a64b54e959f9f5fcfcf58..13c4e159cffa28a703d211e783d53ebe29d44a29 100644
 --- a/src/renderer/src/components/sidebar/worktree-list/listing/renderable-rows.ts
@@ -77872,18 +78081,18 @@ index a76eca4f073e3bf3df7a64b54e959f9f5fcfcf58..13c4e159cffa28a703d211e783d53ebe
 +  })
  }
 diff --git a/src/renderer/src/components/sidebar/worktree-list/rows/ProjectGroupHeaderMenuContent.tsx b/src/renderer/src/components/sidebar/worktree-list/rows/ProjectGroupHeaderMenuContent.tsx
-index 90e0df7b89d6a4f8cb9a0f8bcf669c9ce14c0897..5e6593ca51bdf1ce006518b5f0ee722c595ae062 100644
+index 6ffffde682f9db05c23d49b2085b775bdfa1d5b8..d0cabda04ac5e233bf1932d79c5c02d05f1b0c1a 100644
 --- a/src/renderer/src/components/sidebar/worktree-list/rows/ProjectGroupHeaderMenuContent.tsx
 +++ b/src/renderer/src/components/sidebar/worktree-list/rows/ProjectGroupHeaderMenuContent.tsx
-@@ -6,6 +6,7 @@ import type { ProjectGroup } from '../../../../../../shared/project/groups/proje
- import type { ExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
+@@ -12,6 +12,7 @@ import {
+ } from '../../../../../../shared/execution-host/execution-host'
  import { getFolderProjectGroupRefreshHandler } from './project-group-folder-refresh'
  import { stopRepoHeaderMenuEvent } from './header-event-guards'
 +import { SidebarEntryIconMenu } from '../../sidebar-entry-icons'
  
  export function ProjectGroupHeaderMenuContent({
    groupId,
-@@ -48,6 +49,7 @@ export function ProjectGroupHeaderMenuContent({
+@@ -97,6 +98,7 @@ export function ProjectGroupHeaderMenuContent({
        <DropdownMenuItem onSelect={() => onRename(groupId, label, hostId)}>
          {t('auto.components.sidebar.WorktreeList.4d7b73658c', 'Rename group')}
        </DropdownMenuItem>
@@ -77892,46 +78101,87 @@ index 90e0df7b89d6a4f8cb9a0f8bcf669c9ce14c0897..5e6593ca51bdf1ce006518b5f0ee722c
          {t('auto.components.sidebar.WorktreeList.902115cdbe', 'Delete group')}
        </DropdownMenuItem>
 diff --git a/src/renderer/src/components/sidebar/worktree-list/rows/SectionHeader.tsx b/src/renderer/src/components/sidebar/worktree-list/rows/SectionHeader.tsx
-index b09d39d8fc179b63267b4f22c728857b5d532ffd..c159065895db025ccf73738037f9eafffb4f6e3d 100644
+index 28849c9ea1396d4a2983d216d0d3601237d5d80d..13bd296a7342cc5e5a841eff722b27406ded206e 100644
 --- a/src/renderer/src/components/sidebar/worktree-list/rows/SectionHeader.tsx
 +++ b/src/renderer/src/components/sidebar/worktree-list/rows/SectionHeader.tsx
-@@ -7,6 +7,7 @@ import { ProjectHeaderHostLabel, ProjectHeaderHostTooltip } from './ProjectHeade
+@@ -1,3 +1,4 @@
++import { sectionIcon } from './section-icon'
+ import {
+   getRootProjectHeaderKey,
+   getRootProjectHeaderOccurrenceKey
+@@ -6,8 +7,6 @@ import React from 'react'
+ import { ProjectHeaderHostLabel, ProjectHeaderHostTooltip } from './ProjectHeaderHostLabel'
  import type { VirtualItem } from '@tanstack/react-virtual'
  import { cn } from '@/lib/class-names'
- import { RepoIconGlyph } from '@/components/repo/repo-icon'
-+import { SidebarEntryIcon } from '../../sidebar-entry-icons'
- import { RepoMark } from '@/components/repo/RepoMark'
+-import { RepoIconGlyph } from '@/components/repo/repo-icon'
+-import { RepoMark } from '@/components/repo/RepoMark'
  import { RepoForkIndicator } from '@/components/repo/repo-fork-indicator'
  
-@@ -332,6 +333,15 @@ export function renderWorktreeSectionHeaderRow(
-                   className="size-4"
-                   iconClassName="size-3.5"
-                 />
-+              ) : isProjectGroupHeader && projectGroupIdForHeader ? (
-+                <SidebarEntryIcon
-+                  entry={{
-+                    scope: 'group',
-+                    id: projectGroupIdForHeader,
-+                    hostId: projectGroupHostIdForHeader
-+                  }}
-+                  fallback={<headerVisual.icon className="size-3" />}
-+                />
-               ) : (
-                 <headerVisual.icon className="size-3" />
-               )}
+ import '@/store/project-groups/project-group-owner-routing'
+@@ -329,16 +328,11 @@ export function renderWorktreeSectionHeaderRow(
+                     repoHeaderColor ? 'text-muted-foreground' : headerVisual.tone
+                   )}
+                 >
+-                  {row.repo && repoHeaderColor ? (
+-                    // Same resolved mark as the workspace cards, so auto colors and clash boxes match.
+-                    <RepoMark repo={row.repo} size="md" />
+-                  ) : row.repo ? (
+-                    <RepoIconGlyph
+-                      repoIcon={row.repo.repoIcon}
+-                      className="size-4"
+-                      iconClassName="size-3.5"
+-                    />
+-                  ) : (
++                  {sectionIcon(
++                    row.repo,
++                    Boolean(repoHeaderColor),
++                    projectGroupIdForHeader,
++                    projectGroupHostIdForHeader,
+                     <headerVisual.icon className="size-3" />
+                   )}
+                 </div>
+diff --git a/src/renderer/src/components/sidebar/worktree-list/rows/section-icon.tsx b/src/renderer/src/components/sidebar/worktree-list/rows/section-icon.tsx
+new file mode 100644
+index 0000000000000000000000000000000000000000..1a030e6fff7b944ac4c8ada6ebc7c3a3c101f15f
+--- /dev/null
++++ b/src/renderer/src/components/sidebar/worktree-list/rows/section-icon.tsx
+@@ -0,0 +1,24 @@
++import type { ComponentProps, ReactNode } from 'react'
++import { RepoIconGlyph } from '@/components/repo/repo-icon'
++import { SidebarEntryIcon } from '../../sidebar-entry-icons'
++import { RepoMark } from '@/components/repo/RepoMark'
++export function sectionIcon(
++  repo: ComponentProps<typeof RepoMark>['repo'] | null | undefined,
++  colored: boolean,
++  id: string | undefined | null,
++  hostId: string | undefined,
++  fallback: ReactNode
++) {
++  if (repo) {
++    return colored ? (
++      <RepoMark repo={repo} size="md" />
++    ) : (
++      <RepoIconGlyph repoIcon={repo.repoIcon} className="size-4" iconClassName="size-3.5" />
++    )
++  }
++  return id ? (
++    <SidebarEntryIcon entry={{ scope: 'group', id, hostId }} fallback={fallback} />
++  ) : (
++    fallback
++  )
++}
 diff --git a/src/renderer/src/components/worktree-creation/PendingNativeChatCreation.tsx b/src/renderer/src/components/worktree-creation/PendingNativeChatCreation.tsx
-index 6d25c184c168ce3a916b8f9c9e2887388ee6f673..cab0b59837a3cecbc73fa0188ed437d5df4449bb 100644
+index 3a6906b376d6488cf64d99d9718ef16ec1679ba2..2914afcedc17bbe6cb3e6898a26f59df2d93997d 100644
 --- a/src/renderer/src/components/worktree-creation/PendingNativeChatCreation.tsx
 +++ b/src/renderer/src/components/worktree-creation/PendingNativeChatCreation.tsx
-@@ -224,7 +224,7 @@ export default function PendingNativeChatCreation({
-               </div>
-             </div>
-           ) : (
--            <NativeChatEmptyState kind="empty" agent={agent} />
-+            <NativeChatEmptyState kind="empty" />
-           )}
-         </div>
-         <NativeChatComposer
+@@ -259,7 +259,6 @@ export default function PendingNativeChatCreation({
+                   // Before the first message the steps card is absent, so the empty chat carries the workspace loader.
+                   <NativeChatEmptyState
+                     kind="empty"
+-                    agent={agent}
+                     status={<PendingCreationStatusLine entry={entry} />}
+                   />
+                 )}
 diff --git a/src/renderer/src/hooks/use-sidebar-transition-presence.ts b/src/renderer/src/hooks/use-sidebar-transition-presence.ts
 new file mode 100644
 index 0000000000000000000000000000000000000000..a080f9d49601ed071c6ff695848537d7ef389ab3
@@ -77961,20 +78211,20 @@ index 0000000000000000000000000000000000000000..a080f9d49601ed071c6ff695848537d7
 +  return open || retained
 +}
 diff --git a/src/renderer/src/i18n/en-runtime-required.json b/src/renderer/src/i18n/en-runtime-required.json
-index e6d2fe1e4840836546973b7923e4f30106f847a0..dc84f9be9e88c6bdb744bbfcebb7efad9fccc000 100644
+index 3090790a8bc0808544cb888277c9e518c374a00b..aa0286045ae883260a538a4c5b9f7a2e5ceb9d67 100644
 --- a/src/renderer/src/i18n/en-runtime-required.json
 +++ b/src/renderer/src/i18n/en-runtime-required.json
-@@ -2829,8 +2829,7 @@
-         "botCount_one": "{{count}} bot",
+@@ -2521,8 +2521,7 @@
          "botCount_other": "{{count}} bots",
          "fileCount_one": "{{count}} file",
--        "fileCount_other": "{{count}} files",
+         "fileCount_other": "{{count}} files",
+-        "pasteSaving": "Saving pasted text…",
 -        "placeholder": "Ask anything, @ to mention files, / for commands"
-+        "fileCount_other": "{{count}} files"
++        "pasteSaving": "Saving pasted text…"
        },
        "composerErrors": {
          "commandTakesNoArguments": "Use /{{name}} without arguments.",
-@@ -3113,7 +3112,6 @@
+@@ -2839,7 +2838,6 @@
        },
        "state": {
          "empty": {
@@ -77983,10 +78233,10 @@ index e6d2fe1e4840836546973b7923e4f30106f847a0..dc84f9be9e88c6bdb744bbfcebb7efad
          },
          "error": {
 diff --git a/src/renderer/src/i18n/locales/de.json b/src/renderer/src/i18n/locales/de.json
-index 97c61d9844cb31504934ae0aaac708c3b66ee223..5ad9a6a185b48d91c4f59f71e6ddc53dbf49ee4c 100644
+index af1b66a1c019c6d7ccd330886b427a073861dec1..a2868309d2b512341aa7400aa0263743504af12e 100644
 --- a/src/renderer/src/i18n/locales/de.json
 +++ b/src/renderer/src/i18n/locales/de.json
-@@ -3979,8 +3979,6 @@
+@@ -5121,8 +5121,6 @@
        "Landing": {
          "f9eaa9e12d": "Projekt hinzufügen",
          "6ca6ff404e": "ORCA",
@@ -77995,7 +78245,7 @@ index 97c61d9844cb31504934ae0aaac708c3b66ee223..5ad9a6a185b48d91c4f59f71e6ddc53d
          "00cee697c1": "\"gh auth login\" in einem Terminal ausführen, um das GitHub-Konto zu verbinden.",
          "9f96d018b7": "GitHub CLI ist nicht authentifiziert",
          "73e1ad4282": "Orca verwendet die GitHub CLI (gh), um Pull Requests, Issues und Checks anzuzeigen.",
-@@ -3989,12 +3987,7 @@
+@@ -5131,12 +5129,7 @@
          "e5b7296d9d": "Git ist nicht installiert",
          "cd21242762": "Zum Einstieg ein Projekt hinzufügen.",
          "9c00bd4adf": "Zum Einstieg einen Arbeitsbereich in der Seitenleiste auswählen.",
@@ -78008,7 +78258,7 @@ index 97c61d9844cb31504934ae0aaac708c3b66ee223..5ad9a6a185b48d91c4f59f71e6ddc53d
          "installGit": "Git installieren",
          "installGitHubCli": "GitHub CLI installieren",
          "learnMore": "Mehr erfahren"
-@@ -21980,8 +21973,7 @@
+@@ -23709,8 +23702,7 @@
            "subtitle": "In diesem Terminal läuft kein erkannter Programmieragent."
          },
          "empty": {
@@ -78019,10 +78269,10 @@ index 97c61d9844cb31504934ae0aaac708c3b66ee223..5ad9a6a185b48d91c4f59f71e6ddc53d
        },
        "stop": "Agenten stoppen",
 diff --git a/src/renderer/src/i18n/locales/en.json b/src/renderer/src/i18n/locales/en.json
-index 2900a36d8535f775ad5c927c39252eedf0fc64c5..efc89619d4033a56df9a77a1870ed3b41f4abada 100644
+index 2fb06b1c7256158661f2ea2dedec407a7a906a54..2c9cd685961228d88093c0348cc0a885d961aa18 100644
 --- a/src/renderer/src/i18n/locales/en.json
 +++ b/src/renderer/src/i18n/locales/en.json
-@@ -93,6 +93,10 @@
+@@ -96,6 +96,10 @@
      "botsSplit": {
        "resize": "Resize bots and projects"
      },
@@ -78033,9 +78283,9 @@ index 2900a36d8535f775ad5c927c39252eedf0fc64c5..efc89619d4033a56df9a77a1870ed3b4
      "projectsSection": {
        "collapse": "Collapse {{title}}",
        "expand": "Expand {{title}}"
-@@ -2018,6 +2022,15 @@
-       "soulEmpty": "No instructions yet. Double-click or select Edit to write.",
-       "teamDisabled": "Bots are turned off by your team."
+@@ -2388,6 +2392,15 @@
+       "noTelegramBots": "No bots on Telegram yet",
+       "noLarkBots": "No bots on Feishu / Lark yet"
      },
 +    "welcomeWallpaper": {
 +      "title": "Window background",
@@ -78049,7 +78299,7 @@ index 2900a36d8535f775ad5c927c39252eedf0fc64c5..efc89619d4033a56df9a77a1870ed3b4
      "windowMaterial": {
        "description": "What shows behind translucent terminals. Requires restart.",
        "off": "Opaque",
-@@ -4296,8 +4309,6 @@
+@@ -5135,8 +5148,6 @@
        "Landing": {
          "f9eaa9e12d": "Add project",
          "6ca6ff404e": "ORCA",
@@ -78058,7 +78308,7 @@ index 2900a36d8535f775ad5c927c39252eedf0fc64c5..efc89619d4033a56df9a77a1870ed3b4
          "00cee697c1": "Run \"gh auth login\" in a terminal to connect your GitHub account.",
          "9f96d018b7": "GitHub CLI is not authenticated",
          "73e1ad4282": "Orca uses the GitHub CLI (gh) to show pull requests, issues, and checks.",
-@@ -4306,12 +4317,7 @@
+@@ -5145,12 +5156,7 @@
          "e5b7296d9d": "Git is not installed",
          "cd21242762": "Add a project to get started.",
          "9c00bd4adf": "Select a workspace from the sidebar to begin.",
@@ -78071,7 +78321,7 @@ index 2900a36d8535f775ad5c927c39252eedf0fc64c5..efc89619d4033a56df9a77a1870ed3b4
          "installGit": "Install Git",
          "installGitHubCli": "Install GitHub CLI",
          "learnMore": "Learn more"
-@@ -22191,6 +22197,7 @@
+@@ -23326,6 +23332,7 @@
          "noPty": "No live terminal — toggle back to reconnect.",
          "locked": "Input is held by another device.",
          "placeholder": "Ask anything, @ to mention files, / for commands",
@@ -78079,7 +78329,7 @@ index 2900a36d8535f775ad5c927c39252eedf0fc64c5..efc89619d4033a56df9a77a1870ed3b4
          "loadingFiles": "Loading files...",
          "noFiles": "No matching files",
          "noBots": "No bots",
-@@ -22552,9 +22559,9 @@
+@@ -23726,9 +23733,9 @@
            "subtitle": "This terminal is not running a recognized coding agent."
          },
          "empty": {
@@ -78092,19 +78342,20 @@ index 2900a36d8535f775ad5c927c39252eedf0fc64c5..efc89619d4033a56df9a77a1870ed3b4
        },
        "stop": "Stop the agent",
        "copyMessage": {
-@@ -23831,6 +23838,7 @@
-         "send": "Send"
+@@ -25118,6 +25125,8 @@
+         "replyingToYouName": "Replying to <name>your message</name>"
        },
        "harnessSwitch": {
 +        "allModels": "All models",
-         "switchTo": "Switch to {{agent}}",
++        "switchTo": "Switch to {{agent}}",
          "pendingNextTurn": "Switches to {{agent}} for your next message",
-         "failed": "Could not switch agent"
+         "queuedMessageSwitchesTo": "Queued message switches to {{agent}}",
+         "thisServer": "this server",
 diff --git a/src/renderer/src/i18n/locales/es.json b/src/renderer/src/i18n/locales/es.json
-index 59bd24a7188b70de9afbf0789a154527411901ae..caf32839e086f00f91409c8f41b996145d8a18f0 100644
+index d01fdf587ed8c4ccda5f996a9e218188ad3ffd53..972cce06bfaa6a36de88bc709d885264257090f3 100644
 --- a/src/renderer/src/i18n/locales/es.json
 +++ b/src/renderer/src/i18n/locales/es.json
-@@ -3300,8 +3300,6 @@
+@@ -4166,8 +4166,6 @@
        "Landing": {
          "f9eaa9e12d": "Agregar proyecto",
          "6ca6ff404e": "ORCA",
@@ -78113,7 +78364,7 @@ index 59bd24a7188b70de9afbf0789a154527411901ae..caf32839e086f00f91409c8f41b99614
          "00cee697c1": "Ejecuta \"gh auth login\" en una terminal para conectar tu cuenta de GitHub.",
          "9f96d018b7": "La CLI de GitHub no está autenticada",
          "73e1ad4282": "Orca usa GitHub CLI (gh) para mostrar pull requests, issues y checks.",
-@@ -3310,12 +3308,7 @@
+@@ -4176,12 +4174,7 @@
          "e5b7296d9d": "Git no está instalado",
          "cd21242762": "Agrega un proyecto para comenzar.",
          "9c00bd4adf": "Selecciona un espacio de trabajo en la barra lateral para comenzar.",
@@ -78126,7 +78377,7 @@ index 59bd24a7188b70de9afbf0789a154527411901ae..caf32839e086f00f91409c8f41b99614
          "installGit": "Instalar Git",
          "installGitHubCli": "Instalar GitHub CLI",
          "learnMore": "Más información"
-@@ -21310,8 +21303,7 @@
+@@ -22761,8 +22754,7 @@
            "subtitle": "Este terminal no está ejecutando un agente de código reconocido."
          },
          "empty": {
@@ -78137,10 +78388,10 @@ index 59bd24a7188b70de9afbf0789a154527411901ae..caf32839e086f00f91409c8f41b99614
        },
        "stop": "Detener el agente",
 diff --git a/src/renderer/src/i18n/locales/fr.json b/src/renderer/src/i18n/locales/fr.json
-index 8a992be69065dfcad17f8466a9bd8c11850bf36c..04067aaaab80f519a2ecdc2fd9f1b5ae8b8891da 100644
+index e06f73d7debd3a6ecd6c21bf9d090772c3059811..0d386dc7dbf9e6a5bf908c9b2e0e97574a91096d 100644
 --- a/src/renderer/src/i18n/locales/fr.json
 +++ b/src/renderer/src/i18n/locales/fr.json
-@@ -3682,8 +3682,6 @@
+@@ -4789,8 +4789,6 @@
        "Landing": {
          "f9eaa9e12d": "Ajouter un projet",
          "6ca6ff404e": "ORCA",
@@ -78149,7 +78400,7 @@ index 8a992be69065dfcad17f8466a9bd8c11850bf36c..04067aaaab80f519a2ecdc2fd9f1b5ae
          "00cee697c1": "Exécutez \"gh auth login\" dans un terminal pour connecter votre compte GitHub.",
          "9f96d018b7": "GitHub CLI n'est pas authentifiée",
          "73e1ad4282": "Orca utilise la GitHub CLI (gh) pour afficher les pull requests, les tickets et les vérifications.",
-@@ -3692,12 +3690,7 @@
+@@ -4799,12 +4797,7 @@
          "e5b7296d9d": "Git n'est pas installé",
          "cd21242762": "Ajoutez un projet pour commencer.",
          "9c00bd4adf": "Sélectionnez un espace de travail dans la barre latérale pour commencer.",
@@ -78162,7 +78413,7 @@ index 8a992be69065dfcad17f8466a9bd8c11850bf36c..04067aaaab80f519a2ecdc2fd9f1b5ae
          "installGit": "Installer Git",
          "installGitHubCli": "Installer GitHub CLI",
          "learnMore": "En savoir plus"
-@@ -21678,8 +21671,7 @@
+@@ -23384,8 +23377,7 @@
            "subtitle": "Ce terminal n'exécute aucun agent de code reconnu."
          },
          "empty": {
@@ -78173,10 +78424,10 @@ index 8a992be69065dfcad17f8466a9bd8c11850bf36c..04067aaaab80f519a2ecdc2fd9f1b5ae
        },
        "stop": "Arrêter l'agent",
 diff --git a/src/renderer/src/i18n/locales/ja.json b/src/renderer/src/i18n/locales/ja.json
-index b15c018b7374b5d34dea0a1f9153175bd66763de..94972e604c2fb258496df3445627b063bbb917f1 100644
+index db33797d2887262e40ca562fbed1603b6be2efff..4171431118ad24bd4e47fcf2bf5edaa629e5edde 100644
 --- a/src/renderer/src/i18n/locales/ja.json
 +++ b/src/renderer/src/i18n/locales/ja.json
-@@ -3222,8 +3222,6 @@
+@@ -4086,8 +4086,6 @@
        "Landing": {
          "f9eaa9e12d": "プロジェクトを追加",
          "6ca6ff404e": "ORCA",
@@ -78185,7 +78436,7 @@ index b15c018b7374b5d34dea0a1f9153175bd66763de..94972e604c2fb258496df3445627b063
          "00cee697c1": "ターミナルで「gh auth login」を実行して、GitHub アカウントに接続します。",
          "9f96d018b7": "GitHub CLI が認証されていません",
          "73e1ad4282": "Orca は、GitHub CLI (gh) を使用して、PR、Issue、チェックを表示します。",
-@@ -3232,12 +3230,7 @@
+@@ -4096,12 +4094,7 @@
          "e5b7296d9d": "Git がインストールされていません",
          "cd21242762": "プロジェクトを追加して開始します。",
          "9c00bd4adf": "開始するには、サイドバーからワークスペースを選択します。",
@@ -78198,7 +78449,7 @@ index b15c018b7374b5d34dea0a1f9153175bd66763de..94972e604c2fb258496df3445627b063
          "installGit": "Git をインストール",
          "installGitHubCli": "GitHub CLI をインストール",
          "learnMore": "詳しく見る"
-@@ -20849,8 +20842,7 @@
+@@ -22509,8 +22502,7 @@
            "subtitle": "このターミナルは認識されたコーディング Agent を実行していません。"
          },
          "empty": {
@@ -78209,12 +78460,12 @@ index b15c018b7374b5d34dea0a1f9153175bd66763de..94972e604c2fb258496df3445627b063
        },
        "stop": "Agent を停止",
 diff --git a/src/renderer/src/i18n/locales/ko.json b/src/renderer/src/i18n/locales/ko.json
-index bb1539226fa2382f6c5307a2c85d05a958c43a69..1ba9fb8f3465a0ee2a765cdb4d55c86f5245984d 100644
+index 9fceacd7e119f8dca4f58311e96cc936221be5f5..ce82496c31a500f083c4754884c253f64e44b70c 100644
 --- a/src/renderer/src/i18n/locales/ko.json
 +++ b/src/renderer/src/i18n/locales/ko.json
-@@ -1171,6 +1171,15 @@
-       "memoryAlreadySaved": "이미 메모리에 있는 내용입니다.",
-       "memoryNoFact": "먼저 내용을 입력하세요."
+@@ -1355,6 +1355,15 @@
+       "noTelegramBots": "Telegram에 아직 봇이 없습니다",
+       "noLarkBots": "Feishu / Lark에 아직 봇이 없습니다"
      },
 +    "welcomeWallpaper": {
 +      "title": "창 배경",
@@ -78228,7 +78479,7 @@ index bb1539226fa2382f6c5307a2c85d05a958c43a69..1ba9fb8f3465a0ee2a765cdb4d55c86f
      "windowMaterial": {
        "description": "반투명 터미널 뒤에 보이는 것을 정합니다. 다시 시작해야 합니다.",
        "off": "불투명",
-@@ -3236,8 +3245,6 @@
+@@ -4086,8 +4095,6 @@
        "Landing": {
          "f9eaa9e12d": "프로젝트 추가",
          "6ca6ff404e": "Orca",
@@ -78237,7 +78488,7 @@ index bb1539226fa2382f6c5307a2c85d05a958c43a69..1ba9fb8f3465a0ee2a765cdb4d55c86f
          "00cee697c1": "GitHub 계정을 연결하려면 터미널에서 \"gh auth login\"을 실행하세요.",
          "9f96d018b7": "GitHub CLI가 인증되지 않았습니다.",
          "73e1ad4282": "Orca는 GitHub CLI(gh)를 사용하여 PR, 이슈 및 체크를 표시합니다.",
-@@ -3246,12 +3253,7 @@
+@@ -4096,12 +4103,7 @@
          "e5b7296d9d": "Git이 설치되지 않았습니다.",
          "cd21242762": "시작하려면 프로젝트를 추가하세요.",
          "9c00bd4adf": "시작하려면 사이드바에서 워크스페이스를 선택하세요.",
@@ -78250,17 +78501,7 @@ index bb1539226fa2382f6c5307a2c85d05a958c43a69..1ba9fb8f3465a0ee2a765cdb4d55c86f
          "installGit": "Git 설치",
          "installGitHubCli": "GitHub CLI 설치",
          "learnMore": "자세히 알아보기"
-@@ -20550,6 +20552,9 @@
-       }
-     },
-     "native-chat": {
-+      "harnessSwitch": {
-+        "allModels": "전체 모델"
-+      },
-       "install": {
-         "checking": "이 호스트에서 {{agent}}이(가) 준비되었는지 확인하는 중…",
-         "cliInstall": "설치",
-@@ -20792,6 +20797,7 @@
+@@ -22174,6 +22176,7 @@
          "noPty": "라이브 터미널이 없습니다. 다시 연결하려면 다시 전환하세요.",
          "locked": "다른 기기가 입력을 제어하고 있습니다.",
          "placeholder": "무엇이든 물어보세요. @로 파일 참조, /로 명령 실행",
@@ -78268,11 +78509,11 @@ index bb1539226fa2382f6c5307a2c85d05a958c43a69..1ba9fb8f3465a0ee2a765cdb4d55c86f
          "loadingFiles": "파일 로드 중...",
          "noFiles": "일치하는 파일이 없습니다",
          "noBots": "봇 없음",
-@@ -21085,9 +21091,9 @@
+@@ -22509,9 +22512,9 @@
            "subtitle": "이 터미널은 인식된 코딩 에이전트를 실행하고 있지 않습니다."
          },
          "empty": {
--          "title": "{{value0}}님과 채팅을 시작하세요",
+-          "title": "{{value0}}과(와) 채팅을 시작하세요",
 -          "subtitle": "{{value0}}에게 코드 검사, 출력 설명 또는 변경을 요청하세요."
 -        }
 +          "title": "{{value0}}님과 채팅을 시작하세요"
@@ -78281,7 +78522,16 @@ index bb1539226fa2382f6c5307a2c85d05a958c43a69..1ba9fb8f3465a0ee2a765cdb4d55c86f
        },
        "stop": "에이전트 중지",
        "copyMessage": {
-@@ -24417,6 +24423,10 @@
+@@ -24127,6 +24130,8 @@
+         "zoomToggleLabel": "{{current}} — {{action}}"
+       },
+       "harnessSwitch": {
++        "allModels": "전체 모델",
++        "switchTo": "{{agent}}(으)로 전환",
+         "pendingNextTurn": "다음 메시지부터 {{agent}}(으)로 전환됩니다",
+         "queuedMessageSwitchesTo": "대기열의 메시지가 {{agent}}(으)로 전환됩니다",
+         "thisServer": "이 서버",
+@@ -26410,6 +26415,10 @@
      "botsSplit": {
        "resize": "봇 및 프로젝트 영역 크기 조정"
      },
@@ -78293,10 +78543,10 @@ index bb1539226fa2382f6c5307a2c85d05a958c43a69..1ba9fb8f3465a0ee2a765cdb4d55c86f
        "collapse": "{{title}} 축소",
        "expand": "{{title}} 확장"
 diff --git a/src/renderer/src/i18n/locales/pt.json b/src/renderer/src/i18n/locales/pt.json
-index 88fc8d2db5bf290e6a8d1a0347bb02aa900183cd..d6e049b05f3b877cb72fe9ef7567aada5c4ef415 100644
+index 2a89067fcf0095de89eea2843b710ccfae46c3e6..bf19e6f0ee8f3e7696584a93cc0c6d1e0060d40c 100644
 --- a/src/renderer/src/i18n/locales/pt.json
 +++ b/src/renderer/src/i18n/locales/pt.json
-@@ -21096,8 +21096,6 @@
+@@ -22850,8 +22850,6 @@
        "Landing": {
          "f9eaa9e12d": "Adicionar projeto",
          "6ca6ff404e": "ORCA",
@@ -78305,7 +78555,7 @@ index 88fc8d2db5bf290e6a8d1a0347bb02aa900183cd..d6e049b05f3b877cb72fe9ef7567aada
          "00cee697c1": "Execute \"gh auth login\" em um terminal para conectar sua conta do GitHub.",
          "9f96d018b7": "A CLI do GitHub não está autenticada",
          "73e1ad4282": "O Orca usa a CLI do GitHub (gh) para mostrar pull requests, issues e verificações.",
-@@ -21106,12 +21104,7 @@
+@@ -22860,12 +22858,7 @@
          "e5b7296d9d": "O Git não está instalado",
          "cd21242762": "Adicione um projeto para começar.",
          "9c00bd4adf": "Selecione um espaço de trabalho na barra lateral para começar.",
@@ -78318,7 +78568,7 @@ index 88fc8d2db5bf290e6a8d1a0347bb02aa900183cd..d6e049b05f3b877cb72fe9ef7567aada
          "installGit": "Instalar Git",
          "installGitHubCli": "Instalar GitHub CLI",
          "learnMore": "Saiba mais"
-@@ -22851,8 +22844,7 @@
+@@ -24687,8 +24680,7 @@
            "subtitle": "Este terminal não está executando um agente de código reconhecido."
          },
          "empty": {
@@ -78329,10 +78579,10 @@ index 88fc8d2db5bf290e6a8d1a0347bb02aa900183cd..d6e049b05f3b877cb72fe9ef7567aada
        },
        "stop": "Parar o agente",
 diff --git a/src/renderer/src/i18n/locales/ru.json b/src/renderer/src/i18n/locales/ru.json
-index 17523fcc4c517d9cc7f2b91fa8601d6e5a66d113..36672e096089f78036114a0c90977738d87e591d 100644
+index 6eef711d3015770f62e846726ce24baff0d73653..eec2284c42c710d01edc05dfd0370f509a311376 100644
 --- a/src/renderer/src/i18n/locales/ru.json
 +++ b/src/renderer/src/i18n/locales/ru.json
-@@ -4107,8 +4107,6 @@
+@@ -5329,8 +5329,6 @@
        "Landing": {
          "f9eaa9e12d": "Добавить проект",
          "6ca6ff404e": "ORCA",
@@ -78341,7 +78591,7 @@ index 17523fcc4c517d9cc7f2b91fa8601d6e5a66d113..36672e096089f78036114a0c90977738
          "00cee697c1": "Выполните \"gh auth login\" в терминале, чтобы подключить учётную запись GitHub.",
          "9f96d018b7": "Вход в GitHub CLI не выполнен",
          "73e1ad4282": "Orca использует GitHub CLI (gh) для отображения запросов на слияние, задач и проверок.",
-@@ -4117,12 +4115,7 @@
+@@ -5339,12 +5337,7 @@
          "e5b7296d9d": "Git не установлен",
          "cd21242762": "Добавьте проект, чтобы начать.",
          "9c00bd4adf": "Выберите рабочее пространство в боковой панели.",
@@ -78354,7 +78604,7 @@ index 17523fcc4c517d9cc7f2b91fa8601d6e5a66d113..36672e096089f78036114a0c90977738
          "installGit": "Установить Git",
          "installGitHubCli": "Установить GitHub CLI",
          "learnMore": "Подробнее"
-@@ -22698,8 +22691,7 @@
+@@ -24540,8 +24533,7 @@
            "subtitle": "В этом терминале не запущен известный Orca агент для работы с кодом."
          },
          "empty": {
@@ -78365,10 +78615,10 @@ index 17523fcc4c517d9cc7f2b91fa8601d6e5a66d113..36672e096089f78036114a0c90977738
        },
        "stop": "Остановить агента",
 diff --git a/src/renderer/src/i18n/locales/tr.json b/src/renderer/src/i18n/locales/tr.json
-index 761e8ffa3f232f4a86e366789a073643e4dc3f92..da7480546934e4a80a2343db4780270bcadf9401 100644
+index c6d76d4ee1013ee448933b9e6ee5cec26b0c7a91..03f7b2121ef0bf96d13efacee4456a665cc56974 100644
 --- a/src/renderer/src/i18n/locales/tr.json
 +++ b/src/renderer/src/i18n/locales/tr.json
-@@ -3979,8 +3979,6 @@
+@@ -5121,8 +5121,6 @@
        "Landing": {
          "f9eaa9e12d": "Proje ekle",
          "6ca6ff404e": "ORCA",
@@ -78377,7 +78627,7 @@ index 761e8ffa3f232f4a86e366789a073643e4dc3f92..da7480546934e4a80a2343db4780270b
          "00cee697c1": "GitHub hesabınızı bağlamak için bir terminalde \"gh auth login\" komutunu çalıştırın.",
          "9f96d018b7": "GitHub CLI kimlik doğrulaması yapılmamış",
          "73e1ad4282": "Orca, pull request'leri, sorunları ve kontrolleri göstermek için GitHub CLI'yi (gh) kullanır.",
-@@ -3989,12 +3987,7 @@
+@@ -5131,12 +5129,7 @@
          "e5b7296d9d": "Git kurulu değil",
          "cd21242762": "Başlamak için bir proje ekleyin.",
          "9c00bd4adf": "Başlamak için kenar çubuğundan bir çalışma alanı seçin.",
@@ -78390,7 +78640,7 @@ index 761e8ffa3f232f4a86e366789a073643e4dc3f92..da7480546934e4a80a2343db4780270b
          "installGit": "Git'i yükle",
          "installGitHubCli": "GitHub CLI'yi yükle",
          "learnMore": "Daha fazla bilgi"
-@@ -21980,8 +21973,7 @@
+@@ -23712,8 +23705,7 @@
            "subtitle": "Bu terminalde tanınan bir kodlama ajanı çalışmıyor."
          },
          "empty": {
@@ -78401,10 +78651,10 @@ index 761e8ffa3f232f4a86e366789a073643e4dc3f92..da7480546934e4a80a2343db4780270b
        },
        "stop": "Ajanı durdur",
 diff --git a/src/renderer/src/i18n/locales/zh-Hant.json b/src/renderer/src/i18n/locales/zh-Hant.json
-index ae367a1809bc422f17e9d46b7f7347786d47609f..14c412643bd07e105754ab7f38ebb147d418eb36 100644
+index cd92226efc601d9e01587440c07c1b056877c054..e2f866087829cad9148f81299624309b0165be16 100644
 --- a/src/renderer/src/i18n/locales/zh-Hant.json
 +++ b/src/renderer/src/i18n/locales/zh-Hant.json
-@@ -3924,8 +3924,6 @@
+@@ -5121,8 +5121,6 @@
        "Landing": {
          "f9eaa9e12d": "新增專案",
          "6ca6ff404e": "ORCA",
@@ -78413,7 +78663,7 @@ index ae367a1809bc422f17e9d46b7f7347786d47609f..14c412643bd07e105754ab7f38ebb147
          "00cee697c1": "在終端機中執行「gh auth login」以連結你的 GitHub 帳戶。",
          "9f96d018b7": "GitHub CLI 未經過身分驗證",
          "73e1ad4282": "Orca 使用 GitHub CLI (gh) 來顯示 PR、議題和檢查。",
-@@ -3934,12 +3932,7 @@
+@@ -5131,12 +5129,7 @@
          "e5b7296d9d": "未安裝 Git",
          "cd21242762": "新增一個專案即可開始。",
          "9c00bd4adf": "從側邊欄中選擇一個工作區開始。",
@@ -78426,7 +78676,7 @@ index ae367a1809bc422f17e9d46b7f7347786d47609f..14c412643bd07e105754ab7f38ebb147
          "installGit": "安裝 Git",
          "installGitHubCli": "安裝 GitHub CLI",
          "learnMore": "瞭解更多"
-@@ -21685,8 +21678,7 @@
+@@ -23712,8 +23705,7 @@
            "subtitle": "此終端機未執行可辨識的程式設計代理程式。"
          },
          "empty": {
@@ -78437,10 +78687,10 @@ index ae367a1809bc422f17e9d46b7f7347786d47609f..14c412643bd07e105754ab7f38ebb147
        },
        "stop": "停止代理程式",
 diff --git a/src/renderer/src/i18n/locales/zh.json b/src/renderer/src/i18n/locales/zh.json
-index 035d21d08232d310f91e4b889ecad4a14cb3d64d..9124dfb7a52b80d5cdafe44f2385678ef3160b78 100644
+index 852ec5a27030c8206e1a72d92c0623493b0f22cd..1d97f7737a6d4f433f2cb2fc33ec6e9b79414055 100644
 --- a/src/renderer/src/i18n/locales/zh.json
 +++ b/src/renderer/src/i18n/locales/zh.json
-@@ -3228,8 +3228,6 @@
+@@ -4086,8 +4086,6 @@
        "Landing": {
          "f9eaa9e12d": "添加项目",
          "6ca6ff404e": "ORCA",
@@ -78449,7 +78699,7 @@ index 035d21d08232d310f91e4b889ecad4a14cb3d64d..9124dfb7a52b80d5cdafe44f2385678e
          "00cee697c1": "在终端中运行\"gh auth login\"以连接你的 GitHub 账户",
          "9f96d018b7": "GitHub CLI 未经过身份验证",
          "73e1ad4282": "Orca 使用 GitHub CLI (gh) 来显示 PR、议题和检查",
-@@ -3238,12 +3236,7 @@
+@@ -4096,12 +4094,7 @@
          "e5b7296d9d": "未安装 Git",
          "cd21242762": "添加一个项目即可开始",
          "9c00bd4adf": "从侧边栏中选择一个工作区开始",
@@ -78462,8 +78712,8 @@ index 035d21d08232d310f91e4b889ecad4a14cb3d64d..9124dfb7a52b80d5cdafe44f2385678e
          "installGit": "安装 Git",
          "installGitHubCli": "安装 GitHub CLI",
          "learnMore": "了解更多"
-@@ -20849,8 +20842,7 @@
-           "subtitle": "此终端未运行可识别的编码代理"
+@@ -22384,8 +22377,7 @@
+           "subtitle": "此终端未运行可识别的编码智能体"
          },
          "empty": {
 -          "title": "开始与 {{value0}} 聊天",
@@ -78471,15 +78721,4 @@ index 035d21d08232d310f91e4b889ecad4a14cb3d64d..9124dfb7a52b80d5cdafe44f2385678e
 +          "title": "开始与 {{value0}} 聊天"
          }
        },
-       "stop": "停止代理",
-diff --git a/src/shared/agent-session/lifecycle/provider-switch/agent-session-provider-switch-release.ts b/src/shared/agent-session/lifecycle/provider-switch/agent-session-provider-switch-release.ts
-index 24700f4b957133e017190439578bc4dc59c41530..dfbd09eb61c2b109bf584152922c02caeca66705 100644
---- a/src/shared/agent-session/lifecycle/provider-switch/agent-session-provider-switch-release.ts
-+++ b/src/shared/agent-session/lifecycle/provider-switch/agent-session-provider-switch-release.ts
-@@ -1,5 +1,5 @@
- // Release gate for in-chat agent switching. Off hides every switch surface and the host refuses switches.
--const PROVIDER_SWITCH_RELEASED = false
-+const PROVIDER_SWITCH_RELEASED = true
- 
- export function isAgentSessionProviderSwitchReleased(): boolean {
-   return PROVIDER_SWITCH_RELEASED
+       "stop": "停止智能体",
