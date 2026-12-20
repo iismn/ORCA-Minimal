@@ -1,21 +1,22 @@
-# Orca for Mac · 데스크톱 UI 패치
+# ORCA-Minimal for Mac
 
-[Orca v1.4.310](https://github.com/stablyai/orca/tree/v1.4.310)용 화면 패치입니다. 기존 [codex/orca-custom](https://github.com/iismn/OpenGPT/tree/ee3f6118cd2aabc8713d5532673c5114b27fe38c) 브랜치의 디자인을 macOS 데스크톱에 맞췄습니다.
+[Orca v1.4.314](https://github.com/stablyai/orca/tree/822f479c1040e6e534018c9a62a35640fd69a00a)에 적용하는 macOS용 소스 패치입니다. [공통 UI 패치](https://github.com/iismn/ORCA-Minimal/tree/8e54861d33caa96510c93211e090c9e537c44bf6)를 바탕으로 맥 창과 채팅 모델 선택기를 다듬었습니다.
 
-- 기본 지형 배경과 반투명 패널을 적용했습니다. **설정 → 모양 → 창 배경**에서 이미지를 바꾸거나 배경을 끌 수 있습니다.
-- 어두운 화면에서는 메뉴와 대화 글자를 흰색으로 표시합니다. 탭, 입력창, 설정 카드, 버튼과 팝업은 직각으로 맞췄습니다.
-- 새 채팅의 입력창과 모델 선택 메뉴를 정리했습니다. 좁은 창에서는 모델 이름을 줄여 보여 줍니다.
-- 사이드바 아이콘, 앱 로고와 Pretendard Variable 글꼴을 포함합니다. 글꼴 라이선스는 패치 안의 `Pretendard-OFL.txt`에 있습니다.
+## 모델 선택기
 
-모델 목록에는 사용 중인 에이전트에 등록된 모델이 나타납니다. 모델 가중치, 추론 서버, 계정 정보와 사용자별 설정은 포함하지 않습니다.
+- 전체 모델 목록에서 현재 선택한 모델을 먼저 보여 줍니다. Pi에 등록한 로컬 모델도 고를 수 있습니다.
+- 왼쪽 아래 톱니바퀴에서 사용할 에이전트를 선택합니다. 숨긴 항목은 전체 목록과 검색 결과에서도 제외됩니다.
+- 지원하는 모델에서는 추론 수준을 조절할 수 있습니다. 시작 직후 모델 목록이 늦게 도착할 때 표시를 갱신하도록 수정했습니다.
 
-## 적용
+macOS의 창 제목에 Orca-minimal을 표시합니다. 직각 패널, 어두운 배경의 밝은 글자, 창 배경과 봇 아바타를 적용했습니다. 글꼴 라이선스는 패치 안의 `src/renderer/src/app-shell/appearance/fonts/`에 있습니다.
 
-Node.js 24와 pnpm 12.18.0을 사용합니다. 새 작업 폴더에서 아래 명령을 실행하세요.
+## 적용과 실행
+
+Node.js 24와 pnpm 12.18.0을 사용합니다. 새 폴더에서 다음 명령을 실행하세요. Mac 패치에는 공통 UI가 포함되어 있으므로 다른 브랜치의 패치를 먼저 적용할 필요가 없습니다.
 
 ```sh
-git clone --depth 1 --branch v1.4.310 https://github.com/stablyai/orca.git orca
-git clone --depth 1 --branch Mac https://github.com/iismn/OpenGPT.git orca-mac
+git clone --depth 1 --branch v1.4.314 https://github.com/stablyai/orca.git orca
+git clone --depth 1 --branch Mac https://github.com/iismn/ORCA-Minimal.git orca-mac
 cd orca
 git apply --check ../orca-mac/orca-custom.patch
 git apply ../orca-mac/orca-custom.patch
@@ -23,15 +24,14 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-다른 버전에 적용할 때는 먼저 대상 버전의 변경 사항을 확인하세요. macOS 앱 패키지는 [Orca 빌드 안내](https://github.com/stablyai/orca/tree/v1.4.310)와 해당 버전의 `pnpm run build:mac`을 따르세요.
+macOS 패키지는 [원본 빌드 안내](https://github.com/stablyai/orca/blob/v1.4.314/.github/CONTRIBUTING.md)를 참고해 `pnpm run build:mac`으로 빌드할 수 있습니다. 배포용 앱 이름, 번들 ID와 코드 서명은 별도의 패키징 설정입니다.
 
-## 원복
+## 모바일에서 Pi 대화 이어가기
 
-같은 소스 폴더에서 아래 명령으로 변경 내용을 확인한 뒤 되돌릴 수 있습니다.
+맥에서 Pi에 모델을 등록하고 Orca의 Chat UI로 대화를 시작하세요. [Orca 모바일 앱](https://orca.dev/docs/mobile)을 맥과 페어링한 다음 같은 세션을 열면 휴대폰에서 대화를 이어갈 수 있습니다. 맥과 Orca는 켜져 있어야 합니다. 모델 서버 포트를 인터넷에 공개할 필요가 없습니다.
 
-```sh
-git apply -R --check ../orca-mac/orca-custom.patch
-git apply -R ../orca-mac/orca-custom.patch
-```
+페어링한 기기에서 워크스페이스 파일과 터미널에도 접근할 수 있습니다. 신뢰하는 기기만 연결하고 QR 코드와 페어링 코드는 비공개로 보관하세요.
 
-다른 소스 수정이 겹치면 먼저 해당 변경을 보관하세요.
+이 브랜치는 소스 패치와 문서만 제공합니다. 모델 파일, 로컬 추론 서버, 개인 설정, 로그인 정보와 서명된 앱은 포함하지 않습니다.
+
+[라이선스](./LICENSE)
