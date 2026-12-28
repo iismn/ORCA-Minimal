@@ -1,6 +1,6 @@
 # ORCA-Minimal for Mac
 
-[Orca v1.4.314](https://github.com/stablyai/orca/tree/822f479c1040e6e534018c9a62a35640fd69a00a)에 적용하는 macOS용 소스 패치입니다. [공통 UI 패치](https://github.com/iismn/ORCA-Minimal/tree/8e54861d33caa96510c93211e090c9e537c44bf6)를 바탕으로 맥 창과 채팅 모델 선택기를 다듬었습니다.
+[Orca v1.4.323](https://github.com/stablyai/orca/tree/d0ea8932dcc60124d16507afa9c7b3b31a541d27)에 적용하는 macOS용 소스 패치입니다. [공통 UI 패치](https://github.com/iismn/ORCA-Minimal/tree/8e54861d33caa96510c93211e090c9e537c44bf6)를 바탕으로 맥 창과 채팅 모델 선택기를 다듬었습니다.
 
 ## 모델 선택기
 
@@ -8,14 +8,20 @@
 - 왼쪽 아래 톱니바퀴에서 사용할 에이전트를 선택합니다. 숨긴 항목은 전체 목록과 검색 결과에서도 제외됩니다.
 - 지원하는 모델에서는 추론 수준을 조절할 수 있습니다. 시작 직후 모델 목록이 늦게 도착할 때 표시를 갱신하도록 수정했습니다.
 
-macOS의 창 제목에 Orca-minimal을 표시합니다. 직각 패널, 어두운 배경의 밝은 글자, 창 배경과 봇 아바타를 적용했습니다. 글꼴 라이선스는 패치 안의 `src/renderer/src/app-shell/appearance/fonts/`에 있습니다.
+## 창과 사이드바
+
+- **설정 → 모양**에서 창 배경 효과와 불투명도를 조절할 수 있습니다. 글자와 아이콘은 선명하게 유지됩니다.
+- 검색, 봇, 프로젝트 행과 왼쪽 아이콘의 간격을 맞췄습니다. 프로젝트 이름은 폴더에서 이어지는 선으로 구분합니다.
+- 상태 표시줄에 Antigravity를 포함한 제공자의 남은 할당량을 백분율로 표시합니다. 여유가 많으면 초록색, 적으면 주황색과 빨간색으로 표시합니다.
+
+macOS 창 제목에는 Orca-minimal이 표시됩니다. 직각 패널, 어두운 배경의 밝은 글자, 창 배경과 봇 아바타를 적용했습니다. 글꼴 라이선스는 패치 안의 `src/renderer/src/app-shell/appearance/fonts/`에 있습니다.
 
 ## 적용과 실행
 
 Node.js 24와 pnpm 12.18.0을 사용합니다. 새 폴더에서 다음 명령을 실행하세요. Mac 패치에는 공통 UI가 포함되어 있으므로 다른 브랜치의 패치를 먼저 적용할 필요가 없습니다.
 
 ```sh
-git clone --depth 1 --branch v1.4.314 https://github.com/stablyai/orca.git orca
+git clone --depth 1 --branch v1.4.323 https://github.com/stablyai/orca.git orca
 git clone --depth 1 --branch Mac https://github.com/iismn/ORCA-Minimal.git orca-mac
 cd orca
 git apply --check ../orca-mac/orca-custom.patch
@@ -24,7 +30,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-macOS 패키지는 [원본 빌드 안내](https://github.com/stablyai/orca/blob/v1.4.314/.github/CONTRIBUTING.md)를 참고해 `pnpm run build:mac`으로 빌드할 수 있습니다. 배포용 앱 이름, 번들 ID와 코드 서명은 별도의 패키징 설정입니다.
+macOS 패키지는 [원본 빌드 안내](https://github.com/stablyai/orca/blob/v1.4.323/.github/CONTRIBUTING.md)를 참고해 `pnpm run build:mac`으로 빌드할 수 있습니다. 배포용 앱 이름, 번들 ID와 코드 서명은 별도의 패키징 설정입니다.
 
 ## 모바일에서 Pi 대화 이어가기
 
@@ -32,6 +38,6 @@ macOS 패키지는 [원본 빌드 안내](https://github.com/stablyai/orca/blob/
 
 페어링한 기기에서 워크스페이스 파일과 터미널에도 접근할 수 있습니다. 신뢰하는 기기만 연결하고 QR 코드와 페어링 코드는 비공개로 보관하세요.
 
-이 브랜치는 소스 패치와 문서만 제공합니다. 모델 파일, 로컬 추론 서버, 개인 설정, 로그인 정보와 서명된 앱은 포함하지 않습니다.
+이 브랜치는 소스 패치와 문서만 제공합니다. 로컬 모델용 Pi 도구와 인라인 시각화 확장은 별도로 구성해야 합니다. 모델 파일, 로컬 추론 서버, 개인 설정, 로그인 정보와 서명된 앱은 포함하지 않습니다.
 
 [라이선스](./LICENSE)
