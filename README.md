@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/images/orca-minimal.png" width="88" alt="ORCA-Minimal">
+
 # ORCA-Minimal
 
 Codex · Antigravity · OpenCode 2
@@ -10,7 +12,7 @@ Codex · Antigravity · OpenCode 2
 
 **[패치 적용 안내](#패치-적용)**
 
-Orca v1.4.314 기반 · 데스크톱 UI 패치
+Orca v1.4.323 기반 · [Windows](https://github.com/iismn/ORCA-Minimal/tree/codex/orca-custom) · [Mac](https://github.com/iismn/ORCA-Minimal/tree/Mac)
 
 [모델 선택](#모델-선택) · [화면](#화면) · [문제 신고](https://github.com/iismn/ORCA-Minimal/issues)
 
@@ -18,7 +20,7 @@ Orca v1.4.314 기반 · 데스크톱 UI 패치
 
 ## 모델 선택
 
-채팅 입력창의 모델 선택기에서 연결한 **Codex**, **Antigravity**, **OpenCode 2** 모델을 검색하세요. 왼쪽 아이콘으로 공급자를 바꿔도 목록 크기가 유지됩니다. 상태 표시줄의 사용량은 남은 비율로 표시할 수 있습니다.
+채팅 입력창의 모델 선택기에서 연결한 **Codex**, **Antigravity**, **OpenCode 2** 모델을 검색하세요. 왼쪽 아이콘으로 공급자를 바꿔도 목록 크기가 유지됩니다. 톱니바퀴에서 표시할 공급자를 고르면 선택 중인 모델이 목록 맨 위에 표시됩니다. 상태 표시줄의 사용량은 남은 비율로 표시할 수 있습니다.
 
 ## 화면
 
@@ -26,21 +28,21 @@ Orca v1.4.314 기반 · 데스크톱 UI 패치
 | :---: | :---: |
 | <img src="docs/images/orca-dark.png" width="640" alt="다크 테마의 Orca 시작 화면"> | <img src="docs/images/orca-light.png" width="640" alt="라이트 테마의 모양 설정"> |
 
-**설정 → 모양**에서 테마와 창 배경을 바꿀 수 있습니다. **새 봇**을 만들 때는 3D 아바타 5종 중 하나가 기본으로 선택되며, 원하는 아바타로 바꿀 수 있습니다.
+**설정 → 모양**에서 테마와 창 배경을 바꿀 수 있습니다. 지원되는 Windows 11에서는 창의 흐림 효과와 불투명도도 조절할 수 있습니다. **새 봇**을 만들 때는 3D 아바타 5종 중 하나가 기본으로 선택되며, 원하는 아바타로 바꿀 수 있습니다.
 
 ## 패치 적용
 
-Orca **v1.4.314** 소스에 패치를 적용한 뒤 빌드합니다. [패치 파일](https://github.com/iismn/ORCA-Minimal/blob/codex/orca-custom/orca-custom.patch) · [원본 Orca 빌드 안내](https://github.com/stablyai/orca/blob/v1.4.314/.github/CONTRIBUTING.md)
+Orca **v1.4.323** 소스에 패치를 적용한 뒤 빌드합니다. [패치 파일](https://github.com/iismn/ORCA-Minimal/blob/codex/orca-custom/orca-custom.patch) · [원본 Orca 빌드 안내](https://github.com/stablyai/orca/blob/v1.4.323/.github/CONTRIBUTING.md)
 
 <details>
 <summary><strong>적용 명령</strong></summary>
 
 ```sh
-git clone --depth 1 --branch v1.4.314 https://github.com/stablyai/orca.git orca
+git -c core.autocrlf=false clone --depth 1 --branch v1.4.323 https://github.com/stablyai/orca.git orca
 git clone --depth 1 --branch codex/orca-custom https://github.com/iismn/ORCA-Minimal.git orca-minimal
 cd orca
-git apply --check ../orca-minimal/orca-custom.patch
-git apply ../orca-minimal/orca-custom.patch
+git -c core.autocrlf=false apply --check ../orca-minimal/orca-custom.patch
+git -c core.autocrlf=false apply ../orca-minimal/orca-custom.patch
 ```
 
 </details>
