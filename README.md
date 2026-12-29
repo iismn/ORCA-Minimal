@@ -4,6 +4,8 @@ Orca v1.4.323용 Windows 패치입니다. [Mac 버전](https://github.com/iismn/
 
 [Windows 앱 아이콘 다운로드](./orca-minimal.ico?raw=1)
 
+새로 빌드하면 Windows 앱과 설치·제거 프로그램에 같은 아이콘이 들어갑니다. 기존 서명본의 관리자 권한 승인 창에는 원래 아이콘이 표시됩니다.
+
 ## 패치 적용
 
 ```sh
