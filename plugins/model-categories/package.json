@@ -1,0 +1,8 @@
+{
+  "exports": {
+    ".": "./index.js"
+  },
+  "name": "local-model-categories",
+  "type": "module",
+  "version": "1.0.0"
+}

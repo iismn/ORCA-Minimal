@@ -1,8 +1,8 @@
 diff --git a/config/electron-builder.config.cjs b/config/electron-builder.config.cjs
-index 1851f11bef83b229fb2b84a5c559de6cbd143116..902561a8b7fc046ba02a212a96f7997fad1055ac 100644
+index f61232b09dfd432095e63d432e5c451132c89a34..6352a1294ca4861d17bce2d5162db86557efc4d3 100644
 --- a/config/electron-builder.config.cjs
 +++ b/config/electron-builder.config.cjs
-@@ -188,6 +188,8 @@ const devChannelBuildVersion = isHourlyChannel
+@@ -189,6 +189,8 @@ const devChannelBuildVersion = isHourlyChannel
  const rootPackageVersion = JSON.parse(
    readFileSync(join(__dirname, '..', 'package.json'), 'utf8')
  ).version
@@ -19,7 +19,7 @@ index 1851f11bef83b229fb2b84a5c559de6cbd143116..902561a8b7fc046ba02a212a96f7997f
      // SignPath signs Windows installers after packaging, so set release publisherName explicitly.
      // Unsigned dev channels omit it or updater signature checks reject dev updates and return to stable.
      // Sign hook signs nothing: it relays transient NSIS uninstaller files to CI SignPath; unset relay env leaves local/dev builds inert.
-@@ -998,6 +1001,8 @@ module.exports = {
+@@ -997,6 +1000,8 @@ module.exports = {
      ]
    },
    nsis: {
@@ -28,7 +28,7 @@ index 1851f11bef83b229fb2b84a5c559de6cbd143116..902561a8b7fc046ba02a212a96f7997f
      // Assisted for the folder page; orca-install-directory.nsh owns it (never allowToChangeInstallationDirectory).
      oneClick: false,
      artifactName: getWindowsInstallerArtifactName(),
-@@ -1048,15 +1053,18 @@ module.exports = {
+@@ -1047,15 +1052,18 @@ module.exports = {
        '/Contents/MacOS/orca-(notification-status|keyboard-layout|process-footprint|socket-owner|provider-exec|process-query)$',
        ...macTerminalHostSignIgnore
      ],
@@ -51,10 +51,10 @@ index 1851f11bef83b229fb2b84a5c559de6cbd143116..902561a8b7fc046ba02a212a96f7997f
        worktreeCowCloneExtraResource,
        ...createPlatformRustHelperResources('darwin'),
 diff --git a/config/whole-hot-map-selector-baseline.txt b/config/whole-hot-map-selector-baseline.txt
-index 677f8af762409eb69f1c7387558871eeb0830654..8ef4a7d77bf10d728e0613897091d61043e75326 100644
+index e60e720aeda8a27186bb82b700af1c17d0c18bfb..440264473f830d53246ff353b4b1445ecdae4e47 100644
 --- a/config/whole-hot-map-selector-baseline.txt
 +++ b/config/whole-hot-map-selector-baseline.txt
-@@ -83,7 +83,6 @@
+@@ -80,7 +80,6 @@
  3 src/renderer/src/components/browser-pane/navigate/device-move/browser-page-device-move-item.tsx:wildcard
  1 src/renderer/src/components/browser-pane/navigate/device-move/browser-page-device-move.ts:wildcard
  1 src/renderer/src/components/browser-pane/page-prompts/browser-page-prompts.tsx:wildcard
@@ -62,7 +62,7 @@ index 677f8af762409eb69f1c7387558871eeb0830654..8ef4a7d77bf10d728e0613897091d610
  1 src/renderer/src/components/cmd-j/palette-live-status.tsx:agentStatusByPaneKey
  1 src/renderer/src/components/cmd-j/palette-live-status.tsx:browserTabsByWorktree
  1 src/renderer/src/components/cmd-j/palette-live-status.tsx:ptyIdsByTabId
-@@ -175,7 +174,6 @@
+@@ -172,7 +171,6 @@
  2 src/renderer/src/components/native-chat/pane/ownership/use-structured-agent-session-host-label.ts:wildcard
  1 src/renderer/src/components/native-chat/pane/routing/NativeChatSurfaceHost.tsx:wildcard
  1 src/renderer/src/components/native-chat/pane/routing/StructuredAgentSessionPaneOverlayLayer.tsx:wildcard
@@ -70,7 +70,7 @@ index 677f8af762409eb69f1c7387558871eeb0830654..8ef4a7d77bf10d728e0613897091d610
  1 src/renderer/src/components/native-chat/slack-mirror/native-chat-slack-mirror.ts:wildcard
  1 src/renderer/src/components/native-chat/tools/runs/NativeChatBrowserPageButton.tsx:wildcard
  2 src/renderer/src/components/new-workspace/branch-selection/ComposerParentWorktreePicker.tsx:wildcard
-@@ -497,6 +495,7 @@
+@@ -478,6 +476,7 @@
  1 src/renderer/src/lib/browser-return-watch.ts:wildcard
  1 src/renderer/src/lib/browser/documents/file-preview.ts:wildcard
  1 src/renderer/src/lib/browser/navigation/browser-link-open.ts:wildcard
@@ -5667,7 +5667,7 @@ zx-k1@ll368KDhb(b>Qx#t#;su_0Y`ae;1Yeh_)GkuI2RrIL=;i?ecANOd$g2cuv6C
 z?4^aB25eBOHXOc`Rqj0gNY>SDQ3ma~ehe0~dY<`_AF2u*ErXD{COXBpAHVp2f5$O-
 
 diff --git a/mobile/src/accounts/MobileAccountsScreen.tsx b/mobile/src/accounts/MobileAccountsScreen.tsx
-index 6321d46db7bcd90d942b078bc4d2fc5815053c8e..58eda8b721fb049d2fefdc06fb37e3673ff013b6 100644
+index 0f1626e3d2b81c4f333f4b012f5e68345e27d882..17daacfe503907702ec71b00f56af8af04432b23 100644
 --- a/mobile/src/accounts/MobileAccountsScreen.tsx
 +++ b/mobile/src/accounts/MobileAccountsScreen.tsx
 @@ -18,7 +18,8 @@ import { useMobileColors } from '../theme/use-mobile-color-scheme'
@@ -5680,15 +5680,15 @@ index 6321d46db7bcd90d942b078bc4d2fc5815053c8e..58eda8b721fb049d2fefdc06fb37e367
  import {
    type ProviderKey,
    getAccountUsageReadings,
-@@ -208,7 +209,6 @@ export function MobileAccountsScreen() {
+@@ -209,7 +210,6 @@ export function MobileAccountsScreen() {
      const activeAcct = state.accounts.find((a) => a.id === activeAccountId) ?? null
      const sel = activeAcct ? readingFor(activeAcct) : sysUsage.limits
      const resetCredit = provider === 'codex' ? getCodexResetCreditSummary(sel, now, t) : null
 -    const Icon = provider === 'claude' ? ClaudeIcon : OpenAIIcon
-     // Stored rows may name a selection or Codex target the desktop has since changed.
-     const switchBlocked = busyAccountId !== null || resettingCodex || !live
-     const spinner = <ActivityIndicator size="small" color={colors.textSecondary} />
-@@ -216,7 +216,13 @@ export function MobileAccountsScreen() {
+     const placeName = accountPlaceNames(state.accounts)
+     const defaultPlace = systemDefaultPlace(snapshot, provider)
+     // Without a named place, a null account doesn't prove the host uses System default.
+@@ -222,7 +222,13 @@ export function MobileAccountsScreen() {
        <View>
          <SectionHeader
            title={getProviderDisplayName(provider)}
@@ -5805,12 +5805,12 @@ index 780231a7da18cd296eee89cdc99a967f0db4bc9c..b5108b7e4b0216a36e04cf11e2011940
  
  export function MiniMaxIcon({ size = 16 }: { size?: number }) {
 diff --git a/mobile/src/components/icons/MobileAgentIcon.tsx b/mobile/src/components/icons/MobileAgentIcon.tsx
-index 7dfa248f19e52af0460f33f383bdd4a062fce7d3..20e8434fe66cd5e24b024af177b303b5a48f8126 100644
+index cee51fbab13c9714d49fad4d1f5ec6e1cf01984a..a15fd04b6dfa963862095a05a7d8f3971ca8ff52 100644
 --- a/mobile/src/components/icons/MobileAgentIcon.tsx
 +++ b/mobile/src/components/icons/MobileAgentIcon.tsx
-@@ -7,7 +7,12 @@ import { radii } from '../../theme/mobile-theme'
- import { useMobileColors } from '../../theme/use-mobile-color-scheme'
+@@ -8,7 +8,12 @@ import { useMobileColors } from '../../theme/use-mobile-color-scheme'
  import { MOBILE_AGENT_CATALOG } from '../../agents/mobile-agent-catalog'
+ import { formatAgentTypeLabel } from '../../../../src/shared/agent-status/presentation/agent-type-label'
  import { MOBILE_AGENT_ICON_ASSETS } from './mobile-agent-icon-assets'
 -import { ClaudeIcon, MiniMaxIcon, OpenAIIcon, OpenCodeGoIcon } from './AgentIcons'
 +import {
@@ -5822,7 +5822,7 @@ index 7dfa248f19e52af0460f33f383bdd4a062fce7d3..20e8434fe66cd5e24b024af177b303b5
  
  const iconAssets: Partial<Record<string, ImageSourcePropType>> = MOBILE_AGENT_ICON_ASSETS
  
-@@ -101,8 +106,8 @@ export function MobileAgentIcon({ agentId, size = 16 }: { agentId: string; size?
+@@ -102,8 +107,8 @@ export function MobileAgentIcon({ agentId, size = 16 }: { agentId: string; size?
    if (agentId === 'claude' || agentId === 'claude-agent-teams') {
      return <ClaudeIcon size={size} />
    }
@@ -5833,7 +5833,7 @@ index 7dfa248f19e52af0460f33f383bdd4a062fce7d3..20e8434fe66cd5e24b024af177b303b5
    }
    if (agentId === 'pi') {
      return <PiIcon size={size} />
-@@ -114,9 +119,6 @@ export function MobileAgentIcon({ agentId, size = 16 }: { agentId: string; size?
+@@ -115,9 +120,6 @@ export function MobileAgentIcon({ agentId, size = 16 }: { agentId: string; size?
      return <AiderIcon size={size} />
    }
    // Usage providers without an agent of their own (Other agents rows key icons by provider id).
@@ -5936,10 +5936,10 @@ index a8570629d0c7d4545826bf246dd851c89c69a0b6..a785f9bf1f5b162b1d5717852302c8b0
  /**
   * Critically damped, so a released sheet, row or panel settles without a bounce. Reanimated 4
 diff --git a/mobile/src/components/nav-bar/BottomSearchBar.tsx b/mobile/src/components/nav-bar/BottomSearchBar.tsx
-index 10d891a7037f13bad9e138aec06a5e7758cb468a..61f1e00b8224dc167f43c78300889468ad4ec2ad 100644
+index a7e2420375c3a982db37aa966cddd6c8b46ccef9..7bf5f14f4ad9a268372a1ef7272fd269b2aae59a 100644
 --- a/mobile/src/components/nav-bar/BottomSearchBar.tsx
 +++ b/mobile/src/components/nav-bar/BottomSearchBar.tsx
-@@ -216,7 +216,7 @@ export function BottomSearchBar({
+@@ -230,7 +230,7 @@ export function BottomSearchBar({
            />
          </View>
          {searching ? (
@@ -5948,7 +5948,7 @@ index 10d891a7037f13bad9e138aec06a5e7758cb468a..61f1e00b8224dc167f43c78300889468
              button={{
                icon: X,
                accessibilityLabel: t('components.bottomSearchBar.closeSearch', 'Close search'),
-@@ -225,7 +225,7 @@ export function BottomSearchBar({
+@@ -239,7 +239,7 @@ export function BottomSearchBar({
              prominent={prominent}
            />
          ) : primary ? (
@@ -5957,7 +5957,7 @@ index 10d891a7037f13bad9e138aec06a5e7758cb468a..61f1e00b8224dc167f43c78300889468
          ) : null}
        </View>
      </View>
-@@ -264,12 +264,12 @@ function LeadingSlot({
+@@ -278,12 +278,12 @@ function LeadingSlot({
        accessibilityElementsHidden={hidden}
        importantForAccessibility={hidden ? 'no-hide-descendants' : 'auto'}
      >
@@ -5972,7 +5972,7 @@ index 10d891a7037f13bad9e138aec06a5e7758cb468a..61f1e00b8224dc167f43c78300889468
    button,
    emphasis = false,
    prominent = false
-@@ -302,7 +302,7 @@ function RoundButton({
+@@ -329,7 +329,7 @@ function RoundButton({
        <Icon
          size={20}
          color={emphasis ? colors.onCreateActionFill : colors.textPrimary}
@@ -5981,7 +5981,7 @@ index 10d891a7037f13bad9e138aec06a5e7758cb468a..61f1e00b8224dc167f43c78300889468
        />
        {lit ? (
          <View style={styles.badge}>
-@@ -341,10 +341,9 @@ const stylesSheet = themedStyleSheet((colors, scheme) => ({
+@@ -368,10 +368,9 @@ const stylesSheet = themedStyleSheet((colors, scheme) => ({
      flex: 1,
      minWidth: 0
    },
@@ -5993,7 +5993,7 @@ index 10d891a7037f13bad9e138aec06a5e7758cb468a..61f1e00b8224dc167f43c78300889468
      backgroundColor: colors.bgRaised,
      borderWidth: StyleSheet.hairlineWidth,
      borderColor: colors.composerBorder
-@@ -352,7 +351,7 @@ const stylesSheet = themedStyleSheet((colors, scheme) => ({
+@@ -379,7 +378,7 @@ const stylesSheet = themedStyleSheet((colors, scheme) => ({
    button: {
      width: BUTTON_SIZE,
      height: BUTTON_SIZE,
@@ -6034,18 +6034,18 @@ index b27fbd0917f946964dd7ecdd80760d3d206c829d..1f3a46fbad300947061cbb71c98275fa
    refreshTrack: {
      position: 'absolute',
 diff --git a/mobile/src/home/tabs/MobileHomeTabBar.tsx b/mobile/src/home/tabs/MobileHomeTabBar.tsx
-index c8989b4221b1a5711b3ae4ba2327c02a91159d48..bed7e72b4e262508850b52cfd613ad90ca729b8b 100644
+index dae5e8868c7dbbd51518bea51f64988faedd5b9d..e7ee2dd56d8e0b73635c26c1487a2029aa68f1ac 100644
 --- a/mobile/src/home/tabs/MobileHomeTabBar.tsx
 +++ b/mobile/src/home/tabs/MobileHomeTabBar.tsx
-@@ -105,6 +105,7 @@ function TabButton(props: {
+@@ -122,6 +122,7 @@ function TabButton(props: {
        // A tab is a button, so it dims while held; it never scales.
        style={({ pressed }) => [
-         styles.tab,
-+        props.selected && styles.tabSelected,
+         props.rail ? styles.railTab : styles.tab,
++        !props.rail && props.selected && styles.tabSelected,
          pressFeedbackStyle('button', pressed, { fill: colors.translucentFill, reduceMotion: false })
        ]}
      >
-@@ -188,7 +189,6 @@ function TabBadge({ count }: { count: number }) {
+@@ -210,7 +211,6 @@ function TabBadge({ count }: { count: number }) {
  const stylesSheet = themedStyleSheet((colors) => ({
    bar: {
      flexDirection: 'row',
@@ -6053,7 +6053,7 @@ index c8989b4221b1a5711b3ae4ba2327c02a91159d48..bed7e72b4e262508850b52cfd613ad90
      paddingHorizontal: spacing.xs,
      backgroundColor: colors.bgBase,
      borderTopWidth: StyleSheet.hairlineWidth,
-@@ -199,8 +199,11 @@ const stylesSheet = themedStyleSheet((colors) => ({
+@@ -221,10 +221,13 @@ const stylesSheet = themedStyleSheet((colors) => ({
      minHeight: 44,
      alignItems: 'center',
      gap: 3,
@@ -6062,6 +6062,8 @@ index c8989b4221b1a5711b3ae4ba2327c02a91159d48..bed7e72b4e262508850b52cfd613ad90
 +    borderTopWidth: 2,
 +    borderTopColor: 'transparent'
    },
+   rail: { flex: 1, justifyContent: 'center', gap: spacing.sm },
+   railTab: { height: HOME_RAIL_TAB_HEIGHT, alignItems: 'center', justifyContent: 'center', gap: 3 },
 +  tabSelected: { borderTopColor: colors.textPrimary },
    icon: { width: 30, height: 26, alignItems: 'center', justifyContent: 'center' },
    label: type.tabLabel,
@@ -6079,7 +6081,7 @@ index 3507ceaa0e6658d2d6adcadab9dc9728b5cd2910..7df2da300ad65d236a328cc680519437
    }
  }))
 diff --git a/mobile/src/home/tabs/home-tab-icons.tsx b/mobile/src/home/tabs/home-tab-icons.tsx
-index 7faf529d9bdba0db0fead56b2ac2fd6ba1ec5317..f60b6641b0c0485c92f8b64f13d42038735e32e8 100644
+index 0f9a158ec26603bdcc4f1c2253860b2a96299516..0fb8ce516b72346cdc65378796a02d92765eb947 100644
 --- a/mobile/src/home/tabs/home-tab-icons.tsx
 +++ b/mobile/src/home/tabs/home-tab-icons.tsx
 @@ -1,7 +1,7 @@
@@ -6087,8 +6089,8 @@ index 7faf529d9bdba0db0fead56b2ac2fd6ba1ec5317..f60b6641b0c0485c92f8b64f13d42038
 +// Mobile home navigation glyphs and the Bots mascot.
 +import { Image } from 'react-native'
  import Svg, { Circle, Path } from 'react-native-svg'
- import { Bell, Files, ListTodo, Zap, type LucideIcon } from 'lucide-react-native'
--import { BOT_EYES_PATH, BOT_FACE_PATH } from '../../../../src/shared/bots/bot-face-glyph'
+ import { Bell, Files, Folder, ListTodo, Zap, type LucideIcon } from 'lucide-react-native'
+-import { BOT_EYES_PATH, BOT_FACE_PATH } from '../../../../src/shared/bots/avatars/bot-face-glyph'
  import type { HomeBarItemId } from './home-tabs'
  
  export type HomeTabIconProps = { size: number; color: string; active: boolean }
@@ -6096,9 +6098,9 @@ index 7faf529d9bdba0db0fead56b2ac2fd6ba1ec5317..f60b6641b0c0485c92f8b64f13d42038
    )
  }
  
--// The bar draws the face smaller than its 24 grid, to weigh the same as the glyphs beside it.
--const BOTS_VIEW_BOX = '-2.54545 -2.54545 29.09091 29.09091'
--const BOTS_STROKE = 1.81818
+-// The bar draws the face slightly smaller than its 24 grid, to weigh the same as the glyphs beside it.
+-const BOTS_VIEW_BOX = '-1.33333 -1.33333 26.66667 26.66667'
+-const BOTS_STROKE = 1.66667
 -
 -function BotsIcon({ size, color, active }: HomeTabIconProps) {
 +function BotsIcon({ size, active }: HomeTabIconProps) {
@@ -6160,7 +6162,7 @@ index ffd19aa694b55edaaf4d85f2a5fa362386b7cc12..a64e1a0716f4b7f930b144af55f97030
    amp: 16,
    kilo: 17,
 diff --git a/mobile/src/theme/mobile-theme.ts b/mobile/src/theme/mobile-theme.ts
-index 112dc17de95bac7b38138ca0e2dfd62261166389..9b8c9b0752c93d3273137a6eef6cd77f6187ed12 100644
+index fe988d95020e5ea75d15434730930bca9e057b57..f71ac3c5e377978be6f546511d1843c6526c3ebd 100644
 --- a/mobile/src/theme/mobile-theme.ts
 +++ b/mobile/src/theme/mobile-theme.ts
 @@ -8,26 +8,23 @@ export type MobileColorScheme = 'light' | 'dark'
@@ -6203,7 +6205,7 @@ index 112dc17de95bac7b38138ca0e2dfd62261166389..9b8c9b0752c93d3273137a6eef6cd77f
    // The approval card: a surface clearly off the chat, an inset for the command, filled answer rows,
    // its quieter text, and a Deny label that keeps 4.5:1 on the row fill.
    answerCardSurface: '#2e2e2e',
-@@ -46,14 +43,11 @@ const darkColors = {
+@@ -48,14 +45,11 @@ const darkColors = {
    skillToken: '#8ab4f8',
    skillTokenSurface: 'rgba(59, 130, 246, 0.2)',
    // Your own message: --chat-user-surface and --chat-user-border over --chat-canvas, text in --chat-foreground-strong.
@@ -6223,7 +6225,7 @@ index 112dc17de95bac7b38138ca0e2dfd62261166389..9b8c9b0752c93d3273137a6eef6cd77f
    markdownCodeFill: 'rgba(255, 255, 255, 0.075)',
    markdownCodeBlock: 'rgba(255, 255, 255, 0.045)',
    // That ground laid on chatCanvas, opaque, for the fade where a code block's lines scroll on.
-@@ -62,15 +56,13 @@ const darkColors = {
+@@ -64,15 +58,13 @@ const darkColors = {
  
    // --foreground, --muted-foreground, --chat-foreground-faint
    textPrimary: '#fafafa',
@@ -6244,7 +6246,7 @@ index 112dc17de95bac7b38138ca0e2dfd62261166389..9b8c9b0752c93d3273137a6eef6cd77f
  
    accentBlue: '#3276f2',
    // White text preserves contrast on saturated accent fills.
-@@ -147,21 +139,19 @@ export type MobilePalette = { readonly [K in keyof typeof darkColors]: string }
+@@ -149,21 +141,19 @@ export type MobilePalette = { readonly [K in keyof typeof darkColors]: string }
  
  const lightColors: MobilePalette = {
    bgBase: '#ffffff',
@@ -6275,7 +6277,7 @@ index 112dc17de95bac7b38138ca0e2dfd62261166389..9b8c9b0752c93d3273137a6eef6cd77f
    answerCardSurface: '#ffffff',
    answerCardBorder: 'rgba(10, 10, 10, 0.22)',
    answerCardInset: '#f5f5f5',
-@@ -175,22 +165,22 @@ const lightColors: MobilePalette = {
+@@ -178,22 +168,22 @@ const lightColors: MobilePalette = {
    inputBorder: '#737373',
    skillToken: '#1d4ed8',
    skillTokenSurface: 'rgba(59, 130, 246, 0.12)',
@@ -6307,7 +6309,7 @@ index 112dc17de95bac7b38138ca0e2dfd62261166389..9b8c9b0752c93d3273137a6eef6cd77f
    onCreateActionFill: '#ffffff',
  
    accentBlue: '#225be3',
-@@ -290,24 +280,24 @@ export const spacing = {
+@@ -293,24 +283,24 @@ export const spacing = {
  
  // Pages and grouped lists share one left edge: text in a group sits at groupInset + the row's padding.
  export const layout = {
@@ -6339,7 +6341,7 @@ index 112dc17de95bac7b38138ca0e2dfd62261166389..9b8c9b0752c93d3273137a6eef6cd77f
  } as const
  
  /** A shape inside another keeps its curve parallel to the parent's: the parent radius minus the gap between them. */
-@@ -318,7 +308,7 @@ export function concentricRadius(parentRadius: number, inset: number): number {
+@@ -321,7 +311,7 @@ export function concentricRadius(parentRadius: number, inset: number): number {
  // One size, leading and weight per text role; colour stays at the call site. rowTitle's weight comes from the row.
  export const type = {
    pageTitle: { fontSize: 25, lineHeight: 31, fontWeight: '700', letterSpacing: -0.3 },
@@ -6372,10 +6374,10 @@ index 0000000000000000000000000000000000000000..957e60f2d0577c43c2a0009c06ec980b
 +  document.fonts.add(new FontFace('Space Grotesk', `url("${spaceGrotesk}")`, { weight: '300 700' }))
 +}
 diff --git a/mobile/web-entry/index.tsx b/mobile/web-entry/index.tsx
-index be025b8eba543a514129c095b76518ec4c75f5fc..649fc3902f818390ad1878ecfc535ba7dd763e4b 100644
+index 236d5f89ba2b9cc4f8b280951585679b0167c215..d747e5eafb223b640e440ec05420e11376ea0e13 100644
 --- a/mobile/web-entry/index.tsx
 +++ b/mobile/web-entry/index.tsx
-@@ -90,6 +90,9 @@ import {
+@@ -105,6 +105,9 @@ import { publishAlertPresenter } from './alert-page'
  // Body replaced at build time: esbuild has no require.context, so the builder synthesizes one.
  import routeContext from './route-manifest'
  import { preloadBootRoutes } from './boot-route-preload'
@@ -89128,38 +89130,37 @@ z!YUVp8d5Iq%s;Cc^KiPxyb=74#-qZw*cjg6g>d?+)DEEs?~h$Or8S6ajfP08cHtPg
 nq|qR0)hpEVf1`cs^hN#`QFhDXbocVT00000NkvXXu0mjf@1P*~
 
 diff --git a/src/main/persistence/loading-store/profile-loading/normalize-loaded-ui-state.ts b/src/main/persistence/loading-store/profile-loading/normalize-loaded-ui-state.ts
-index 66367812983d11741671b266e975dbfb4240bd08..ef09cc62a3ace27aa7779d5e78d28aca6cc5db37 100644
+index c8a8e1f2cf576abdcf1ba1b36eeb4e5c0e8480c5..2e70f30e253ca92f5b5f3c70a6da55379727c777 100644
 --- a/src/main/persistence/loading-store/profile-loading/normalize-loaded-ui-state.ts
 +++ b/src/main/persistence/loading-store/profile-loading/normalize-loaded-ui-state.ts
-@@ -205,6 +205,13 @@ export function normalizeLoadedUiState(
+@@ -95,12 +95,22 @@ export function normalizeLoadedUiState(
+   ) {
+     markNeedsSave()
    }
-   // Why here: a headless serve never runs the renderer, and its usage fetches read this list.
-   const statusBarDefaultOn = applyDefaultOnStatusBarItems(parsed.ui)
 +  // Older profiles persisted the used-percentage default. Respect subsequent user changes.
 +  const migrateRemaining =
 +    (process.platform === 'darwin' || process.platform === 'win32') &&
-+    parsed.ui?._orcaRemainingUsageDefaultApplied !== true
++    ui?._orcaRemainingUsageDefaultApplied !== true
 +  if (migrateRemaining) {
 +    markNeedsSave()
 +  }
-   if (statusBarDefaultOn.needsSave) {
-     markNeedsSave()
-   }
-@@ -220,6 +227,9 @@ export function normalizeLoadedUiState(
+   return {
+     ...defaults.ui,
+     worktreeCardProperties: getWorktreeCardModeProperties(
        loadedCompactWorktreeCards ? 'Compact' : 'Default'
      ),
-     ...stripMainOwnedTelemetryMarkerFromUI(parsed.ui),
+     ...stripMainOwnedTelemetryMarkerFromUI(ui),
 +    ...(migrateRemaining
 +      ? { _orcaRemainingUsageDefaultApplied: true, usagePercentageDisplay: 'remaining' as const }
 +      : {}),
-     ...(cleanedActivityMarkSeeds !== parsed.ui?.activityMarkSeeds && cleanedActivityMarkSeeds
+     ...(cleanedActivityMarkSeeds !== ui?.activityMarkSeeds && cleanedActivityMarkSeeds
        ? { activityMarkSeeds: [...cleanedActivityMarkSeeds] }
        : {}),
 diff --git a/src/main/rate-limits/providers/antigravity/antigravity-usage-host-program.ts b/src/main/rate-limits/providers/antigravity/antigravity-usage-host-program.ts
-index b7b3bd72b46cb52d51eabbaeb1a06e88b4cc3c2f..5682b36e9e2d2666aa5c4b24b291902ccbef2737 100644
+index 1403b74862744fb259dcf8f67440d5472977d144..2102269827952c89192b3db8f933d12ab46aea0f 100644
 --- a/src/main/rate-limits/providers/antigravity/antigravity-usage-host-program.ts
 +++ b/src/main/rate-limits/providers/antigravity/antigravity-usage-host-program.ts
-@@ -76,6 +76,7 @@ function antigravityInstallDirectories(
+@@ -78,6 +78,7 @@ function antigravityInstallDirectories(
        ...(platform === 'win32'
          ? windowsLocalAppDataBinDirectories(definedEnv(env), homePath, 'agy')
          : []),
@@ -89184,6 +89185,150 @@ index 125b24133f2e5329cbd59793fb611d2f2d6d6987..3a82bb2576d021f046271b01c6365b34
        isDev: false,
        devLabel: null,
        devBranch: null,
+diff --git a/src/main/updater/install/minimal-windows-update.ts b/src/main/updater/install/minimal-windows-update.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..96e0efe2c12fc2b4fd378fb7285fe363c49ef61c
+--- /dev/null
++++ b/src/main/updater/install/minimal-windows-update.ts
+@@ -0,0 +1,80 @@
++import { execFile, spawn } from 'node:child_process'
++import { dirname, join } from 'node:path'
++import { promisify } from 'node:util'
++import { app } from 'electron'
++
++const runFile = promisify(execFile)
++const root = () => join(dirname(process.execPath), '..', 'tools', 'minimal-update')
++const shell = () =>
++  join(
++    process.env.SystemRoot || 'C:\\Windows',
++    'System32',
++    'WindowsPowerShell',
++    'v1.0',
++    'powershell.exe'
++  )
++const args = (script: string, version: string) => [
++  '-NoProfile',
++  '-NonInteractive',
++  '-File',
++  join(root(), script),
++  '-Version',
++  version,
++  '-Current',
++  app.getVersion()
++]
++
++// The Windows feed contains complete NSIS bundles. Only the separately staged
++// and smoke-tested Minimal bundle may replace this installation.
++export function usesMinimalInstaller(): boolean {
++  return process.platform === 'win32' && app.isPackaged
++}
++
++export async function checkMinimalRelease(version: string): Promise<string | null> {
++  if (!/^1\.4\.\d+$/.test(version)) {
++    return 'ORCA-Minimal에서 아직 지원하지 않는 버전입니다. 현재 버전을 유지합니다.'
++  }
++  try {
++    const { stdout } = await runFile(shell(), args('prepare.ps1', version), {
++      windowsHide: true,
++      timeout: 1_200_000,
++      maxBuffer: 1024 * 256
++    })
++    if (stdout.trim().endsWith(`MINIMAL_READY ${version}`)) {
++      return null
++    }
++  } catch (error) {
++    const code = (error as { code?: number }).code
++    if (code === 31) {
++      return '메모리가 부족하거나 다른 작업이 진행 중입니다. 나중에 다시 시도하세요.'
++    }
++    if (code === 32) {
++      return '새 버전과 ORCA-Minimal UI가 충돌해 업데이트를 보류했습니다. 현재 버전을 유지합니다.'
++    }
++    if (code === 33) {
++      return '공식 설치 파일의 서명이나 버전을 확인하지 못했습니다. 현재 버전을 유지합니다.'
++    }
++  }
++  return 'ORCA-Minimal 호환성 검사에 실패했습니다. 현재 버전을 유지합니다. tools/minimal-update/update.log를 확인하세요.'
++}
++
++// The helper verifies the manifest again after the parent has exited. There
++// is intentionally no fallback to the unmodified installer on error.
++export async function launchMinimalInstaller(version: string, relaunch: boolean): Promise<void> {
++  const child = spawn(
++    shell(),
++    [
++      ...args('apply.ps1', version),
++      '-WaitPid',
++      String(process.pid),
++      ...(relaunch ? ['-Relaunch'] : [])
++    ],
++    { detached: true, stdio: 'ignore', windowsHide: true }
++  )
++  await new Promise<void>((resolve, reject) => {
++    child.once('error', reject)
++    child.once('spawn', () => resolve())
++  })
++  child.unref()
++  setImmediate(() => app.quit())
++}
+diff --git a/src/main/updater/install/update-installer.ts b/src/main/updater/install/update-installer.ts
+index 08af3c120c57bc746b5308f0dcc3668eb55c8321..6ecad0a9c4ef881cf639ef2636e6727703ca1435 100644
+--- a/src/main/updater/install/update-installer.ts
++++ b/src/main/updater/install/update-installer.ts
+@@ -34,6 +34,11 @@ import { recordUpdaterLifecycle } from '../updater-lifecycle-diagnostics'
+ import type { InstallHandoff } from './install-handoff'
+ import type { InstallPreparation } from './install-preparation'
+ import { preflightMacInstall } from './mac-install-preflight'
++import {
++  checkMinimalRelease,
++  launchMinimalInstaller,
++  usesMinimalInstaller
++} from './minimal-windows-update'
+ import type { QuitTimeInstall } from './quit-time-install'
+ import type { RequiredTeamRestart } from './required-team-restart'
+ 
+@@ -129,6 +134,26 @@ export class UpdateInstaller {
+         { state: 'downloaded', version: pendingVersion, installing: true },
+         { force: true }
+       )
++      if (usesMinimalInstaller()) {
++        const message = await checkMinimalRelease(pendingVersion)
++        if (!handoff.isInProgress) {
++          return
++        }
++        if (message || status.pendingInstallVersion() !== pendingVersion) {
++          handoff.reset()
++          status.notifyWindow('updater:quitAndInstallAborted')
++          requiredRestart.sendInstallFailure({
++            state: 'error',
++            message: message ?? '업데이트 대상 버전이 변경되었습니다. 다시 확인해 주세요.',
++            version: pendingVersion,
++            retryAction: 'install'
++          })
++          return
++        }
++        if (!canProceed()) {
++          return
++        }
++      }
+       if (!(await preflightMacInstall(this.updater, pendingVersion))) {
+         this.recordOutcome('deferred', 'running_instances')
+         return
+@@ -220,7 +245,13 @@ export class UpdateInstaller {
+         // Invoke before destroying PTYs/close guards so synchronous failure leaves the app usable.
+         const supervisorOwnsRelaunch = settings.installMode === 'supervised-headless-serve'
+         const silent = trigger !== 'manual' || supervisorOwnsRelaunch
+-        runWithLaunchPath(() => feed.autoUpdater().quitAndInstall(silent, !supervisorOwnsRelaunch))
++        if (usesMinimalInstaller()) {
++          await launchMinimalInstaller(pendingVersion, !supervisorOwnsRelaunch)
++        } else {
++          runWithLaunchPath(() =>
++            feed.autoUpdater().quitAndInstall(silent, !supervisorOwnsRelaunch)
++          )
++        }
+         span.addEvent('native_quit_and_install_invoked')
+ 
+         // Synchronous error dispatch may already have cleared the handoff; skip destructive prep.
 diff --git a/src/main/updater/windows-bridge-onehop/finishing-window.ts b/src/main/updater/windows-bridge-onehop/finishing-window.ts
 index 753789dbf0292daa1041635594f41db6cff7cad3..1a80e9575c101ba0e371a071f545ad94af6674bd 100644
 --- a/src/main/updater/windows-bridge-onehop/finishing-window.ts
@@ -89200,10 +89345,10 @@ index 753789dbf0292daa1041635594f41db6cff7cad3..1a80e9575c101ba0e371a071f545ad94
      height: WINDOW_HEIGHT,
      ...(position.x !== undefined && position.y !== undefined ? position : { center: true }),
 diff --git a/src/main/window/app-window-factory.ts b/src/main/window/app-window-factory.ts
-index 3854e4deaa1d5ff6350094697ce9cc6a24e580b3..b1fefbea2018a4aa4ac3670f108c9fe0e1b39735 100644
+index e22a37d3c3bc126aa2d64e7eec1d4c58347fa210..5fb54d5608dd56bd5a6a1b1fdc68ef76bcdad7c2 100644
 --- a/src/main/window/app-window-factory.ts
 +++ b/src/main/window/app-window-factory.ts
-@@ -120,7 +120,7 @@ export function openAppWindow(options: OpenAppWindowOptions): BrowserWindow {
+@@ -121,7 +121,7 @@ export function openAppWindow(options: OpenAppWindowOptions): BrowserWindow {
        ? restorableWindowBounds(options.initialBounds, minimum, `${kind}-window`)
        : null
  
@@ -89213,7 +89358,7 @@ index 3854e4deaa1d5ff6350094697ce9cc6a24e580b3..b1fefbea2018a4aa4ac3670f108c9fe0
    const linuxTilingWindowMode = settings?.linuxTilingWindowMode === true
    const windowMaterial = companion
 diff --git a/src/main/window/createMainWindow.ts b/src/main/window/createMainWindow.ts
-index 8bd8813ae3dc3291048d5a2d92e6f91caec32b14..bd71b8f7e7cadd126bc31bb930f7d18c16df41a7 100644
+index be5c842956144f30229a19d18835b8c5c5e9e320..4da471eb2a1daa12a1a8d422e349c4f15105f6b8 100644
 --- a/src/main/window/createMainWindow.ts
 +++ b/src/main/window/createMainWindow.ts
 @@ -1,4 +1,5 @@
@@ -89222,7 +89367,7 @@ index 8bd8813ae3dc3291048d5a2d92e6f91caec32b14..bd71b8f7e7cadd126bc31bb930f7d18c
  import { release } from 'node:os'
  import { pathToFileURL } from 'node:url'
  import { desktopPreloadPath, desktopRendererHtmlPath } from './desktop-bundle-paths'
-@@ -135,13 +136,13 @@ export function createMainWindow(
+@@ -136,13 +137,13 @@ export function createMainWindow(
      ...(savedBounds ? { x: savedBounds.x, y: savedBounds.y } : {}),
      minWidth: MIN_WIDTH,
      minHeight: MIN_HEIGHT,
@@ -89239,7 +89384,7 @@ index 8bd8813ae3dc3291048d5a2d92e6f91caec32b14..bd71b8f7e7cadd126bc31bb930f7d18c
        linuxTilingWindowMode
      ),
 diff --git a/src/main/window/ownership/secondary-full-window-opener.ts b/src/main/window/ownership/secondary-full-window-opener.ts
-index d8b814d720161993c922dc98cab176fab9ae3761..19756f1b8e871e74012b5a216fc5b35bcaa7fca9 100644
+index beb73615dda2f9e7eb3d50fa0ec4d3e9010b9ddd..a2811fa9db6ca6c34c65afc01b85edfe7781bd7a 100644
 --- a/src/main/window/ownership/secondary-full-window-opener.ts
 +++ b/src/main/window/ownership/secondary-full-window-opener.ts
 @@ -13,6 +13,7 @@ import type {
@@ -89250,7 +89395,7 @@ index d8b814d720161993c922dc98cab176fab9ae3761..19756f1b8e871e74012b5a216fc5b35b
  import { openAppWindow } from '../app-window-factory'
  import { appWindowByKey, focusedFullWindow } from '../app-window-registry'
  import { resolveMainWindowZoomLevel } from '../secondary-window-zoom'
-@@ -235,7 +236,7 @@ export function createSecondaryFullWindowOpener(deps: {
+@@ -220,7 +221,7 @@ export function createSecondaryFullWindowOpener(deps: {
      const trimmedTitle = params.title?.trim()
      const resolvedTitle = trimmedTitle
        ? translateMain('menu.windowTitleFormat', '{{title}} — Orca', { title: trimmedTitle })
@@ -89260,7 +89405,7 @@ index d8b814d720161993c922dc98cab176fab9ae3761..19756f1b8e871e74012b5a216fc5b35b
        kind: params.kind,
        windowKey: params.windowKey,
 diff --git a/src/main/window/presentation/window-material-options.ts b/src/main/window/presentation/window-material-options.ts
-index 70a929e2e76de76656a42dbc58f6a304de7ae550..08a0ecc6f6a5b90d1b72e451e7b3424e1fd9812c 100644
+index eabd954e65d66e26a3bc2d2e113da9a7f2c9cc36..2069e42f9bb4a8be6fd80843ffac6a9fb80dbbd0 100644
 --- a/src/main/window/presentation/window-material-options.ts
 +++ b/src/main/window/presentation/window-material-options.ts
 @@ -8,7 +8,9 @@ type WindowMaterialOptions = Pick<
@@ -89275,7 +89420,7 @@ index 70a929e2e76de76656a42dbc58f6a304de7ae550..08a0ecc6f6a5b90d1b72e451e7b3424e
  /** Creation-time window options; any opaque fill would paint over the material (#8797). */
  export function windowMaterialOptions(
 diff --git a/src/main/window/window-title-status.ts b/src/main/window/window-title-status.ts
-index 09938cd4e6660eb69136d763cde0dccb3e0befb0..4a4d9e22090b1ae12f28bbe6bac5cd62b61db43d 100644
+index b1d4774695ef38ff73c5854db2f1d20cc0335283..0774e6fb83e6300bdde39f753c49e461d956f8ef 100644
 --- a/src/main/window/window-title-status.ts
 +++ b/src/main/window/window-title-status.ts
 @@ -1,4 +1,4 @@
@@ -89284,7 +89429,7 @@ index 09938cd4e6660eb69136d763cde0dccb3e0befb0..4a4d9e22090b1ae12f28bbe6bac5cd62
  import { isAgentStatusState } from '../../shared/agent-status/contracts/agent-status-types'
  import {
    MAIN_WINDOW_KEY,
-@@ -60,10 +60,16 @@ export function notifyWindowTitleAgentStatusEvent(
+@@ -50,10 +50,16 @@ export function notifyWindowTitleAgentStatusEvent(
  export const clearWindowTitleAgentStatus = (paneKey: string): void =>
    activeCoordinator?.clearPaneStatus(paneKey)
  
@@ -89303,7 +89448,7 @@ index 09938cd4e6660eb69136d763cde0dccb3e0befb0..4a4d9e22090b1ae12f28bbe6bac5cd62
  
  export type WindowTitleSource = {
    describeWindowTitle(windowKey: string): string
-@@ -89,7 +95,7 @@ export function installWindowTitleCoordinator(source: WindowTitleSource): {
+@@ -79,7 +85,7 @@ export function installWindowTitleCoordinator(source: WindowTitleSource): {
      getBaseTitle: (windowKey) =>
        formatFullWindowBaseTitle(windowKey, source.describeWindowTitle(windowKey)),
      getAllBaseTitles: () => {
@@ -89326,7 +89471,7 @@ index e967602d52e1637df0027f57485627764bad0ee3..6737dac239d1f7bb54f0dfb1018bf0b6
    </head>
  
 diff --git a/src/renderer/src/App.tsx b/src/renderer/src/App.tsx
-index 691f1437ccd3dc8e4453ed62f1dd68ee0be5ca82..32236ca081bcc155ebd9e014933a65e986d5f7eb 100644
+index 692255dca44c27ac0555510b0bef488d552b6b57..a6b008d1746f595a91c0b485431d387e9b2dd35e 100644
 --- a/src/renderer/src/App.tsx
 +++ b/src/renderer/src/App.tsx
 @@ -59,6 +59,7 @@ import { useAppStoreKey } from '@/store/use-app-store-keys'
@@ -89338,10 +89483,10 @@ index 691f1437ccd3dc8e4453ed62f1dd68ee0be5ca82..32236ca081bcc155ebd9e014933a65e9
  const AppShellDeferredServices = lazy(() => import('./app-shell/AppShellDeferredServices'))
  // Headless toast driver: its skill-freshness reads need not ship in the boot graph.
 diff --git a/src/renderer/src/app-shell/AppWorkspaceShell.tsx b/src/renderer/src/app-shell/AppWorkspaceShell.tsx
-index b6d733a8e4a638ad759f5e7810058853e7aae596..652dd301e1ae80627efc096f88239c84bbd2747b 100644
+index dbbafeb753cc27df42ab30f8eeb2ba52bac89a6f..9c1c27acc2ed05f409e997b391ad82118414510f 100644
 --- a/src/renderer/src/app-shell/AppWorkspaceShell.tsx
 +++ b/src/renderer/src/app-shell/AppWorkspaceShell.tsx
-@@ -27,6 +27,7 @@ import { TitlebarMainStrip } from './chrome/TitlebarMainStrip'
+@@ -44,6 +44,7 @@ import { TitlebarMainStrip } from './chrome/TitlebarMainStrip'
  import type { AppChromeLayout } from './chrome/use-app-chrome-layout'
  import type { LeftSidebarStyleVariables } from './appearance/left-sidebar-appearance'
  import type { FloatingWorkspacePanelState } from '../components/floating-terminal/workspace/use-floating-workspace-panel'
@@ -177003,7 +177148,7 @@ index 8fc34e45db2eb1bfb9407cf80f965378e6e2ef9c..24973e690ebe1f3002cdcacc26509377
        className={
          railOn
 diff --git a/src/renderer/src/app-shell/chrome/TitlebarLeftControls.tsx b/src/renderer/src/app-shell/chrome/TitlebarLeftControls.tsx
-index 4ec00c7d5a9d5d30f76e0de9dd0799c1193c1986..c8b407362097541b5a448c56b66987b3bbaabaf0 100644
+index 8fcb0a0b4d407f2c881ad602b37c6da0b227504f..3e3fa1ce5fbc9bf2b4e2e590d1f2cbb5f0b10128 100644
 --- a/src/renderer/src/app-shell/chrome/TitlebarLeftControls.tsx
 +++ b/src/renderer/src/app-shell/chrome/TitlebarLeftControls.tsx
 @@ -20,7 +20,7 @@ import { useShortcutLabel } from '../../lib/keyboard/useShortcutLabel'
@@ -177026,7 +177171,7 @@ index 4ec00c7d5a9d5d30f76e0de9dd0799c1193c1986..c8b407362097541b5a448c56b66987b3
    const toggleSidebar = appStoreActions.toggleSidebar
    const isSecondaryWindow = isSecondaryAppWindow()
    const { movingBack, moveBack } = useMoveBackAction()
-@@ -190,6 +194,26 @@ export function TitlebarLeftControls({ layout }: { layout: AppChromeLayout }): R
+@@ -192,6 +196,26 @@ export function TitlebarLeftControls({ layout }: { layout: AppChromeLayout }): R
            // controls stay aligned with rail pages and the open sidebar.
            <div className="pl-2" />
          )}
@@ -177053,7 +177198,7 @@ index 4ec00c7d5a9d5d30f76e0de9dd0799c1193c1986..c8b407362097541b5a448c56b66987b3
          {isSecondaryWindow && (
            <Tooltip>
              <TooltipTrigger asChild>
-@@ -236,26 +260,6 @@ export function TitlebarLeftControls({ layout }: { layout: AppChromeLayout }): R
+@@ -238,26 +262,6 @@ export function TitlebarLeftControls({ layout }: { layout: AppChromeLayout }): R
          {hasCustomTitleBar && showLogo && (
            <img src={logo} alt="" aria-hidden className="titlebar-logo" />
          )}
@@ -178053,7 +178198,7 @@ zgEnXqv^EIurgfZzlLd4ubN5b>Z!@V7pG9T<ob{pbePzyQW(W)^j7_qWS3+7|_`#)l
 vfBcQNU;#6E8MEV2)Rz4c(wk<7NH5t-*xWZ;|M;M=0000000001ybu5Yafzh!
 
 diff --git a/src/renderer/src/assets/main.css b/src/renderer/src/assets/main.css
-index 9107ff899b688994d9ffab1dc5053143fce1f74d..618828a8fe6f1dca10c070ce870a571d9c942137 100644
+index 6d8fb061cf9a9ae33d80253cb58fadcd7a0834b6..8a87ab2171d21bfa195d4ac10da9d59355657e21 100644
 --- a/src/renderer/src/assets/main.css
 +++ b/src/renderer/src/assets/main.css
 @@ -4,6 +4,7 @@
@@ -178064,7 +178209,7 @@ index 9107ff899b688994d9ffab1dc5053143fce1f74d..618828a8fe6f1dca10c070ce870a571d
  @import '../../../shared/styles/scrollbar-sleek.css';
  
  @font-face {
-@@ -314,6 +315,22 @@
+@@ -325,6 +326,22 @@
  }
  
  :root {
@@ -178087,7 +178232,7 @@ index 9107ff899b688994d9ffab1dc5053143fce1f74d..618828a8fe6f1dca10c070ce870a571d
    --workspace-tab-row-height: 32px;
    --card-gutter: 6px;
    --pane-card-gap: 6px;
-@@ -333,12 +350,12 @@
+@@ -344,12 +361,12 @@
    /* Matches the pane card radius so a pane in a card corner follows the same arc. */
    --shell-card-radius: var(--radius-md);
    --shell-card-inset: 6px;
@@ -178102,7 +178247,7 @@ index 9107ff899b688994d9ffab1dc5053143fce1f74d..618828a8fe6f1dca10c070ce870a571d
    --orca-security-background: #fff;
    --orca-security-foreground: #0a0a0a;
    --orca-security-card: #fff;
-@@ -358,16 +375,16 @@
+@@ -369,16 +386,16 @@
    --orca-security-ring: #a1a1a1;
    --orca-security-floating-surface: rgba(255, 255, 255, 0.82);
    --orca-security-dialog-surface: rgba(255, 255, 255, 0.96);
@@ -178117,17 +178262,18 @@ index 9107ff899b688994d9ffab1dc5053143fce1f74d..618828a8fe6f1dca10c070ce870a571d
    --chat-strong-mix: 98%;
    --chat-faint-mix: 100%;
    --chat-hint-mix: 72%;
-   --chat-user-mix: 4%;
+-  --chat-user-mix: 6%;
 -  --chat-user-border-mix: 7%;
++  --chat-user-mix: 4%;
 +  --chat-user-border-mix: 16%;
    --chat-code-mix: 2%;
    --chat-code-base: var(--chat-canvas);
    --chat-inline-code-mix: 4%;
-@@ -376,43 +393,43 @@
+@@ -387,43 +404,43 @@
    --chat-inline-code-fill-mix: 6%;
    --chat-composer-mix: 0%;
    --chat-composer-base: var(--chat-canvas);
--  --chat-composer-border-mix: 11%;
+-  --chat-composer-border-mix: 14%;
 +  --chat-composer-border-mix: 28%;
    --chat-selection-mix: 30%;
 -  --chat-content-max-width: 46rem;
@@ -178189,10 +178335,10 @@ index 9107ff899b688994d9ffab1dc5053143fce1f74d..618828a8fe6f1dca10c070ce870a571d
    --terminal-pane-locate: var(--color-blue-600);
    --ai-action-accent: var(--color-violet-500);
    /* Use one question hue across surfaces, distinct from working-yellow. */
-@@ -443,13 +460,13 @@
-   --chart-3: var(--color-blue-600);
-   --chart-4: var(--color-blue-700);
-   --chart-5: var(--color-blue-800);
+@@ -464,13 +481,13 @@
+   --context-usage-6: #008a17;
+   --context-usage-7: #6a4ce2;
+   --context-usage-8: #ec4647;
 -  --worktree-sidebar: #f5f5f5;
 -  --worktree-sidebar-foreground: #0a0a0a;
 -  --worktree-sidebar-accent: #eaeaea;
@@ -178210,7 +178356,7 @@ index 9107ff899b688994d9ffab1dc5053143fce1f74d..618828a8fe6f1dca10c070ce870a571d
    /* Popped-out sidebar marker rows: foreground mix percentages keeping name >= 4.5:1 and secondary >= 3:1. */
    --window-marker-name-mix: 58%;
    --window-marker-secondary-mix: 50%;
-@@ -457,14 +474,14 @@
+@@ -478,14 +495,14 @@
    --window-marker-hover-secondary-mix: 76%;
    --window-marker-hover-bg-mix: 4.5%;
    --sidebar-seam-border: none;
@@ -178233,7 +178379,7 @@ index 9107ff899b688994d9ffab1dc5053143fce1f74d..618828a8fe6f1dca10c070ce870a571d
    --terminal-pane-title-on-dark-fg: rgb(255 255 255 / 0.49);
    --terminal-pane-title-on-dark-active-fg: rgb(255 255 255 / 0.58);
    --terminal-pane-title-on-dark-input-fg: rgb(255 255 255 / 0.7);
-@@ -545,6 +562,14 @@
+@@ -566,6 +583,14 @@
  }
  
  .dark {
@@ -178248,7 +178394,7 @@ index 9107ff899b688994d9ffab1dc5053143fce1f74d..618828a8fe6f1dca10c070ce870a571d
    --orca-security-background: #0a0a0a;
    --orca-security-foreground: #f0f0f0;
    --orca-security-card: #171717;
-@@ -564,54 +589,54 @@
+@@ -585,54 +610,54 @@
    --orca-security-ring: #737373;
    --orca-security-floating-surface: rgba(0, 0, 0, 0.72);
    --orca-security-dialog-surface: rgba(23, 23, 23, 0.96);
@@ -178263,10 +178409,12 @@ index 9107ff899b688994d9ffab1dc5053143fce1f74d..618828a8fe6f1dca10c070ce870a571d
    --chat-foreground-mix: 88%;
    --chat-strong-mix: 98%;
 -  --chat-faint-mix: 83%;
-+  --chat-faint-mix: 100%;
-   --chat-hint-mix: 67%;
-   --chat-user-mix: 7%;
+-  --chat-hint-mix: 73%;
+-  --chat-user-mix: 10%;
 -  --chat-user-border-mix: 6%;
++  --chat-faint-mix: 100%;
++  --chat-hint-mix: 67%;
++  --chat-user-mix: 7%;
 +  --chat-user-border-mix: 16%;
    --chat-code-mix: 3.5%;
    --chat-code-base: transparent;
@@ -178274,9 +178422,9 @@ index 9107ff899b688994d9ffab1dc5053143fce1f74d..618828a8fe6f1dca10c070ce870a571d
    --chat-inline-code-base: transparent;
    --chat-inline-code-border-mix: 8%;
    --chat-inline-code-fill-mix: 10%;
--  --chat-composer-mix: 4%;
+-  --chat-composer-mix: 8%;
 -  --chat-composer-base: transparent;
--  --chat-composer-border-mix: 9%;
+-  --chat-composer-border-mix: 15%;
 +  --chat-composer-mix: 0%;
 +  --chat-composer-base: var(--chat-canvas);
 +  --chat-composer-border-mix: 28%;
@@ -178333,9 +178481,9 @@ index 9107ff899b688994d9ffab1dc5053143fce1f74d..618828a8fe6f1dca10c070ce870a571d
    --terminal-pane-locate: var(--color-blue-400);
    --ai-action-accent: var(--color-violet-400);
    --agent-question: var(--color-orange-500);
-@@ -630,29 +655,29 @@
-   --chart-4: var(--color-blue-700);
-   --chart-5: var(--color-blue-800);
+@@ -659,29 +684,29 @@
+   --context-usage-7: #9887ef;
+   --context-usage-8: #eb6263;
    /* Mirror light mode’s lifted worktree sidebar above the dark canvas. */
 -  --worktree-sidebar: #2a2a2a;
 -  --worktree-sidebar-foreground: #f0f0f0;
@@ -178378,7 +178526,7 @@ index 9107ff899b688994d9ffab1dc5053143fce1f74d..618828a8fe6f1dca10c070ce870a571d
    --terminal-pane-title-on-dark-fg: rgb(255 255 255 / 0.49);
    --terminal-pane-title-on-dark-active-fg: rgb(255 255 255 / 0.58);
    --terminal-pane-title-on-dark-input-fg: rgb(255 255 255 / 0.7);
-@@ -721,6 +746,7 @@
+@@ -751,6 +776,7 @@
    --destructive: #e40014;
    --destructive-foreground: #fff;
    --status-success: #147638;
@@ -178386,7 +178534,7 @@ index 9107ff899b688994d9ffab1dc5053143fce1f74d..618828a8fe6f1dca10c070ce870a571d
    --status-success-background: color-mix(in srgb, var(--status-success) 10%, transparent);
    --status-success-border: color-mix(in srgb, var(--status-success) 25%, transparent);
    /* Needs-attention states use yellow, separate from errors and working states. */
-@@ -767,6 +793,7 @@
+@@ -798,6 +824,7 @@
    /* Dark --destructive is a light red, so its label needs dark ink to clear AA. */
    --destructive-foreground: #450a0a;
    --status-success: #86efac;
@@ -178395,7 +178543,7 @@ index 9107ff899b688994d9ffab1dc5053143fce1f74d..618828a8fe6f1dca10c070ce870a571d
    --status-success-border: color-mix(in srgb, var(--status-success) 25%, transparent);
    --status-warning: #eab308;
 diff --git a/src/renderer/src/components/agent/AgentLaunchPickerDropdown.tsx b/src/renderer/src/components/agent/AgentLaunchPickerDropdown.tsx
-index 713b3bb4dd81457cb948d0cdb9b3d88411129c3e..8c548ade266314b6a997088c7fcac6dad39f6ce4 100644
+index 634892a9635d0df8c9810e3d2165d64086388315..ab137626bde7ace0a23499c928724b5f8090cc8d 100644
 --- a/src/renderer/src/components/agent/AgentLaunchPickerDropdown.tsx
 +++ b/src/renderer/src/components/agent/AgentLaunchPickerDropdown.tsx
 @@ -31,6 +31,8 @@ import type {
@@ -178407,7 +178555,7 @@ index 713b3bb4dd81457cb948d0cdb9b3d88411129c3e..8c548ade266314b6a997088c7fcac6da
  /** Height the effort column needs past the list cap: Default + levels, Ultracode and Fast without clipping. */
  const EFFORT_COLUMN_EXTRA_PX = 96
  
-@@ -71,6 +73,8 @@ export type AgentLaunchPickerDropdownProps = {
+@@ -73,6 +75,8 @@ export type AgentLaunchPickerDropdownProps = {
    onSearchQueryChange?: (query: string) => void
    suppressEmptySearch?: boolean
    modelListHeader?: ReactNode
@@ -178416,7 +178564,7 @@ index 713b3bb4dd81457cb948d0cdb9b3d88411129c3e..8c548ade266314b6a997088c7fcac6da
    onPick: AgentLaunchPickerDropdownPick
    onClose: () => void
    /** Rows under the card that are not agents; `leading` ones go over the agent rail instead. */
-@@ -181,6 +185,23 @@ export function AgentLaunchPickerDropdown(props: AgentLaunchPickerDropdownProps)
+@@ -184,6 +188,23 @@ export function AgentLaunchPickerDropdown(props: AgentLaunchPickerDropdownProps)
          (entry) => listedEntries.includes(entry) || matchingAgents.includes(entry.agent)
        )
      : listedEntries
@@ -178440,7 +178588,7 @@ index 713b3bb4dd81457cb948d0cdb9b3d88411129c3e..8c548ade266314b6a997088c7fcac6da
    const rail: AgentPickerAgentRailProps = {
      entries: props.loadingAgents ? [] : railEntries,
      pane: terminalPane ? null : pane.agent,
-@@ -190,23 +211,7 @@ export function AgentLaunchPickerDropdown(props: AgentLaunchPickerDropdownProps)
+@@ -193,23 +214,7 @@ export function AgentLaunchPickerDropdown(props: AgentLaunchPickerDropdownProps)
      matchingAgents: isSwitcher && searching ? matchingAgents : undefined,
      agentDisabledReason: props.agentDisabledReason,
      loadingAgents: props.loadingAgents,
@@ -178465,7 +178613,7 @@ index 713b3bb4dd81457cb948d0cdb9b3d88411129c3e..8c548ade266314b6a997088c7fcac6da
      onLeaveUp: leadingChoices?.length
        ? () =>
            [...(leadingRows.current?.querySelectorAll<HTMLElement>('[role^="menuitem"]') ?? [])]
-@@ -216,11 +221,49 @@ export function AgentLaunchPickerDropdown(props: AgentLaunchPickerDropdownProps)
+@@ -219,11 +224,49 @@ export function AgentLaunchPickerDropdown(props: AgentLaunchPickerDropdownProps)
    }
    const hasPermissions = entries.some((entry) => Boolean(entry.keptSetup?.permissions))
    const hasOpenAs = !props.selectAgentOnTab && entries.some((entry) => !entry.textGeneration)
@@ -178485,7 +178633,7 @@ index 713b3bb4dd81457cb948d0cdb9b3d88411129c3e..8c548ade266314b6a997088c7fcac6da
 +        key={pane.agent}
 +        {...props}
 +        choices={underChoices}
-+        leadingChoices={leadingChoices}
++        leadingChoices={searchChoices}
 +        initialQuery={switched ? '' : props.initialQuery}
 +        entry={pane}
 +        focusSearch={focusSearch}
@@ -178516,7 +178664,7 @@ index 713b3bb4dd81457cb948d0cdb9b3d88411129c3e..8c548ade266314b6a997088c7fcac6da
        // Room for the rows around the rail: leading and trailing choices, effort, permission, Open as.
        style={
          isSwitcher
-@@ -250,48 +293,32 @@ export function AgentLaunchPickerDropdown(props: AgentLaunchPickerDropdownProps)
+@@ -253,48 +296,32 @@ export function AgentLaunchPickerDropdown(props: AgentLaunchPickerDropdownProps)
            }
          />
        ) : null}
@@ -178554,7 +178702,7 @@ index 713b3bb4dd81457cb948d0cdb9b3d88411129c3e..8c548ade266314b6a997088c7fcac6da
 -          key={pane.agent}
 -          {...props}
 -          choices={underChoices}
--          leadingChoices={leadingChoices}
+-          leadingChoices={searchChoices}
 -          initialQuery={switched ? '' : props.initialQuery}
 -          entry={pane}
 -          focusSearch={focusSearch}
@@ -178590,13 +178738,13 @@ index 713b3bb4dd81457cb948d0cdb9b3d88411129c3e..8c548ade266314b6a997088c7fcac6da
    )
  }
 diff --git a/src/renderer/src/components/agent/AgentLaunchSetupFooter.tsx b/src/renderer/src/components/agent/AgentLaunchSetupFooter.tsx
-index 2a94f710ce5f7689e115d6dc763bcfe779d22ac2..fd27d045c20e228d60fe318a6142711219487ef0 100644
+index 5a1de3ddf65a3fdbc794b0d12d5fa4886bf3406d..0fee72f7dff307fda8c0b3aa48bcd1497de5f262 100644
 --- a/src/renderer/src/components/agent/AgentLaunchSetupFooter.tsx
 +++ b/src/renderer/src/components/agent/AgentLaunchSetupFooter.tsx
-@@ -59,7 +59,7 @@ export function AgentLaunchSetupSelectFooter({
+@@ -60,7 +60,7 @@ export function AgentLaunchSetupSelectFooter({
  }): React.JSX.Element | null {
    if (density === 'switcher') {
-     return (
+     const options = (
 -      <div className="flex h-[38px] shrink-0 flex-col justify-center border-t border-border px-2.5">
 +      <div className="flex min-h-10 shrink-0 flex-col justify-center border-t border-border px-4">
          <AgentLaunchSetupOptionBar
@@ -178625,19 +178773,19 @@ index ccfdd7e499afa56dfc2b0710397642cc90d767af..fc955805c586b1a8ef1e1d0cfbedee38
          >
            {matched ? (
 diff --git a/src/renderer/src/components/agent/icons/AgentIcon.tsx b/src/renderer/src/components/agent/icons/AgentIcon.tsx
-index f241fae1b926cd79969efe59b1004c526743b96b..5fb7fe31bf37851388782d63d2942d7c8b193da4 100644
+index 5182c139c511820991d216cce4aae3026bfcf97f..4b1478e792e62f8520a430d9f5ed294f0292ac39 100644
 --- a/src/renderer/src/components/agent/icons/AgentIcon.tsx
 +++ b/src/renderer/src/components/agent/icons/AgentIcon.tsx
 @@ -1,7 +1,7 @@
  import type React from 'react'
- import { cn } from '@/lib/class-names'
+ import { useId, useState, useSyncExternalStore } from 'react'
  import { getAgentCatalog, getAgentLabel } from '../../../lib/agent-catalog/agent-catalog'
 -import { ClaudeIcon, DroidIcon, OpenAIIcon } from '@/components/status-bar/accounts/provider-icons'
 +import { ClaudeIcon, DroidIcon } from '@/components/status-bar/accounts/provider-icons'
- import type { TerminalAgent } from '../../../../../shared/agent-status/identity/terminal-agent'
+ import { cn } from '@/lib/class-names'
+ import { recomputeOn } from '@/lib/recompute-on'
  import {
-   AgentLetterIcon,
-@@ -10,10 +10,10 @@ import {
+@@ -19,10 +19,10 @@ import {
    GrokIcon,
    KiloIcon,
    OmpIcon,
@@ -178647,9 +178795,9 @@ index f241fae1b926cd79969efe59b1004c526743b96b..5fb7fe31bf37851388782d63d2942d7c
  import { AGENT_FAVICON_ASSETS } from './agent-favicon-assets'
 +import { hasProviderOutlineIcon, ProviderOutlineIcon } from './ProviderOutlineIcon'
  
- export function AgentIcon({
-   agent,
-@@ -34,8 +34,8 @@ export function AgentIcon({
+ function DynamicAgentIconImage({
+   src,
+@@ -154,8 +154,8 @@ export function AgentIcon({
    if (agent === 'claude' || agent === 'claude-agent-teams') {
      return <ClaudeIcon size={size} className={className} monochrome={monochrome} />
    }
@@ -178660,7 +178808,7 @@ index f241fae1b926cd79969efe59b1004c526743b96b..5fb7fe31bf37851388782d63d2942d7c
    }
    if (agent === 'droid') {
      return <DroidIcon size={size} className={mutedClass} />
-@@ -58,9 +58,6 @@ export function AgentIcon({
+@@ -178,9 +178,6 @@ export function AgentIcon({
    if (agent === 'grok') {
      return <GrokIcon size={size} className={className} />
    }
@@ -178669,7 +178817,7 @@ index f241fae1b926cd79969efe59b1004c526743b96b..5fb7fe31bf37851388782d63d2942d7c
 -  }
    const catalogEntry = getAgentCatalog().find((a) => a.id === agent)
    // Prefer bundled favicons for offline use and regions where Google’s service is unreachable (#8451).
-   const iconAgent = agent === 'dsb' ? 'dsh' : agent
+   const iconAgent = agent === 'dsb' ? 'dsh' : isTuiAgent(agent) ? agent : null
 diff --git a/src/renderer/src/components/agent/icons/ProviderOutlineIcon.tsx b/src/renderer/src/components/agent/icons/ProviderOutlineIcon.tsx
 new file mode 100644
 index 0000000000000000000000000000000000000000..7f0f2bfcb5aebbcfc6e729a8b8d030d824bb4775
@@ -178982,279 +179130,8 @@ index 0000000000000000000000000000000000000000..802cbfc68711e48a61981eda68ff0c32
 +    />
 +  )
 +}
-diff --git a/src/renderer/src/components/bots/SidebarBotsEmptySection.tsx b/src/renderer/src/components/bots/SidebarBotsEmptySection.tsx
-index 656f8939fdbcfb1d1cbdfafb6f46fa2a7a6330e1..009c420c5faceb3ad1fd688dfadc6392c27d08a6 100644
---- a/src/renderer/src/components/bots/SidebarBotsEmptySection.tsx
-+++ b/src/renderer/src/components/bots/SidebarBotsEmptySection.tsx
-@@ -9,12 +9,13 @@ import { SidebarBotsEmptyState } from './SidebarBotsEmptyState'
- const noop = (): void => {}
- 
- /**
-- * The unfolded Bots section with nothing listed, in SidebarBotsSectionContent's exact markup for that
-+ * The Bots section with nothing listed, in SidebarBotsSectionContent's markup for that
-  * case, without the list, search, drag and preview machinery a listed bot needs.
-  */
- export function SidebarBotsEmptySection({
-   standalone,
-   reorderable,
-+  collapsed,
-   newMenuOpen,
-   onNewMenuOpenChange,
-   onToggleFold,
-@@ -25,6 +26,7 @@ export function SidebarBotsEmptySection({
- }: {
-   standalone?: boolean
-   reorderable: boolean
-+  collapsed: boolean
-   newMenuOpen: boolean
-   onNewMenuOpenChange: (open: boolean) => void
-   onToggleFold: () => void
-@@ -44,7 +46,9 @@ export function SidebarBotsEmptySection({
-     onNewMenuOpenChange(false)
-     onImport()
-   }
--  const collapseLabel = t('bots.section.collapse', 'Collapse Bots')
-+  const collapseLabel = collapsed
-+    ? t('bots.section.expand', 'Expand Bots')
-+    : t('bots.section.collapse', 'Collapse Bots')
-   return (
-     <div
-       className={cn(
-@@ -63,7 +67,7 @@ export function SidebarBotsEmptySection({
-           standalone
-             ? undefined
-             : {
--                collapsed: false,
-+                collapsed,
-                 label: t(
-                   'bots.section.summary',
-                   '{{action}}, {{total}} bots, {{attention}} need you, {{unread}} unread, {{working}} working',
-@@ -75,15 +79,17 @@ export function SidebarBotsEmptySection({
-         }
-         actions={
-           // A group needs two bots, so its menu row stays disabled here.
--          <BotSidebarNewMenu
--            open={newMenuOpen}
--            onOpenChange={onNewMenuOpenChange}
--            canCreateGroup={false}
--            onNewBot={openNewBot}
--            onNewFolder={onNewFolder}
--            onImport={openImport}
--            onNewGroup={noop}
--          />
-+          collapsed && !standalone ? null : (
-+            <BotSidebarNewMenu
-+              open={newMenuOpen}
-+              onOpenChange={onNewMenuOpenChange}
-+              canCreateGroup={false}
-+              onNewBot={openNewBot}
-+              onNewFolder={onNewFolder}
-+              onImport={openImport}
-+              onNewGroup={noop}
-+            />
-+          )
-         }
-       />
-       <div className={cn('flex min-h-0 flex-col')}>
-@@ -91,7 +97,8 @@ export function SidebarBotsEmptySection({
-           <div
-             data-bot-sidebar-list=""
-             className={cn(
--              'bot-sidebar-scrollbar relative flex min-h-0 flex-col overflow-y-auto overscroll-y-contain [overflow-anchor:none]'
-+              'bot-sidebar-scrollbar relative flex min-h-0 flex-col overflow-y-auto overscroll-y-contain [overflow-anchor:none]',
-+              collapsed && 'hidden'
-             )}
-           >
-             {knownNoBot ? <SidebarBotsEmptyState onNewBot={openNewBot} /> : null}
-diff --git a/src/renderer/src/components/bots/SidebarBotsEmptyState.tsx b/src/renderer/src/components/bots/SidebarBotsEmptyState.tsx
-index 4ae168089758d97ea01b17e3fe4542e2f82980fb..d9d09049f84a3e8eff65b896ad82cd9f366fe563 100644
---- a/src/renderer/src/components/bots/SidebarBotsEmptyState.tsx
-+++ b/src/renderer/src/components/bots/SidebarBotsEmptyState.tsx
-@@ -1,4 +1,3 @@
--import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
- import type { JSX } from 'react'
- import { Plus } from 'lucide-react'
- import { Button } from '@/components/ui/button'
-@@ -6,19 +5,8 @@ import { ContextMenu, ContextMenuTrigger } from '@/components/ui/context-menu'
- import { HideSidebarMenu } from '@/components/sidebar/chrome/sidebar-nav-controls'
- import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
- import { useTranslate } from '@/i18n/use-translate'
--import { BotAvatarTileFrame } from './avatars/BotAvatarTileFrame'
--import { BOT_MASCOT_URLS } from './avatars/bot-mascots'
- import { appStoreActions } from '@/store/actions'
--import { useSidebarBotsCardPitch } from './sidebar-bots-card-pitch'
- 
--// Three faces hint at a team of bots, the intro's fleet story in miniature.
--const FACES = [BOT_MASCOT_URLS.A1, BOT_MASCOT_URLS.E1, BOT_MASCOT_URLS.M1]
--
--/**
-- * The Bots section before the first bot: a raised card to make one, or a quiet New bot row before then. Skip (or right-click › Hide) turns
-- * bots off, the same switch as Settings › Bots › Enable bots, so turning that on brings the section back.
-- * A web client has no Bots settings page to turn them back on, so it offers no Skip; the header folds it away.
-- */
- export function SidebarBotsEmptyState({ onNewBot }: { onNewBot: () => void }): JSX.Element {
-   const t = useTranslate()
-   const updateSettings = appStoreActions.updateSettings
-@@ -27,76 +15,26 @@ export function SidebarBotsEmptyState({ onNewBot }: { onNewBot: () => void }): J
-     void updateSettings({ botsEnabled: false })
-   }
- 
--  const pitch = useSidebarBotsCardPitch()
--
--  const quiet = (
--    <div className="px-2">
--      <Button type="button" size="xs" variant="ghost-muted" onClick={onNewBot}>
-+  const action = (
-+    <div data-sidebar-new-bot-row="" className="px-2">
-+      <Button
-+        type="button"
-+        variant="ghost-muted"
-+        data-sidebar-new-bot=""
-+        className="h-8 w-full justify-start gap-2 rounded-none px-2 [&_svg]:stroke-[1.5]"
-+        onClick={onNewBot}
-+      >
-         <Plus />
-         {t('bots.section.newBot', 'New bot')}
-       </Button>
-     </div>
-   )
--
--  const card = !pitch ? (
--    quiet
--  ) : (
--    <div className="@container mx-2 rounded-xl border border-worktree-sidebar-border bg-card p-2.5 text-card-foreground shadow-xs dark:bg-worktree-sidebar-accent dark:shadow-none">
--      <div className="flex items-center justify-between gap-2">
--        <span className="min-w-0 text-[13px] leading-5 font-semibold text-balance break-words">
--          {t('bots.section.emptyCardTitle', 'Your AI teammate')}
--        </span>
--        <span className="flex shrink-0 -space-x-1 @max-[11rem]:hidden" aria-hidden="true">
--          {FACES.map((src) => (
--            <BotAvatarTileFrame
--              key={src}
--              src={src}
--              fallback=""
--              className="size-5 rounded-md ring-2 ring-card dark:ring-worktree-sidebar-accent"
--            />
--          ))}
--        </span>
--      </div>
--      <p className="mt-1 @max-[10rem]:hidden text-xs leading-4 text-pretty text-muted-foreground">
--        {t('bots.section.emptyCardDetail', 'Assign tasks or schedule work.')}
--      </p>
--      <div className="mt-2 flex flex-wrap items-center gap-1">
--        <Button
--          type="button"
--          size="xs"
--          className="h-auto min-h-6 max-w-full grow whitespace-normal @min-[18rem]:grow-0"
--          onClick={onNewBot}
--        >
--          <Plus />
--          {t('bots.section.newBot', 'New bot')}
--        </Button>
--        {canSkip ? (
--          <Tooltip>
--            <TooltipTrigger asChild>
--              <Button
--                type="button"
--                size="xs-compact"
--                variant="ghost-muted"
--                className="h-auto min-h-6 max-w-full whitespace-normal @max-[10rem]:grow"
--                onClick={skipBots}
--              >
--                {t('bots.section.emptySkip', 'Skip')}
--              </Button>
--            </TooltipTrigger>
--            <TooltipContent side="bottom">
--              {t('bots.section.skipHint', 'Turn off bots on this computer')}
--            </TooltipContent>
--          </Tooltip>
--        ) : null}
--      </div>
--    </div>
--  )
-   if (!canSkip) {
--    return card
-+    return action
-   }
-   return (
-     <ContextMenu>
--      <ContextMenuTrigger asChild>{card}</ContextMenuTrigger>
-+      <ContextMenuTrigger asChild>{action}</ContextMenuTrigger>
-       <HideSidebarMenu onHide={skipBots} />
-     </ContextMenu>
-   )
-diff --git a/src/renderer/src/components/bots/SidebarBotsSectionGate.tsx b/src/renderer/src/components/bots/SidebarBotsSectionGate.tsx
-index 058a784ab6cc237ad8b48be76a7f7da402d0bae6..f26002a9e8700968fa17f6172fb89fe4e54b2191 100644
---- a/src/renderer/src/components/bots/SidebarBotsSectionGate.tsx
-+++ b/src/renderer/src/components/bots/SidebarBotsSectionGate.tsx
-@@ -104,19 +104,10 @@ export function SidebarBotsSectionGate({
-   const [full, setFull] = useState(!startedEmpty)
-   const [creation, setCreation] = useState<'new' | 'import' | null>(null)
-   const [newMenuOpen, setNewMenuOpen] = useState(false)
--  const mountedRef = useRef(true)
-   const sidebarOpenRef = useRef(sidebarOpen)
--  const foldPendingRef = useRef(false)
-   const menuHeldSwapRef = useRef(false)
-   const restoreFocusSelectorRef = useRef<string | null>(null)
- 
--  useEffect(() => {
--    mountedRef.current = true
--    return () => {
--      mountedRef.current = false
--    }
--  }, [])
--
-   useLayoutEffect(() => {
-     sidebarOpenRef.current = sidebarOpen
-   }, [sidebarOpen])
-@@ -200,43 +191,14 @@ export function SidebarBotsSectionGate({
-     }
-   }, [listed, knownEmpty])
- 
--  // Warm folds commit inside the fold's view transition; cold folds wait for the full section's chunk first.
--  const toggleFold = (): void => {
--    if (Full.isLoaded()) {
--      captureHeaderFocus()
--      setFull(true)
--      appStoreActions.toggleCollapsedGroup(BOTS_GROUP_KEY)
--      return
--    }
--    if (foldPendingRef.current) {
--      return
--    }
--    foldPendingRef.current = true
--    void Full.load(() => mountedRef.current && sidebarOpenRef.current).then(
--      () => {
--        foldPendingRef.current = false
--        if (!mountedRef.current) {
--          return
--        }
--        captureHeaderFocus()
--        setFull(true)
--        appStoreActions.toggleCollapsedGroup(BOTS_GROUP_KEY)
--      },
--      () => {
--        foldPendingRef.current = false
--        if (mountedRef.current) {
--          setFull(true)
--        }
--      }
--    )
--  }
-   const empty = (
-     <SidebarBotsEmptySection
-       standalone={props.standalone}
-       reorderable={props.reorderable ?? false}
-+      collapsed={collapsed}
-       newMenuOpen={newMenuOpen}
-       onNewMenuOpenChange={setNewMenuOpen}
--      onToggleFold={toggleFold}
-+      onToggleFold={() => appStoreActions.toggleCollapsedGroup(BOTS_GROUP_KEY)}
-       onNewFolder={() => {
-         setNewMenuOpen(false)
-         setStartWithFolder(true)
 diff --git a/src/renderer/src/components/bots/avatars/BotPicturePicker.tsx b/src/renderer/src/components/bots/avatars/BotPicturePicker.tsx
-index 6b621ff47700bf8631ccf16767b492f9f7807d3d..bafe08ef8ec5f0e27319db89859d6ed7a52edd85 100644
+index e52bd7875028add48029c0e51d54457d890bc9a3..9c6a29b48e57ccdb51d5cd9077098d5030bb3f49 100644
 --- a/src/renderer/src/components/bots/avatars/BotPicturePicker.tsx
 +++ b/src/renderer/src/components/bots/avatars/BotPicturePicker.tsx
 @@ -18,6 +18,8 @@ import {
@@ -179456,7 +179333,7 @@ index d897a86e2151f6feb7a2250e035d691f948883d1..4ee9dc5f872557d6a83798690caa1292
          if (run.current !== id) {
            return
 diff --git a/src/renderer/src/components/bots/avatars/use-new-bot-picture.ts b/src/renderer/src/components/bots/avatars/use-new-bot-picture.ts
-index fda0fa41935ae5322d66474cabe5ded74262a2c1..a4ad635bc1dbd1d8fde8b9dc7f620ca8aaeeaee6 100644
+index 10f1702468d57fbbc22033a9cfb03d8db334a0ee..d5a12fb008670b5ebfe29f88844337eaed2f95f8 100644
 --- a/src/renderer/src/components/bots/avatars/use-new-bot-picture.ts
 +++ b/src/renderer/src/components/bots/avatars/use-new-bot-picture.ts
 @@ -1,4 +1,4 @@
@@ -179468,13 +179345,13 @@ index fda0fa41935ae5322d66474cabe5ded74262a2c1..a4ad635bc1dbd1d8fde8b9dc7f620ca8
 @@ -20,6 +20,8 @@ import type { Bot } from '../../../../../shared/bot-types'
  import { readyForToast } from './avatar-generation-request-apply'
  import { setWaitingPicture } from './avatar-generation-requests'
- import { botErrorMessage } from '../bot-presentation'
+ import { botErrorMessage } from '../core/bot-presentation'
 +import { avatarPngFromBlob } from './bot-avatar-intake'
 +import { BOT_AVATAR_PRESETS, loadBotAvatarPreset } from '../bot-avatar-presets'
  import { useBotMascotLook, type BotOutfitArt } from './bot-mascot-look'
- import { wornBotOutfit, type BotAvatarOutfit } from '../../../../../shared/bots/bot-avatar-outfit'
  import {
-@@ -40,8 +42,27 @@ function firstMascot(chosen: string | undefined): BotPictureValue {
+   wornBotOutfit,
+@@ -43,8 +45,27 @@ function firstMascot(chosen: string | undefined): BotPictureValue {
    }
  }
  
@@ -179504,7 +179381,7 @@ index fda0fa41935ae5322d66474cabe5ded74262a2c1..a4ad635bc1dbd1d8fde8b9dc7f620ca8
  
  export type NewBotPicture = {
    /** For BotPicturePicker. */
-@@ -65,8 +86,8 @@ export type NewBotPicture = {
+@@ -68,8 +89,8 @@ export type NewBotPicture = {
    src: string
    /** The outfit's art, drawn over `src`. */
    outfitArt: BotOutfitArt | null
@@ -179515,7 +179392,7 @@ index fda0fa41935ae5322d66474cabe5ded74262a2c1..a4ad635bc1dbd1d8fde8b9dc7f620ca8
    /** createBot's `avatarColor`: set only when a mascot is shown on another color. */
    avatarColor: string | undefined
    /** createBot's `avatarOutfit`: set only when a mascot is shown wearing one, or a shared one this version
-@@ -99,30 +120,29 @@ export function useNewBotPicture(
+@@ -102,30 +123,29 @@ export function useNewBotPicture(
    host: { colors: boolean; outfits: boolean },
    mascot?: string,
    initialUpload?: string,
@@ -179554,7 +179431,7 @@ index fda0fa41935ae5322d66474cabe5ded74262a2c1..a4ad635bc1dbd1d8fde8b9dc7f620ca8
    const mascotId =
      PICKABLE_BOT_MASCOT_IDS[pictureMascotIndex(value, custom)] ?? PICKABLE_BOT_MASCOT_IDS[0]
    const mascotLook = useBotMascotLook(mascotId, color, outfit, 'large')
-@@ -139,20 +159,25 @@ export function useNewBotPicture(
+@@ -142,20 +162,25 @@ export function useNewBotPicture(
      onChange: (next) => {
        noteBotPictureChoice(choiceKey)
        setDirty(true)
@@ -179587,7 +179464,7 @@ index fda0fa41935ae5322d66474cabe5ded74262a2c1..a4ad635bc1dbd1d8fde8b9dc7f620ca8
      },
      color,
      onColorChange: host.colors
-@@ -170,39 +195,48 @@ export function useNewBotPicture(
+@@ -173,39 +198,48 @@ export function useNewBotPicture(
            setOutfit(next)
          }
        : undefined,
@@ -179690,7 +179567,7 @@ index 0000000000000000000000000000000000000000..a98b3071b2579561098cde6363750a1a
 +  throw new BotAvatarIntakeFailure('type')
 +}
 diff --git a/src/renderer/src/components/bots/create/NewBotDialog.tsx b/src/renderer/src/components/bots/create/NewBotDialog.tsx
-index f8e3db908d3832ac6ac02e9b330b501925d97e0f..4b5593ab9949d04639d091a042d3c485ba6857ba 100644
+index 33dc79833ed6d502c0ae886741591507c03d61a6..19a27408e29a7dd7dbece657252876128e1a2a64 100644
 --- a/src/renderer/src/components/bots/create/NewBotDialog.tsx
 +++ b/src/renderer/src/components/bots/create/NewBotDialog.tsx
 @@ -123,7 +123,8 @@ export function NewBotDialogBody({
@@ -179703,52 +179580,274 @@ index f8e3db908d3832ac6ac02e9b330b501925d97e0f..4b5593ab9949d04639d091a042d3c485
    )
    const { intake, face } = useNewBotDialogPicture(picture, creating)
    const shownIdentity = shownTemplateIdentity(proposal, t)
-diff --git a/src/renderer/src/components/bots/sidebar-bots-card-pitch.ts b/src/renderer/src/components/bots/sidebar-bots-card-pitch.ts
-deleted file mode 100644
-index 3497cf04400ba07c0cc3877f453d4095c4d11cb4..0000000000000000000000000000000000000000
---- a/src/renderer/src/components/bots/sidebar-bots-card-pitch.ts
-+++ /dev/null
-@@ -1,40 +0,0 @@
--import { useEffect } from 'react'
--import { useAppStore } from '@/store/index'
--import { useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
--import { appStoreActions } from '@/store/actions'
--import { selectProactiveSurfaceBusy } from '@/store/onboarding/onboarding-settled-gate'
--import { selectRailPageHidesWorkspaceList } from '@/components/app-rail/app-rail-layout'
--
--// Keeps the full card for the launch that pitched it, after its seen mark lands.
--let pitchedThisLaunch = false
+diff --git a/src/renderer/src/components/bots/sidebar/SidebarBotsEmptySection.tsx b/src/renderer/src/components/bots/sidebar/SidebarBotsEmptySection.tsx
+index 656f8939fdbcfb1d1cbdfafb6f46fa2a7a6330e1..009c420c5faceb3ad1fd688dfadc6392c27d08a6 100644
+--- a/src/renderer/src/components/bots/sidebar/SidebarBotsEmptySection.tsx
++++ b/src/renderer/src/components/bots/sidebar/SidebarBotsEmptySection.tsx
+@@ -9,12 +9,13 @@ import { SidebarBotsEmptyState } from './SidebarBotsEmptyState'
+ const noop = (): void => {}
+ 
+ /**
+- * The unfolded Bots section with nothing listed, in SidebarBotsSectionContent's exact markup for that
++ * The Bots section with nothing listed, in SidebarBotsSectionContent's markup for that
+  * case, without the list, search, drag and preview machinery a listed bot needs.
+  */
+ export function SidebarBotsEmptySection({
+   standalone,
+   reorderable,
++  collapsed,
+   newMenuOpen,
+   onNewMenuOpenChange,
+   onToggleFold,
+@@ -25,6 +26,7 @@ export function SidebarBotsEmptySection({
+ }: {
+   standalone?: boolean
+   reorderable: boolean
++  collapsed: boolean
+   newMenuOpen: boolean
+   onNewMenuOpenChange: (open: boolean) => void
+   onToggleFold: () => void
+@@ -44,7 +46,9 @@ export function SidebarBotsEmptySection({
+     onNewMenuOpenChange(false)
+     onImport()
+   }
+-  const collapseLabel = t('bots.section.collapse', 'Collapse Bots')
++  const collapseLabel = collapsed
++    ? t('bots.section.expand', 'Expand Bots')
++    : t('bots.section.collapse', 'Collapse Bots')
+   return (
+     <div
+       className={cn(
+@@ -63,7 +67,7 @@ export function SidebarBotsEmptySection({
+           standalone
+             ? undefined
+             : {
+-                collapsed: false,
++                collapsed,
+                 label: t(
+                   'bots.section.summary',
+                   '{{action}}, {{total}} bots, {{attention}} need you, {{unread}} unread, {{working}} working',
+@@ -75,15 +79,17 @@ export function SidebarBotsEmptySection({
+         }
+         actions={
+           // A group needs two bots, so its menu row stays disabled here.
+-          <BotSidebarNewMenu
+-            open={newMenuOpen}
+-            onOpenChange={onNewMenuOpenChange}
+-            canCreateGroup={false}
+-            onNewBot={openNewBot}
+-            onNewFolder={onNewFolder}
+-            onImport={openImport}
+-            onNewGroup={noop}
+-          />
++          collapsed && !standalone ? null : (
++            <BotSidebarNewMenu
++              open={newMenuOpen}
++              onOpenChange={onNewMenuOpenChange}
++              canCreateGroup={false}
++              onNewBot={openNewBot}
++              onNewFolder={onNewFolder}
++              onImport={openImport}
++              onNewGroup={noop}
++            />
++          )
+         }
+       />
+       <div className={cn('flex min-h-0 flex-col')}>
+@@ -91,7 +97,8 @@ export function SidebarBotsEmptySection({
+           <div
+             data-bot-sidebar-list=""
+             className={cn(
+-              'bot-sidebar-scrollbar relative flex min-h-0 flex-col overflow-y-auto overscroll-y-contain [overflow-anchor:none]'
++              'bot-sidebar-scrollbar relative flex min-h-0 flex-col overflow-y-auto overscroll-y-contain [overflow-anchor:none]',
++              collapsed && 'hidden'
+             )}
+           >
+             {knownNoBot ? <SidebarBotsEmptyState onNewBot={openNewBot} /> : null}
+diff --git a/src/renderer/src/components/bots/sidebar/SidebarBotsEmptyState.tsx b/src/renderer/src/components/bots/sidebar/SidebarBotsEmptyState.tsx
+index df469772e12fa922e13411a3dba6178783ac3b43..d9d09049f84a3e8eff65b896ad82cd9f366fe563 100644
+--- a/src/renderer/src/components/bots/sidebar/SidebarBotsEmptyState.tsx
++++ b/src/renderer/src/components/bots/sidebar/SidebarBotsEmptyState.tsx
+@@ -1,24 +1,13 @@
+-import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
+ import type { JSX } from 'react'
++import { Plus } from 'lucide-react'
+ import { Button } from '@/components/ui/button'
+ import { ContextMenu, ContextMenuTrigger } from '@/components/ui/context-menu'
+ import { HideSidebarMenu } from '@/components/sidebar/chrome/sidebar-nav-controls'
+ import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
+ import { useTranslate } from '@/i18n/use-translate'
+-import { BotAvatarTileFrame } from '../avatars/BotAvatarTileFrame'
+-import { BOT_MASCOT_URLS } from '../avatars/bot-mascots'
+ import { appStoreActions } from '@/store/actions'
+-import { useSidebarBotsCardPitch } from './sidebar-bots-card-pitch'
+ 
+-// Three faces hint at a team of bots, the intro's fleet story in miniature.
+-const FACES = [BOT_MASCOT_URLS.A1, BOT_MASCOT_URLS.E1, BOT_MASCOT_URLS.M1]
 -
 -/**
-- * Whether the Bots empty state shows its full "Your AI teammate" card. The card and the Bots feature tip
-- * pitch the same thing, so whichever shows first marks the tip seen and the other stays quiet.
+- * The Bots section before the first bot: a card to make one, shown for one launch; after that the header's + is enough.
+- * Skip (or right-click › Hide) turns bots off, the same switch as Settings › Bots › Enable bots.
+- * A web client has no Bots settings page to turn them back on, so it offers no Skip; the header folds it away.
 - */
--export function useSidebarBotsCardPitch(): boolean {
--  const persistedUIReady = useAppStoreKey('persistedUIReady')
--  const hiddenByRailPage = useAppStoreFields(
--    ['settings', 'activeView', 'appRailIntroStage'],
--    selectRailPageHidesWorkspaceList
--  )
--  const proactiveSurfaceBusy = useAppStoreFields(
--    ['activeContextualTourId', 'activeModal', 'contextualToursOnboardingVisible'],
--    selectProactiveSurfaceBusy
--  )
--  const tipSeen = useAppStoreKey('featureTipsSeenIds', (ids) => ids.includes('bots-teammate'))
--  const pitch =
--    persistedUIReady &&
--    (pitchedThisLaunch || (!tipSeen && !hiddenByRailPage && !proactiveSurfaceBusy))
--  useEffect(() => {
--    if (pitch && !tipSeen && !useAppStore.getState().featureTipsSeenIds.includes('bots-teammate')) {
--      pitchedThisLaunch = true
--      appStoreActions.markFeatureTipsSeen(['bots-teammate'])
--    }
--  }, [pitch, tipSeen])
--  return pitch
--}
+-export function SidebarBotsEmptyState({ onNewBot }: { onNewBot: () => void }): JSX.Element | null {
++export function SidebarBotsEmptyState({ onNewBot }: { onNewBot: () => void }): JSX.Element {
+   const t = useTranslate()
+   const updateSettings = appStoreActions.updateSettings
+   const canSkip = !isWebClientLocation()
+@@ -26,68 +15,26 @@ export function SidebarBotsEmptyState({ onNewBot }: { onNewBot: () => void }): J
+     void updateSettings({ botsEnabled: false })
+   }
+ 
+-  const pitch = useSidebarBotsCardPitch()
 -
--export function resetSidebarBotsCardPitchForTest(): void {
--  pitchedThisLaunch = false
--}
+-  if (!pitch) {
+-    return null
+-  }
+-
+-  const card = (
+-    <div className="@container mx-2 rounded-xl border border-worktree-sidebar-border bg-card p-2.5 text-card-foreground shadow-xs dark:bg-worktree-sidebar-accent dark:shadow-none">
+-      <div className="flex items-center justify-between gap-2">
+-        <span className="min-w-0 text-[13px] leading-5 font-semibold text-balance break-words">
+-          {t('bots.section.emptyCardTitle', 'Your AI teammate')}
+-        </span>
+-        <span className="flex shrink-0 -space-x-1 @max-[11rem]:hidden" aria-hidden="true">
+-          {FACES.map((src) => (
+-            <BotAvatarTileFrame
+-              key={src}
+-              src={src}
+-              fallback=""
+-              className="size-5 rounded-md ring-2 ring-card dark:ring-worktree-sidebar-accent"
+-            />
+-          ))}
+-        </span>
+-      </div>
+-      <p className="mt-1 @max-[10rem]:hidden text-xs leading-4 text-pretty text-muted-foreground">
+-        {t('bots.section.emptyCardDetail', 'Assign tasks or schedule work.')}
+-      </p>
+-      <div className="mt-2 flex flex-wrap items-center gap-1">
+-        <Button
+-          type="button"
+-          size="xs"
+-          className="h-auto min-h-6 max-w-full whitespace-normal"
+-          onClick={onNewBot}
+-        >
+-          {t('bots.section.newBot', 'New bot')}
+-        </Button>
+-        {canSkip ? (
+-          <Tooltip>
+-            <TooltipTrigger asChild>
+-              <Button
+-                type="button"
+-                size="xs-compact"
+-                variant="ghost-muted"
+-                className="h-auto min-h-6 max-w-full whitespace-normal"
+-                onClick={skipBots}
+-              >
+-                {t('bots.section.emptySkip', 'Skip')}
+-              </Button>
+-            </TooltipTrigger>
+-            <TooltipContent side="bottom">
+-              {t('bots.section.skipHint', 'Turn off bots on this computer')}
+-            </TooltipContent>
+-          </Tooltip>
+-        ) : null}
+-      </div>
++  const action = (
++    <div data-sidebar-new-bot-row="" className="px-2">
++      <Button
++        type="button"
++        variant="ghost-muted"
++        data-sidebar-new-bot=""
++        className="h-8 w-full justify-start gap-2 rounded-none px-2 [&_svg]:stroke-[1.5]"
++        onClick={onNewBot}
++      >
++        <Plus />
++        {t('bots.section.newBot', 'New bot')}
++      </Button>
+     </div>
+   )
+   if (!canSkip) {
+-    return card
++    return action
+   }
+   return (
+     <ContextMenu>
+-      <ContextMenuTrigger asChild>{card}</ContextMenuTrigger>
++      <ContextMenuTrigger asChild>{action}</ContextMenuTrigger>
+       <HideSidebarMenu onHide={skipBots} />
+     </ContextMenu>
+   )
+diff --git a/src/renderer/src/components/bots/sidebar/SidebarBotsSectionGate.tsx b/src/renderer/src/components/bots/sidebar/SidebarBotsSectionGate.tsx
+index dc86a94cfb515476c9d4a0aa09c76e54972fb2e7..ddaf0cc54844310d4617dd2493bbda1dc218ba39 100644
+--- a/src/renderer/src/components/bots/sidebar/SidebarBotsSectionGate.tsx
++++ b/src/renderer/src/components/bots/sidebar/SidebarBotsSectionGate.tsx
+@@ -104,19 +104,10 @@ export function SidebarBotsSectionGate({
+   const [full, setFull] = useState(!startedEmpty)
+   const [creation, setCreation] = useState<'new' | 'import' | null>(null)
+   const [newMenuOpen, setNewMenuOpen] = useState(false)
+-  const mountedRef = useRef(true)
+   const sidebarOpenRef = useRef(sidebarOpen)
+-  const foldPendingRef = useRef(false)
+   const menuHeldSwapRef = useRef(false)
+   const restoreFocusSelectorRef = useRef<string | null>(null)
+ 
+-  useEffect(() => {
+-    mountedRef.current = true
+-    return () => {
+-      mountedRef.current = false
+-    }
+-  }, [])
+-
+   useLayoutEffect(() => {
+     sidebarOpenRef.current = sidebarOpen
+   }, [sidebarOpen])
+@@ -200,43 +191,14 @@ export function SidebarBotsSectionGate({
+     }
+   }, [listed, knownEmpty])
+ 
+-  // Warm folds commit inside the fold's view transition; cold folds wait for the full section's chunk first.
+-  const toggleFold = (): void => {
+-    if (Full.isLoaded()) {
+-      captureHeaderFocus()
+-      setFull(true)
+-      appStoreActions.toggleCollapsedGroup(BOTS_GROUP_KEY)
+-      return
+-    }
+-    if (foldPendingRef.current) {
+-      return
+-    }
+-    foldPendingRef.current = true
+-    void Full.load(() => mountedRef.current && sidebarOpenRef.current).then(
+-      () => {
+-        foldPendingRef.current = false
+-        if (!mountedRef.current) {
+-          return
+-        }
+-        captureHeaderFocus()
+-        setFull(true)
+-        appStoreActions.toggleCollapsedGroup(BOTS_GROUP_KEY)
+-      },
+-      () => {
+-        foldPendingRef.current = false
+-        if (mountedRef.current) {
+-          setFull(true)
+-        }
+-      }
+-    )
+-  }
+   const empty = (
+     <SidebarBotsEmptySection
+       standalone={props.standalone}
+       reorderable={props.reorderable ?? false}
++      collapsed={collapsed}
+       newMenuOpen={newMenuOpen}
+       onNewMenuOpenChange={setNewMenuOpen}
+-      onToggleFold={toggleFold}
++      onToggleFold={() => appStoreActions.toggleCollapsedGroup(BOTS_GROUP_KEY)}
+       onNewFolder={() => {
+         setNewMenuOpen(false)
+         setStartWithFolder(true)
 diff --git a/src/renderer/src/components/dictation/DictationPillShell.tsx b/src/renderer/src/components/dictation/DictationPillShell.tsx
 index e6be31fdd55014db7aaff08a0da77b3cb670d676..0a11ff49c7bc59037de5d41bc38a8576faa673cc 100644
 --- a/src/renderer/src/components/dictation/DictationPillShell.tsx
@@ -180274,10 +180373,10 @@ index 0a06440b09222cfcd6173e7ce422356e2f66bf0b..507bc948dded6bca3de5ebef1bdcc0ab
    )
  }
 diff --git a/src/renderer/src/components/native-chat/NativeChatResolvedView.tsx b/src/renderer/src/components/native-chat/NativeChatResolvedView.tsx
-index 70c27682db50ea08b829735111cb27ea46cbb25f..d187c71c501cb35ca99ed632de8f1e9eb9e7a46d 100644
+index 73fe8efa09ca56257b9109e86771890e3b9d6199..ba96d258892947770b77cd468719169f3ab1cbd0 100644
 --- a/src/renderer/src/components/native-chat/NativeChatResolvedView.tsx
 +++ b/src/renderer/src/components/native-chat/NativeChatResolvedView.tsx
-@@ -307,7 +307,7 @@ export function NativeChatResolvedView({
+@@ -312,7 +312,7 @@ export function NativeChatResolvedView({
            ) : viewState.kind === 'error' ? (
              <NativeChatEmptyState kind="error" message={viewState.message} />
            ) : viewState.kind === 'empty' ? (
@@ -180287,7 +180386,7 @@ index 70c27682db50ea08b829735111cb27ea46cbb25f..d187c71c501cb35ca99ed632de8f1e9e
              <NativeChatSubagentTranscripts
                find={surface.find}
 diff --git a/src/renderer/src/components/native-chat/composer/controls/NativeChatComposerWorkspace.tsx b/src/renderer/src/components/native-chat/composer/controls/NativeChatComposerWorkspace.tsx
-index c58494f57179d3d4c6566f819cc844ebd79b6645..cf5ac679ad2d10c98a03c13d8db9cb65bf6774dd 100644
+index 04f5c4dca4dd569a7b499e7c8ef4a3d2b4dea2af..f6ff387be37deb07f5cca914be2439dd3eec21dc 100644
 --- a/src/renderer/src/components/native-chat/composer/controls/NativeChatComposerWorkspace.tsx
 +++ b/src/renderer/src/components/native-chat/composer/controls/NativeChatComposerWorkspace.tsx
 @@ -122,9 +122,13 @@ export function NativeChatComposerWorkspace({
@@ -180303,17 +180402,17 @@ index c58494f57179d3d4c6566f819cc844ebd79b6645..cf5ac679ad2d10c98a03c13d8db9cb65
          <span
 +          data-native-chat-workspace-detail
            className={
-             identity
+             identity || (creationId && !rowWorktreeId)
                ? 'hidden min-w-0 max-w-40 shrink items-center gap-1 @lg:flex'
-@@ -148,6 +152,7 @@ export function NativeChatComposerWorkspace({
-               type="button"
-               variant="ghost"
-               size="xs"
+@@ -145,6 +149,7 @@ export function NativeChatComposerWorkspace({
+         <Tooltip>
+           <TooltipTrigger asChild>
+             <span
 +              data-native-chat-workspace-detail
-               className={
-                 identity
-                   ? 'hidden h-5.5 min-w-0 max-w-56 shrink justify-start @sm:flex'
-@@ -181,7 +186,10 @@ export function NativeChatComposerWorkspace({
+               tabIndex={0}
+               className={cn(
+                 'h-5.5 min-w-0 max-w-56 items-center gap-1 rounded-md px-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+@@ -165,7 +170,10 @@ export function NativeChatComposerWorkspace({
        </span>
        <NativeChatSlackMirrorItem />
        {identity && (
@@ -180326,17 +180425,18 @@ index c58494f57179d3d4c6566f819cc844ebd79b6645..cf5ac679ad2d10c98a03c13d8db9cb65
            rowWorktreeId &&
            repoId &&
 diff --git a/src/renderer/src/components/native-chat/composer/controls/NativeChatDictationButton.tsx b/src/renderer/src/components/native-chat/composer/controls/NativeChatDictationButton.tsx
-index 49ff0608c2dbf24cd3f14059f833f9fbe8d34279..824c552d40083be27919765be40f5fe7665ed2a7 100644
+index 798e8b6fc7905dc4f073d74eb4b5d6c1f060d937..6eb37b3c639c1a23d2ab871c8c35ba36357375e1 100644
 --- a/src/renderer/src/components/native-chat/composer/controls/NativeChatDictationButton.tsx
 +++ b/src/renderer/src/components/native-chat/composer/controls/NativeChatDictationButton.tsx
-@@ -66,13 +66,17 @@ export function NativeChatDictationButton({
-           {isDictating ? (
-             <Square className={compact ? 'size-3 fill-current' : 'size-3.5 fill-current'} />
-           ) : (
--            <Mic className={compact ? 'size-3.5' : 'size-4'} />
-+            <Mic className={compact ? 'size-3.5' : 'size-4'} strokeWidth={1.5} />
-           )}
-         </Button>
+@@ -65,6 +65,7 @@ export function NativeChatDictationButton({
+           className={compact ? 'pointer-coarse:size-8' : 'pointer-coarse:size-11'}
+         >
+           <Mic
++            strokeWidth={1.5}
+             aria-hidden
+             className={cn(
+               compact ? 'size-3.5' : 'size-4',
+@@ -80,7 +81,11 @@ export function NativeChatDictationButton({
        </TooltipTrigger>
        <TooltipContent side="top" sideOffset={4}>
          {label}
@@ -180373,7 +180473,7 @@ index b5f32b193c41869f0ea9f84b67bcf9114c45d63d..c86265ad61c54a6ff4ec4357e511434d
 +  return t('components.native-chat.composer.simplePlaceholder', 'Ask anything')
  }
 diff --git a/src/renderer/src/components/native-chat/host-access/NativeChatEmptyPane.tsx b/src/renderer/src/components/native-chat/host-access/NativeChatEmptyPane.tsx
-index 4c605009bb2aa8370ed547f8cb015732fb4bf105..f7056759394708ca2d643bde47195ad27879eb4b 100644
+index e06727af0e572aa73c9993f0c0091312257cb923..eccdf1fce9609a65ab3f3d062ffb21ea1f3cb415 100644
 --- a/src/renderer/src/components/native-chat/host-access/NativeChatEmptyPane.tsx
 +++ b/src/renderer/src/components/native-chat/host-access/NativeChatEmptyPane.tsx
 @@ -16,6 +16,6 @@ export function NativeChatEmptyPane(props: {
@@ -180558,7 +180658,7 @@ index 0000000000000000000000000000000000000000..8a4d7c5032888849c74cae37ad054244
 +  display: none;
 +}
 diff --git a/src/renderer/src/components/native-chat/messages/notices/NativeChatCompactionRow.tsx b/src/renderer/src/components/native-chat/messages/notices/NativeChatCompactionRow.tsx
-index 968ca1d5d40d545777b91fa433962023d9c80a09..0f3561b8cbf0a4cca517ecee783250b69d272844 100644
+index 9369239873bbbd8c4bc810b294b887c5b0a10076..0818c7e9308c6436e3534c583152eccfc1017942 100644
 --- a/src/renderer/src/components/native-chat/messages/notices/NativeChatCompactionRow.tsx
 +++ b/src/renderer/src/components/native-chat/messages/notices/NativeChatCompactionRow.tsx
 @@ -3,9 +3,7 @@ import { cn } from '@/lib/class-names'
@@ -180572,50 +180672,59 @@ index 968ca1d5d40d545777b91fa433962023d9c80a09..0f3561b8cbf0a4cca517ecee783250b6
  export function NativeChatCompactionRow({
    label,
    sizes,
-@@ -20,7 +18,7 @@ export function NativeChatCompactionRow({
+@@ -20,11 +18,7 @@ export function NativeChatCompactionRow({
    state?: NativeChatCompactionRowState
  }): React.JSX.Element {
    const failed = state === 'failed'
--  const rule = failed ? 'to-destructive/40' : 'to-foreground/25 dark:to-foreground/15'
+-  // Text keeps its width, so the rules give way before anything wraps; under 12px they vanish.
+-  const rule = cn(
+-    'h-px w-7 bg-size-[clamp(0px,(100%-12px)*999,100%)_100%] bg-no-repeat from-transparent',
+-    failed ? 'to-destructive/40' : 'to-foreground/25 dark:to-foreground/15'
+-  )
 +  const rule = failed ? 'bg-destructive/30' : 'bg-border'
    const Icon = failed ? AlertCircle : Minimize2
    return (
      <div
-@@ -28,30 +26,26 @@ export function NativeChatCompactionRow({
+@@ -32,21 +26,23 @@ export function NativeChatCompactionRow({
        aria-label={sizes ? `${label} · ${sizes}` : label}
        title={detail}
        className={cn(
--        'flex items-center justify-center gap-2.5 py-3 text-xs',
+-        'flex items-center justify-center py-3 text-sm',
 +        'flex items-center justify-center gap-3 py-3 text-xs',
          failed ? 'text-destructive' : 'text-chat-foreground-faint'
        )}
      >
+-      <span aria-hidden className={cn('bg-linear-to-r rtl:bg-linear-to-l', rule)} />
 -      <span
--        aria-hidden
--        className={cn('h-px w-7 shrink-0 bg-linear-to-r from-transparent rtl:bg-linear-to-l', rule)}
--      />
+-        className={cn(
+-          'max-w-full shrink-0 px-2.5 text-center text-balance break-words',
+-          state === 'running' && 'shimmer shimmer-steps-30 motion-reduce:animate-none'
+-        )}
+-      >
+-        <span className="inline-block max-w-full">
+-          <Icon aria-hidden className="me-1.5 inline size-3.5 align-[-0.125em]" />
 +      <span aria-hidden className={cn('h-px min-w-4 flex-1', rule)} />
-       <span className="inline-flex min-w-0 items-center gap-1.5">
--        <Icon aria-hidden className="size-3 shrink-0" />
++      <span className="inline-flex min-w-0 items-center gap-1.5">
 +        <Icon aria-hidden className="size-3.5 shrink-0" strokeWidth={1.5} />
-         <span
-           className={cn(
-             failed ? 'text-pretty break-words' : 'truncate',
--            state === 'running' && 'shimmer shimmer-steps-30 motion-reduce:animate-none'
++        <span
++          className={cn(
++            failed ? 'text-pretty break-words' : 'truncate',
 +            state === 'running' && 'motion-safe:animate-pulse'
-           )}
-         >
++          )}
++        >
            {label}
--          {sizes ? <span className="tabular-nums"> · {sizes}</span> : null}
+-          {sizes ? '\u00a0·' : null}
 +          {sizes ? (
 +            <span className="ms-2 font-[family-name:var(--bd-index)] tabular-nums">{sizes}</span>
 +          ) : null}
          </span>
+         {sizes ? (
+           <>
+@@ -55,7 +51,7 @@ export function NativeChatCompactionRow({
+           </>
+         ) : null}
        </span>
--      <span
--        aria-hidden
--        className={cn('h-px w-7 shrink-0 bg-linear-to-l from-transparent rtl:bg-linear-to-r', rule)}
--      />
+-      <span aria-hidden className={cn('bg-linear-to-l rtl:bg-linear-to-r', rule)} />
 +      <span aria-hidden className={cn('h-px min-w-4 flex-1', rule)} />
      </div>
    )
@@ -180964,10 +181073,10 @@ index 0000000000000000000000000000000000000000..1e9b118f26f62c5fd316bd25ea038da7
 +  )
 +}
 diff --git a/src/renderer/src/components/native-chat/session/options/controls/NativeChatHarnessSwitcherPopover.tsx b/src/renderer/src/components/native-chat/session/options/controls/NativeChatHarnessSwitcherPopover.tsx
-index bfc42960a198c3e79a4502303b592f609ca106e0..abfc40d4423aa39396e4baf9c2ad2d213e8f285d 100644
+index dd874f5e28ac7451442d1e97aea851c89ff56a22..b0a71cb34e234e262106e8f43aad066eac93cfd3 100644
 --- a/src/renderer/src/components/native-chat/session/options/controls/NativeChatHarnessSwitcherPopover.tsx
 +++ b/src/renderer/src/components/native-chat/session/options/controls/NativeChatHarnessSwitcherPopover.tsx
-@@ -1,12 +1,13 @@
+@@ -1,15 +1,17 @@
 +import { Qwen4RouteSwitch } from './Qwen4RouteSwitch'
 +import { useHarnessSwitcherLock } from './use-harness-switcher-lock'
 +import { useModelVisibility } from './NativeChatModelVisibility'
@@ -180975,7 +181084,10 @@ index bfc42960a198c3e79a4502303b592f609ca106e0..abfc40d4423aa39396e4baf9c2ad2d21
 +import { NativeChatHarnessModelTabs } from './NativeChatHarnessModelTabs'
 +import { agentPickerModels } from '../../../../../../../shared/agent-launch/picker/agent-launch-picker-catalog'
  import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
--import { useTranslate } from '@/i18n/use-translate'
+ import { agentCliProductName } from '@/components/agent-cli-update/agent-cli-product-name'
+ import { openAgentSettingsAction } from '@/components/settings/navigation/open-agent-settings'
+ import { Button } from '@/components/ui/button'
+ import { useTranslate } from '@/i18n/use-translate'
 -import { runtimeEnvironmentById } from '@/runtime/hosts/runtime-environment-catalog-index'
  import { forgetHostModelCatalogSnapshots } from '@/runtime/native-chat/model-catalogs/host-model-catalog-snapshots'
  import { useAppStore } from '@/store/index'
@@ -180986,7 +181098,7 @@ index bfc42960a198c3e79a4502303b592f609ca106e0..abfc40d4423aa39396e4baf9c2ad2d21
  import {
    AgentLaunchPickerDropdown,
    type AgentLaunchPickerDropdownPick
-@@ -37,63 +38,24 @@ import {
+@@ -40,58 +42,24 @@ import {
    NativeChatModelCliUpdatePrompt,
    resolveModelCliUpdatePrompt
  } from './NativeChatModelCliUpdatePrompt'
@@ -181022,7 +181134,8 @@ index bfc42960a198c3e79a4502303b592f609ca106e0..abfc40d4423aa39396e4baf9c2ad2d21
 -    })
 -  return clientAppVersionPromise
 -}
--
++export { resetClientAppVersionForTests } from './use-harness-switcher-lock'
+ 
 -function useClientAppVersion(enabled: boolean): string | null {
 -  const [version, setVersion] = useState<string | null>(() => cachedClientAppVersion)
 -  useEffect(() => {
@@ -181041,12 +181154,6 @@ index bfc42960a198c3e79a4502303b592f609ca106e0..abfc40d4423aa39396e4baf9c2ad2d21
 -  }, [enabled])
 -  return cachedClientAppVersion ?? version
 -}
-+export { resetClientAppVersionForTests } from './use-harness-switcher-lock'
- 
--export function resetClientAppVersionForTests(): void {
--  cachedClientAppVersion = null
--  clientAppVersionPromise = null
--}
 +type Agent = AgentPickerEntry['agent']
  
  type NativeChatHarnessSwitcherPopoverProps = {
@@ -181055,7 +181162,7 @@ index bfc42960a198c3e79a4502303b592f609ca106e0..abfc40d4423aa39396e4baf9c2ad2d21
    model: SessionOptionDescriptor
    options: readonly SessionOptionDescriptor[]
    pendingIds: ReadonlySet<string>
-@@ -124,63 +86,18 @@ function HarnessSwitcherBody({
+@@ -156,63 +124,18 @@ function HarnessSwitcherBody({
    paneAgent: Agent | undefined
    onPaneChange: (agent: Agent) => void
  }): React.JSX.Element {
@@ -181123,7 +181230,7 @@ index bfc42960a198c3e79a4502303b592f609ca106e0..abfc40d4423aa39396e4baf9c2ad2d21
      () =>
        buildHarnessSwitcherChatEntries(
          entries,
-@@ -189,9 +106,27 @@ function HarnessSwitcherBody({
+@@ -221,9 +144,27 @@ function HarnessSwitcherBody({
          effortLevel,
          model,
          options
@@ -181152,7 +181259,7 @@ index bfc42960a198c3e79a4502303b592f609ca106e0..abfc40d4423aa39396e4baf9c2ad2d21
    // The picker closes only once the pick it took is saved, so a refused one stays in view.
    const lastSwitch = useRef(Promise.resolve(true))
    const close = () => void lastSwitch.current.then((saved) => saved && onClose())
-@@ -200,14 +135,21 @@ function HarnessSwitcherBody({
+@@ -232,14 +173,21 @@ function HarnessSwitcherBody({
      isTuiAgent(selectedAgent) ? selectedAgent : null,
      isTuiAgent(activeAgent) ? activeAgent : undefined
    )
@@ -181177,7 +181284,16 @@ index bfc42960a198c3e79a4502303b592f609ca106e0..abfc40d4423aa39396e4baf9c2ad2d21
    const displayedEntry = chatEntries.find((entry) => entry.agent === displayedAgent)
    const displayedOwnerKey = displayedEntry?.ownerKey
    const onDisplayedCliUpdated = useCallback(() => {
-@@ -312,15 +254,66 @@ function HarnessSwitcherBody({
+@@ -273,7 +221,7 @@ function HarnessSwitcherBody({
+     [displayedCliUpdate, listedModelIds, searchQuery]
+   )
+   const showUpdateSettings =
+-    !unavailable &&
++    !harnessSwitch.unavailable &&
+     !searchQuery.trim() &&
+     paneCliUpdateView?.update?.agent === 'claude' &&
+     paneCliUpdateView.update.runnable &&
+@@ -350,15 +298,66 @@ function HarnessSwitcherBody({
        return saved
      })
    }
@@ -181244,8 +181360,8 @@ index bfc42960a198c3e79a4502303b592f609ca106e0..abfc40d4423aa39396e4baf9c2ad2d21
 +      combinedModelList={combined}
        selectAgentOnTab
        browseOnTab
-       variant="switcher"
-@@ -344,6 +337,20 @@ function HarnessSwitcherBody({
+       flatModelList
+@@ -385,6 +384,20 @@ function HarnessSwitcherBody({
        onClose={close}
        footer={
          <>
@@ -181266,7 +181382,7 @@ index bfc42960a198c3e79a4502303b592f609ca106e0..abfc40d4423aa39396e4baf9c2ad2d21
            <HarnessPendingSwitchNotice harnessSwitch={harnessSwitch} onNotePick={onNotePick} />
            {lockReason ? (
              <div
-@@ -365,7 +372,11 @@ function ObservedHarnessSwitcherBody(
+@@ -406,7 +419,11 @@ function ObservedHarnessSwitcherBody(
      onPaneChange: (agent: Agent) => void
    }
  ): React.JSX.Element {
@@ -181610,10 +181726,10 @@ index 0000000000000000000000000000000000000000..24024d9ff5a664360c62733c7ad3267d
 +  )
 +}
 diff --git a/src/renderer/src/components/native-chat/session/options/controls/NativeChatSessionOptionPickers.tsx b/src/renderer/src/components/native-chat/session/options/controls/NativeChatSessionOptionPickers.tsx
-index e93829a114d6fb5aae1f396dfcc4e6d380b9619b..d59363c5dc1def88d602f38c31fe455113fcc9d2 100644
+index 20034022ee53d0ca7aa3d3b61a7508f3a3780ff8..e9c3c572254f8a3ebbe631e97ac3349eb0b84c44 100644
 --- a/src/renderer/src/components/native-chat/session/options/controls/NativeChatSessionOptionPickers.tsx
 +++ b/src/renderer/src/components/native-chat/session/options/controls/NativeChatSessionOptionPickers.tsx
-@@ -29,10 +29,12 @@ import { NativeChatSessionOptionRows } from './NativeChatSessionOptionRows'
+@@ -32,10 +32,12 @@ import { NativeChatSessionOptionRows } from './NativeChatSessionOptionRows'
  import { NativeChatSessionOptionWriteGroup } from './NativeChatSessionOptionWriteGroup'
  import { NativeChatSessionOptionPickerTrigger } from './NativeChatSessionOptionPickerTrigger'
  import { structuredAgentLabel } from '@/lib/agent-session/launch/structured-agent-session-launch-label'
@@ -181626,7 +181742,7 @@ index e93829a114d6fb5aae1f396dfcc4e6d380b9619b..d59363c5dc1def88d602f38c31fe4551
    sessionOptionTriggerCopy
  } from './native-chat-harness-switcher-options'
  import type { NativeChatHarnessSwitchControl } from '../structured/use-native-chat-harness-switch'
-@@ -116,6 +118,7 @@ function SessionOptionPopover(props: {
+@@ -152,6 +154,7 @@ function SessionOptionPopover(props: SessionOptionPopoverProps): React.JSX.Eleme
      )
    // Why here: this unmounts with the pill, so a picker that went away comes back closed.
    const [open, setOpen] = useState(Boolean(props.defaultOpen))
@@ -181634,7 +181750,7 @@ index e93829a114d6fb5aae1f396dfcc4e6d380b9619b..d59363c5dc1def88d602f38c31fe4551
    const [seenRequest, setSeenRequest] = useState<NativeChatOptionPickerRequest | null>(null)
    // The option a slash command asked for, focused in place of the search by that opening only.
    const [requestedOptionId, setRequestedOptionId] = useState<string | null>(null)
-@@ -130,10 +133,7 @@ function SessionOptionPopover(props: {
+@@ -166,10 +169,7 @@ function SessionOptionPopover(props: SessionOptionPopoverProps): React.JSX.Eleme
    useEffect(() => {
      if (open && !wasOpen.current) {
        demandModelCatalog?.()
@@ -181646,22 +181762,24 @@ index e93829a114d6fb5aae1f396dfcc4e6d380b9619b..d59363c5dc1def88d602f38c31fe4551
      }
      wasOpen.current = open
    }, [open, demandModelCatalog, checkCliUpdate, harnessSwitch])
-@@ -149,10 +149,11 @@ function SessionOptionPopover(props: {
-   const targetSelection = harnessSwitch?.pickedTargetSelection
-   const shownAgent = harnessSwitch ? harnessSwitch.selectedAgent : null
-   const shownAgentLabel = shownAgent ? structuredAgentLabel(shownAgent) : null
+@@ -186,11 +186,12 @@ function SessionOptionPopover(props: SessionOptionPopoverProps): React.JSX.Eleme
+   const shownAgentLabel = shownAgent
+     ? structuredAgentLabel(shownAgent)
+     : fallbackAgent && formatAgentTypeLabel(fallbackAgent)
 -  const modelLabel =
 +  const modelLabel = harnessModelName(
      harnessSwitch?.targetModelLabel ??
--    targetSelection?.options?.model ??
--    (pendingSwitch ? (pendingSwitch.model ?? shownAgentLabel ?? liveModelLabel) : liveModelLabel)
-+      targetSelection?.options?.model ??
-+      (pendingSwitch ? (pendingSwitch.model ?? shownAgentLabel ?? liveModelLabel) : liveModelLabel)
+-    harnessSwitch?.pickedTargetSelection?.options?.model ??
+-    (pendingSwitch ? (pendingSwitch.model ?? shownAgentLabel) : null) ??
+-    nativeChatModelPillLabel(model, say, shownAgentLabel)
++      harnessSwitch?.pickedTargetSelection?.options?.model ??
++      (pendingSwitch ? (pendingSwitch.model ?? shownAgentLabel) : null) ??
++      nativeChatModelPillLabel(model, say, shownAgentLabel)
 +  )
+   const agentOnly = !knownModel && !pendingSwitch && modelLabel === shownAgentLabel
    const liveOptionsLabel = nativeChatOptionValuesLabel(options, say)
    const optionsLabel = harnessSwitch
-     ? harnessSwitchOptionsLabel(pendingSwitch, liveOptionsLabel, say)
-@@ -253,7 +254,7 @@ function SessionOptionPopover(props: {
+@@ -304,7 +305,7 @@ function SessionOptionPopover(props: SessionOptionPopoverProps): React.JSX.Eleme
          collisionPadding={8}
          className={
            harnessSwitch
@@ -181670,14 +181788,38 @@ index e93829a114d6fb5aae1f396dfcc4e6d380b9619b..d59363c5dc1def88d602f38c31fe4551
              : 'flex w-96 max-w-(--radix-popover-content-available-width) flex-col'
          }
          onOpenAutoFocus={(event) => {
-@@ -302,6 +303,7 @@ function SessionOptionPopover(props: {
-           open ? (
-             <NativeChatHarnessSwitcherPopover
-               harnessSwitch={harnessSwitch}
+@@ -350,17 +351,20 @@ function SessionOptionPopover(props: SessionOptionPopoverProps): React.JSX.Eleme
+         }}
+       >
+         {harnessSwitch ? (
+-          <NativeChatHarnessSwitcherPopover
+-            harnessSwitch={harnessSwitch}
+-            model={model}
+-            options={options}
+-            pendingIds={pendingIds}
+-            cliUpdate={props.cliUpdate}
+-            onActiveCliUpdated={demandModelCatalog}
+-            onSetOption={set}
+-            onClose={() => setOpen(false)}
+-            onNotePick={focusReturn.notePick}
+-          />
++          open ? (
++            <NativeChatHarnessSwitcherPopover
++              harnessSwitch={harnessSwitch}
 +              connectedAgents={connectedAgents}
-               model={model}
-               options={options}
-               pendingIds={pendingIds}
++              model={model}
++              options={options}
++              pendingIds={pendingIds}
++              cliUpdate={props.cliUpdate}
++              onActiveCliUpdated={demandModelCatalog}
++              onSetOption={set}
++              onClose={() => setOpen(false)}
++              onNotePick={focusReturn.notePick}
++            />
++          ) : null
+         ) : (
+           <>
+             {model.kind.type === 'select' && !model.action ? (
 diff --git a/src/renderer/src/components/native-chat/session/options/controls/Qwen4RouteSwitch.tsx b/src/renderer/src/components/native-chat/session/options/controls/Qwen4RouteSwitch.tsx
 new file mode 100644
 index 0000000000000000000000000000000000000000..9535f9979c3e77b32fb1f24dbf6e28148cc7b52e
@@ -181968,12 +182110,12 @@ index 0000000000000000000000000000000000000000..b5ea646a3ce77e9cdf8b687c98726804
 +  return useSyncExternalStore(subscribeAccounts, read, read)
 +}
 diff --git a/src/renderer/src/components/native-chat/session/options/controls/native-chat-harness-switcher-options.ts b/src/renderer/src/components/native-chat/session/options/controls/native-chat-harness-switcher-options.ts
-index bea810faeb105421c4119c942da4aa6c20142852..320f9afdb98e3e14f0c975e7183b13122f78f3a0 100644
+index d5baa59210fb5b24afa183bbb0abd446bc3d0c9e..d91d13a06663b862030991623765ae8f6cf9ee4d 100644
 --- a/src/renderer/src/components/native-chat/session/options/controls/native-chat-harness-switcher-options.ts
 +++ b/src/renderer/src/components/native-chat/session/options/controls/native-chat-harness-switcher-options.ts
 @@ -25,6 +25,9 @@ import { translate } from '@/i18n/i18n'
  import type { Translate } from '@/i18n/use-translate'
- import { codexPickerOffersEffort } from './native-chat-harness-switcher-effort'
+ import { pickerConfirmsOption, withPiSessionEfforts } from './native-chat-harness-switcher-effort'
  
 +import { harnessModelName } from './local-model-labels'
 +export { displayHarnessModels, harnessModelName } from './local-model-labels'
@@ -181981,7 +182123,7 @@ index bea810faeb105421c4119c942da4aa6c20142852..320f9afdb98e3e14f0c975e7183b1312
  /** Composer-side summary of a picked target agent before the next send commits the switch. */
  export type NativeChatComposerPickedSwitch = {
    agent: StructuredAgentId
-@@ -53,7 +56,8 @@ export function switchModelLabel(
+@@ -54,7 +57,8 @@ export function switchModelLabel(
    if (typeof choices.model !== 'string' || !entry.catalog || !('models' in entry.catalog)) {
      return undefined
    }
@@ -181992,10 +182134,10 @@ index bea810faeb105421c4119c942da4aa6c20142852..320f9afdb98e3e14f0c975e7183b1312
  
  // What a pick carries; other live rows (permission, mode) keep their own controls.
 diff --git a/src/renderer/src/components/native-chat/session/options/controls/use-harness-switcher-entries.ts b/src/renderer/src/components/native-chat/session/options/controls/use-harness-switcher-entries.ts
-index ef2b9f6818eee539b807544ff746a30daed0340a..fa9f72fac77123b370f976855b82627818540f4d 100644
+index c03d8f88d58c08cc702bddbbd6da2058593d4218..a7fc9d1f0e30c64bcea14ec3656b55f23b193c91 100644
 --- a/src/renderer/src/components/native-chat/session/options/controls/use-harness-switcher-entries.ts
 +++ b/src/renderer/src/components/native-chat/session/options/controls/use-harness-switcher-entries.ts
-@@ -55,7 +55,8 @@ function resolveHarnessSwitcherScope(
+@@ -56,7 +56,8 @@ function resolveHarnessSwitcherScope(
  /** The switcher's agents and their models, read as the launch picker reads them. */
  export function useHarnessSwitcherEntries(
    harnessSwitch: HarnessSwitchSource,
@@ -182005,7 +182147,7 @@ index ef2b9f6818eee539b807544ff746a30daed0340a..fa9f72fac77123b370f976855b826278
  ): { entries: AgentPickerEntry[]; loadingAgents: number } {
    const remoteEnvId =
      harnessSwitch.target?.kind === 'environment' ? harnessSwitch.target.environmentId : null
-@@ -72,16 +73,22 @@ export function useHarnessSwitcherEntries(
+@@ -73,16 +74,24 @@ export function useHarnessSwitcherEntries(
        observation.model.state === 'settled'
          ? {
              ...observation.model,
@@ -182020,7 +182162,9 @@ index ef2b9f6818eee539b807544ff746a30daed0340a..fa9f72fac77123b370f976855b826278
 +                row.agent === harnessSwitch.activeAgent ||
 +                (!blocked &&
 +                  (row.agent === harnessSwitch.selectedAgent ||
-+                    (connectedAgents.has(row.agent) && agentMenuRowSupportsChat(row))))
++                    (isTuiAgent(row.agent) &&
++                      connectedAgents.has(row.agent) &&
++                      agentMenuRowSupportsChat(row))))
              )
            }
          : observation.model,
@@ -182035,12 +182179,13 @@ index ef2b9f6818eee539b807544ff746a30daed0340a..fa9f72fac77123b370f976855b826278
    )
    const entries = useAgentLaunchPickerInventory(inventoryWorktreeId, chatModel, true, paneAgent)
    const listed = useMemo(() => {
-@@ -92,7 +99,11 @@ export function useHarnessSwitcherEntries(
+@@ -93,7 +102,12 @@ export function useHarnessSwitcherEntries(
      seen.add(harnessSwitch.activeAgent)
      const stubs: AgentPickerEntry[] = []
      for (const row of observation.model.rows) {
--      if (!agentMenuRowSupportsChat(row) || seen.has(row.agent)) {
+-      if (!agentMenuRowSupportsChat(row) || seen.has(row.agent) || !isTuiAgent(row.agent)) {
 +      if (
++        !isTuiAgent(row.agent) ||
 +        !connectedAgents.has(row.agent) ||
 +        !agentMenuRowSupportsChat(row) ||
 +        seen.has(row.agent)
@@ -182048,7 +182193,7 @@ index ef2b9f6818eee539b807544ff746a30daed0340a..fa9f72fac77123b370f976855b826278
          continue
        }
        seen.add(row.agent)
-@@ -109,7 +120,7 @@ export function useHarnessSwitcherEntries(
+@@ -110,7 +124,7 @@ export function useHarnessSwitcherEntries(
        })
      }
      return stubs.length > 0 ? [...entries, ...stubs] : entries
@@ -182169,10 +182314,10 @@ index 0000000000000000000000000000000000000000..2a4711f69923114eaaf71cab717cd173
 +  return { lockReason, agentDisabledReason }
 +}
 diff --git a/src/renderer/src/components/onboarding/landing/Landing.tsx b/src/renderer/src/components/onboarding/landing/Landing.tsx
-index cf40f5923e1e34cd23078f4411138d04030e6aa7..95b1971f236f440defd508d72d1f534425ae8d13 100644
+index 84e995a5ed37f16b6b6042ff53e20942b8d809bc..a5cefa939d40d139cee553be8210c8d96cc8ea20 100644
 --- a/src/renderer/src/components/onboarding/landing/Landing.tsx
 +++ b/src/renderer/src/components/onboarding/landing/Landing.tsx
-@@ -91,12 +91,8 @@ function GitHubStarButton({
+@@ -84,12 +84,8 @@ function GitHubStarButton({
      <div ref={wrapperRef} className="relative inline-block min-w-0 max-w-full">
        <button
          className={cn(
@@ -182187,7 +182332,7 @@ index cf40f5923e1e34cd23078f4411138d04030e6aa7..95b1971f236f440defd508d72d1f5344
          )}
          onClick={handleClick}
          onContextMenu={(event) => {
-@@ -108,16 +104,9 @@ function GitHubStarButton({
+@@ -101,16 +97,9 @@ function GitHubStarButton({
          disabled={state === 'loading'}
        >
          {state === 'web-fallback' ? (
@@ -182206,7 +182351,7 @@ index cf40f5923e1e34cd23078f4411138d04030e6aa7..95b1971f236f440defd508d72d1f5344
          )}
          {state === 'starred'
            ? t('auto.components.Landing.ec43b38ba7', 'Starred on GitHub')
-@@ -263,9 +252,13 @@ export default function Landing(): React.JSX.Element {
+@@ -179,9 +168,13 @@ export default function Landing(): React.JSX.Element {
    }
  
    return (
@@ -182222,8 +182367,8 @@ index cf40f5923e1e34cd23078f4411138d04030e6aa7..95b1971f236f440defd508d72d1f5344
 +        <div className="flex w-full flex-col items-center gap-2 py-6">
            <LandingBrand />
  
-           {preflightIssues.length > 0 && <PreflightBanner issues={preflightIssues} repos={repos} />}
-@@ -279,15 +272,20 @@ export default function Landing(): React.JSX.Element {
+           <LandingSetupIssues />
+@@ -195,15 +188,20 @@ export default function Landing(): React.JSX.Element {
                : t('auto.components.Landing.cd21242762', 'Add a project to get started.')}
            </p>
  
@@ -182246,7 +182391,7 @@ index cf40f5923e1e34cd23078f4411138d04030e6aa7..95b1971f236f440defd508d72d1f5344
                className={LANDING_ACTION_BUTTON_CLASS}
                onClick={handleCreateWorkspace}
                onPointerEnter={NewWorkspaceComposerModal.preload}
-@@ -302,11 +300,11 @@ export default function Landing(): React.JSX.Element {
+@@ -218,11 +216,11 @@ export default function Landing(): React.JSX.Element {
          </div>
        </div>
  
@@ -182323,7 +182468,7 @@ index a2e9a65f00fed9c93368b88c9c1983c2953ebaea..f0b08b7465c39b23edec0d525945a7d5
              keys={shortcut.shortcut.keys}
              doubleTap={shortcut.shortcut.doubleTap}
 diff --git a/src/renderer/src/components/right-sidebar/RightSidebar.tsx b/src/renderer/src/components/right-sidebar/RightSidebar.tsx
-index c3655f9bd131a7150ba673d81c3dc8d86ef8f4f1..debb756a6a168bc44d55d0511c1c26d081289515 100644
+index 9c29f08b2d18f043d140de7b5ef38c0bf2a26afa..e703e6d925b16bcd995703de281ba952dd3b14ff 100644
 --- a/src/renderer/src/components/right-sidebar/RightSidebar.tsx
 +++ b/src/renderer/src/components/right-sidebar/RightSidebar.tsx
 @@ -9,6 +9,7 @@ import { useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
@@ -182357,7 +182502,7 @@ index c3655f9bd131a7150ba673d81c3dc8d86ef8f4f1..debb756a6a168bc44d55d0511c1c26d0
            'relative flex-shrink-0 flex flex-row',
            // Allow the open resize handle to overflow; at width zero, clip mounted content and icons.
 diff --git a/src/renderer/src/components/settings/appearance/AppearancePane.tsx b/src/renderer/src/components/settings/appearance/AppearancePane.tsx
-index b46fb5fd39343511fd2b8ee43c933cc35bcbd503..2d824a6f19c9c0ea0787f21a6d9a6512808db943 100644
+index ec7f36adb6f4808900f6291ae0a2c3aae200eb17..4f80ac19ba5d7b146d19f7673090427ac5b13667 100644
 --- a/src/renderer/src/components/settings/appearance/AppearancePane.tsx
 +++ b/src/renderer/src/components/settings/appearance/AppearancePane.tsx
 @@ -1,10 +1,18 @@
@@ -182643,10 +182788,10 @@ index 5ec29cf576e9580d71f7d47d81b8c71897111410..6be66fa96b7e4dfda3cdca5e2866e53b
      title: translate('auto.components.settings.AppearancePane.interfaceTitle', 'Interface')
    },
 diff --git a/src/renderer/src/components/settings/chat/ChatBehaviorSetting.tsx b/src/renderer/src/components/settings/chat/ChatBehaviorSetting.tsx
-index 99bd4f2adc06769452e7a969e1ea39a41456081f..470c43c28e58c7b0d5229c31fcf417bee13fb3fd 100644
+index 31cd3ae5b2379051af91333439a5e9ce58e27139..8c1135daf929f7746b35549f98e9bca3c8316aec 100644
 --- a/src/renderer/src/components/settings/chat/ChatBehaviorSetting.tsx
 +++ b/src/renderer/src/components/settings/chat/ChatBehaviorSetting.tsx
-@@ -191,7 +191,7 @@ export function ChatBehaviorSetting({
+@@ -194,7 +194,7 @@ export function ChatBehaviorSetting({
          {...entries.backgroundCompaction}
          id={entries.backgroundCompaction.targetSectionId}
          forceVisible={forceVisible}
@@ -182656,10 +182801,10 @@ index 99bd4f2adc06769452e7a969e1ea39a41456081f..470c43c28e58c7b0d5229c31fcf417be
          <NativeChatHostSwitchSetting
            settings={settings}
 diff --git a/src/renderer/src/components/settings/navigation/SettingsSidebar.tsx b/src/renderer/src/components/settings/navigation/SettingsSidebar.tsx
-index b4a4ca3096be51682026ef543665cd0104e301de..aa0295cdbf26e108b8ebcfcfeba29b0323cec3d2 100644
+index 29c1464572785095d590490004ed0299c6c57eca..32767bcbfa0ee55bf3013ddbd9e13147187a8b84 100644
 --- a/src/renderer/src/components/settings/navigation/SettingsSidebar.tsx
 +++ b/src/renderer/src/components/settings/navigation/SettingsSidebar.tsx
-@@ -200,7 +200,7 @@ export function SettingsSidebar({
+@@ -199,7 +199,7 @@ export function SettingsSidebar({
    ])
    const navItemClassName = (isActive: boolean): string =>
      cn(
@@ -182668,7 +182813,7 @@ index b4a4ca3096be51682026ef543665cd0104e301de..aa0295cdbf26e108b8ebcfcfeba29b03
        isActive
          ? 'bg-worktree-sidebar-accent font-medium text-worktree-sidebar-accent-foreground'
          : 'text-worktree-sidebar-foreground/80 hover:bg-worktree-sidebar-accent/70 hover:text-worktree-sidebar-foreground'
-@@ -228,7 +228,7 @@ export function SettingsSidebar({
+@@ -227,7 +227,7 @@ export function SettingsSidebar({
            type="button"
            variant="ghost-muted-inset"
            onClick={onBack}
@@ -182677,22 +182822,24 @@ index b4a4ca3096be51682026ef543665cd0104e301de..aa0295cdbf26e108b8ebcfcfeba29b03
          >
            <ArrowLeft className="size-4 shrink-0" />
            <span className="truncate">
-@@ -283,11 +283,11 @@ export function SettingsSidebar({
+@@ -282,13 +282,13 @@ export function SettingsSidebar({
          <div
            ref={navScrollRef}
            className={cn(
--            'min-h-0 flex-1 overflow-y-auto scrollbar-sleek pt-3 pb-4',
-+            'min-h-0 flex-1 overflow-y-auto scrollbar-sleek pt-1 pb-4',
+-            'min-h-0 flex-1 overflow-y-auto scrollbar-sleek pt-3',
++            'min-h-0 flex-1 overflow-y-auto scrollbar-sleek pt-1',
+             // Both paddings keep rows clear of the fade above the pinned account.
+             pinnedPages.length > 0 ? 'pb-10 scroll-pb-10 mask-b-from-[calc(100%-2.5rem)]' : 'pb-3',
              inSheet && 'scrollbar-sleek-persistent'
            )}
          >
 -          <div className="space-y-5 ps-3 pe-[max(0px,calc(0.75rem_-_100cqi_+_100%))]">
 +          <div className="space-y-4 ps-3 pe-[max(0px,calc(0.75rem_-_100cqi_+_100%))]">
-             <SettingsSidebarPageGroups groups={pageGroups} {...pageNav} />
- 
-             <div className="space-y-1">
-@@ -296,7 +296,7 @@ export function SettingsSidebar({
-               </p>
+             <SettingsSidebarPageGroups
+               groups={pageGroups}
+               topGroupEnd={
+@@ -303,7 +303,7 @@ export function SettingsSidebar({
+               <SettingsSidebarProjectsHeading count={repoSections.length} {...pageNav} />
  
                {projectTree.length > 0 ? (
 -                <div className="flex flex-col gap-0.5">
@@ -182700,24 +182847,11 @@ index b4a4ca3096be51682026ef543665cd0104e301de..aa0295cdbf26e108b8ebcfcfeba29b03
                    <SettingsProjectGroupNav
                      nodes={projectTree}
                      collapsedGroupIds={collapsedGroupIds}
-diff --git a/src/renderer/src/components/settings/navigation/SettingsSidebarFooter.tsx b/src/renderer/src/components/settings/navigation/SettingsSidebarFooter.tsx
-index 3c11052a112353d729d1424261daa373d240cafe..b76aca729f9523e29127b2d769e368f5b403107e 100644
---- a/src/renderer/src/components/settings/navigation/SettingsSidebarFooter.tsx
-+++ b/src/renderer/src/components/settings/navigation/SettingsSidebarFooter.tsx
-@@ -26,7 +26,7 @@ export function SettingsSidebarFooter({
-   const projectsActive = activeSectionId === PROJECT_SETTINGS_SECTION_ID
-   const setupActive = activeSectionId === 'setup-guide'
-   return (
--    <div className="flex shrink-0 flex-col gap-0.5 border-t border-worktree-sidebar-border px-3 py-2">
-+    <div className="flex shrink-0 flex-col border-t border-worktree-sidebar-border px-3 py-2">
-       {pinnedPages}
-       <button
-         type="button"
 diff --git a/src/renderer/src/components/settings/navigation/SettingsSidebarPageNav.tsx b/src/renderer/src/components/settings/navigation/SettingsSidebarPageNav.tsx
-index f87fbb3b37b0cc5e7720d17fe86c50217d8bbe9c..f29678bbd0c236e8f101212b9aa02a42d5be740f 100644
+index 1901f0f355a25be44977460616a505af3e51528a..e3d98af82c2c73ea21cecae517938d0d0faf2c65 100644
 --- a/src/renderer/src/components/settings/navigation/SettingsSidebarPageNav.tsx
 +++ b/src/renderer/src/components/settings/navigation/SettingsSidebarPageNav.tsx
-@@ -127,7 +127,7 @@ export function SettingsSidebarPageGroups({
+@@ -132,7 +132,7 @@ export function SettingsSidebarPageGroups({
                {group.title}
              </p>
            ) : null}
@@ -182727,7 +182861,7 @@ index f87fbb3b37b0cc5e7720d17fe86c50217d8bbe9c..f29678bbd0c236e8f101212b9aa02a42
                <SettingsSidebarPageItem key={page.id} page={page} {...nav} />
              ))}
 diff --git a/src/renderer/src/components/settings/navigation/SettingsSidebarSearch.tsx b/src/renderer/src/components/settings/navigation/SettingsSidebarSearch.tsx
-index 8033a0f5c772458bb65d4df45d22f5dacb88932e..c5e87f917f5773d10809cc94cac3947813e393e0 100644
+index 338a21713503d28e8408ea500b5bf8b2a42dee0c..d2af822064421e77788ca495ca2bb1672d3c9cb8 100644
 --- a/src/renderer/src/components/settings/navigation/SettingsSidebarSearch.tsx
 +++ b/src/renderer/src/components/settings/navigation/SettingsSidebarSearch.tsx
 @@ -57,7 +57,7 @@ export function SettingsSearchField({
@@ -182740,18 +182874,18 @@ index 8033a0f5c772458bb65d4df45d22f5dacb88932e..c5e87f917f5773d10809cc94cac39478
            adornment={query === '' ? 'none' : 'clearButton'}
            focusFeedback={showFocusRing ? 'default' : 'border'}
 diff --git a/src/renderer/src/components/settings/navigation/settings-navigation-bots-sections.ts b/src/renderer/src/components/settings/navigation/settings-navigation-bots-sections.ts
-index 2d14870a07d0a882fae609d517688e4a0651b063..54764e23873fb4fbe9c48d4d21ace7f57a10b437 100644
+index 356eda5eb61e43e8f6d0a6804d546716fd9d6276..8642d2bca420cfbbc8dad67b70ea371dbc222ed4 100644
 --- a/src/renderer/src/components/settings/navigation/settings-navigation-bots-sections.ts
 +++ b/src/renderer/src/components/settings/navigation/settings-navigation-bots-sections.ts
-@@ -3,6 +3,7 @@ import { translate } from '@/i18n/i18n'
- import type { SettingsNavSection } from '@/components/settings/navigation/settings-navigation-types'
- import { botAgentLabel } from '@/components/bots/bot-presentation'
+@@ -6,6 +6,7 @@ import { botWorkChoiceCopy } from '@/components/settings/bots/BotWorkChoiceRows'
+ import { BOT_WORK_SWITCHES } from '#shared/bots/settings/bot-work-switches'
+ import { botAgentLabel } from '@/components/bots/core/bot-presentation'
  import { ACCOUNT_CONNECTORS } from '@/components/bots/connectors/bot-connectors'
 +import { OrcaBotsIcon } from '@/components/bots/OrcaBotsIcon'
  import {
    BOTS_SETTINGS_SECTION_ID,
    botSettingsSectionId
-@@ -31,7 +32,7 @@ export function buildBotsPageSettingsSections({
+@@ -34,7 +35,7 @@ export function buildBotsPageSettingsSections({
          'settings.bots.description',
          'Your AI teammate with a name, memory and automations.'
        ),
@@ -182865,10 +182999,10 @@ index b7981372462766b40e61d23c5582fcc277631536..543cb0087540f9bbebdb35619acbb4f6
            title={t('settings.windowMaterial.fc2ba9b528', 'Window material')}
            description={t(
 diff --git a/src/renderer/src/components/sidebar/SidebarBotsSplit.tsx b/src/renderer/src/components/sidebar/SidebarBotsSplit.tsx
-index 637f5de9e0abb049d5f969b011c9c939186d57fd..3988ef1d5494cd2a9c27aa0330ad633eff7716a3 100644
+index 8d470717d9b977e9cfb21c7ec2f9e155f5cff7e8..54c9693534dc05b662405cecd31e9dd90e0b8655 100644
 --- a/src/renderer/src/components/sidebar/SidebarBotsSplit.tsx
 +++ b/src/renderer/src/components/sidebar/SidebarBotsSplit.tsx
-@@ -231,7 +231,7 @@ export function SidebarBotsSplit({
+@@ -203,7 +203,7 @@ export function SidebarBotsSplit({
    projectsFirst = false,
    children
  }: {
@@ -182877,24 +183011,26 @@ index 637f5de9e0abb049d5f969b011c9c939186d57fd..3988ef1d5494cd2a9c27aa0330ad633e
    projectsCollapsed?: boolean
    projectsHidden?: boolean
    standalone?: boolean
-@@ -276,7 +276,7 @@ export function SidebarSectionSplit({
+@@ -248,7 +248,7 @@ export function SidebarSectionSplit({
  }) {
    const t = useTranslate()
    const threads = section === 'threads'
 -  const fillsSidebar = projectsCollapsed && !collapsed
 +  const fillsSidebar = projectsCollapsed && !collapsed && (projectsFirst || hideDivider)
    const cap = collapsed || fillsSidebar ? DEFAULT_CAP : (savedHeight ?? DEFAULT_CAP)
+   const sizedWithoutProjects = useAppStoreKey('sidebarThreadsSizedWithoutProjects')
    const resizeDirection = projectsFirst ? -1 : 1
-   // Set from drag start until the drag ends: only then do applied sizes move the search hold.
-@@ -389,6 +389,7 @@ export function SidebarSectionSplit({
+@@ -385,7 +385,8 @@ export function SidebarSectionSplit({
        data-sidebar-threads-split={threads ? '' : undefined}
        className={cn(
          'relative flex min-h-12 flex-col border-worktree-sidebar-section-divider pb-2',
+-        threads && !collapsed && 'min-h-34',
 +        'has-[[data-sidebar-bots-resize-handle]:is(:hover,:active,:focus-visible)]:border-worktree-sidebar-ring',
-         threads && !collapsed && 'min-h-28',
++        threads && !collapsed && 'min-h-28',
          threads && projectsFirst && 'mt-auto',
          !hideDivider && (projectsFirst ? 'scroll-mt-1 border-t' : 'scroll-mb-1 border-b'),
-@@ -412,7 +413,7 @@ export function SidebarSectionSplit({
+         'has-[>:where([role=status]:not(:empty))]:min-h-22',
+@@ -408,7 +409,7 @@ export function SidebarSectionSplit({
            data-sidebar-bots-resize-handle={threads ? undefined : ''}
            data-sidebar-threads-resize-handle={threads ? '' : undefined}
            className={cn(
@@ -182903,7 +183039,7 @@ index 637f5de9e0abb049d5f969b011c9c939186d57fd..3988ef1d5494cd2a9c27aa0330ad633e
              projectsFirst ? '-top-1' : '-bottom-1',
              isResizing && 'bg-ring/10'
            )}
-@@ -450,15 +451,7 @@ export function SidebarSectionSplit({
+@@ -446,15 +447,7 @@ export function SidebarSectionSplit({
              event.currentTarget.setAttribute('aria-valuenow', String(section.offsetHeight))
              event.currentTarget.scrollIntoView({ block: 'nearest', behavior: 'instant' })
            }}
@@ -182921,19 +183057,19 @@ index 637f5de9e0abb049d5f969b011c9c939186d57fd..3988ef1d5494cd2a9c27aa0330ad633e
      </div>
    )
 diff --git a/src/renderer/src/components/sidebar/SidebarSectionHeader.tsx b/src/renderer/src/components/sidebar/SidebarSectionHeader.tsx
-index 47e3c91bb2f32311c70e750dc17e8b75b08b1b0e..09b1e6c674da4fd115db4783baa745f1685ecea3 100644
+index 7e17fa3688e076c2b9b9a8c9ee35df429e66c8b6..1d67dc364896672bcb52f66ff117fb50c9d91436 100644
 --- a/src/renderer/src/components/sidebar/SidebarSectionHeader.tsx
 +++ b/src/renderer/src/components/sidebar/SidebarSectionHeader.tsx
-@@ -5,7 +5,7 @@ import { useDraggable, useDroppable } from '@dnd-kit/core'
- import { useCombinedRefs } from '@dnd-kit/utilities'
+@@ -6,7 +6,7 @@ import { useCombinedRefs } from '@dnd-kit/utilities'
  import { cn } from '@/lib/class-names'
+ import { keepPaneFocusPressProps } from '@/lib/overlay-interaction/focus-keeping-press'
  import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 -import { animateSidebarSectionFold, SidebarSectionFoldChevron } from './sidebar-section-fold'
 +import { SidebarSectionFoldChevron } from './sidebar-section-fold'
  
  export type SidebarSectionFold = {
    collapsed: boolean
-@@ -103,7 +103,7 @@ export function SidebarSectionHeader({
+@@ -110,7 +110,7 @@ export function SidebarSectionHeader({
                  disabled={fold.disabled}
                  data-sidebar-section-fold={sectionId}
                  onClick={(event) => {
@@ -182943,10 +183079,10 @@ index 47e3c91bb2f32311c70e750dc17e8b75b08b1b0e..09b1e6c674da4fd115db4783baa745f1
                    if (event.detail > 0) {
                      event.currentTarget.blur()
 diff --git a/src/renderer/src/components/sidebar/chrome/SidebarNav.tsx b/src/renderer/src/components/sidebar/chrome/SidebarNav.tsx
-index 19a17676b9e97e20b810dd98601b2bac8faabe30..983e83b4e10e190a40d22bb42b80738dc08feddb 100644
+index aed1b8cbeb5ff08076f9d9b75e52d1064c3487bd..776c5b994cfd033c52e8a6d74188af6ceec90b72 100644
 --- a/src/renderer/src/components/sidebar/chrome/SidebarNav.tsx
 +++ b/src/renderer/src/components/sidebar/chrome/SidebarNav.tsx
-@@ -20,6 +20,7 @@ import { selectAppRailVisible } from '../../app-rail/app-rail-layout'
+@@ -24,6 +24,7 @@ import { selectAppRailVisible } from '../../app-rail/app-rail-layout'
  import { useCurrentWindowProjectClaim } from '@/lib/workspace/ownership/window-ownership-client'
  import { findProjectWindowRepo } from '@/lib/workspace/creation/project-window-create-target'
  import { appStoreActions } from '@/store/actions'
@@ -182954,19 +183090,21 @@ index 19a17676b9e97e20b810dd98601b2bac8faabe30..983e83b4e10e190a40d22bb42b80738d
  
  export function shouldShowMobileButton(
    settings: Partial<Pick<GlobalSettings, 'showMobileButton'>> | null | undefined
-@@ -133,9 +134,11 @@ const SidebarNav = React.memo(function SidebarNav({
+@@ -153,11 +154,13 @@ const SidebarNav = React.memo(function SidebarNav({
      <div
        className="flex flex-col gap-0.5 px-2 pt-2 pb-1"
        data-contextual-tour-target="sidebar-navigation"
 +      data-orca-sidebar-navigation
      >
        <div className="flex min-w-0 items-center gap-1">
-         <button
-+          data-orca-sidebar-search
-           type="button"
-           onClick={() => openModal('worktree-palette')}
-           onPointerEnter={WorktreeJumpPalette.preload}
-@@ -194,6 +197,7 @@ const SidebarNav = React.memo(function SidebarNav({
+         <Tooltip>
+           <TooltipTrigger asChild>
+             <button
++              data-orca-sidebar-search
+               type="button"
+               onClick={() => openModal('worktree-palette')}
+               onPointerEnter={WorktreeJumpPalette.preload}
+@@ -216,6 +219,7 @@ const SidebarNav = React.memo(function SidebarNav({
                  <button
                    type="button"
                    data-workspace-board-dismiss=""
@@ -182974,7 +183112,7 @@ index 19a17676b9e97e20b810dd98601b2bac8faabe30..983e83b4e10e190a40d22bb42b80738d
                    onClick={openArtifactsPage}
                    aria-current={artifactsActive ? 'page' : undefined}
                    className={cn(
-@@ -224,6 +228,7 @@ const SidebarNav = React.memo(function SidebarNav({
+@@ -246,6 +250,7 @@ const SidebarNav = React.memo(function SidebarNav({
                  <button
                    type="button"
                    data-workspace-board-dismiss=""
@@ -182982,7 +183120,7 @@ index 19a17676b9e97e20b810dd98601b2bac8faabe30..983e83b4e10e190a40d22bb42b80738d
                    onClick={openSkillsPage}
                    aria-current={skillsActive ? 'page' : undefined}
                    className={cn(
-@@ -254,6 +259,7 @@ const SidebarNav = React.memo(function SidebarNav({
+@@ -276,6 +281,7 @@ const SidebarNav = React.memo(function SidebarNav({
                  <button
                    type="button"
                    data-workspace-board-dismiss=""
@@ -182990,28 +183128,19 @@ index 19a17676b9e97e20b810dd98601b2bac8faabe30..983e83b4e10e190a40d22bb42b80738d
                    onClick={openAutomationsPage}
                    aria-current={automationsActive ? 'page' : undefined}
                    className={cn(
-@@ -297,6 +303,7 @@ const SidebarNav = React.memo(function SidebarNav({
+@@ -319,6 +325,7 @@ const SidebarNav = React.memo(function SidebarNav({
                    <button
                      type="button"
                      data-workspace-board-dismiss=""
 +                    data-sidebar-nav-entry=""
-                     onClick={() => {
-                       mobileOnboardingBadge.dismiss()
-                       openMobilePage()
-@@ -315,7 +322,7 @@ const SidebarNav = React.memo(function SidebarNav({
-                       {t('auto.components.sidebar.SidebarNav.1b5c41caee', 'Orca Mobile')}
-                     </span>
-                     {mobileOnboardingBadge.visible ? (
--                      <span className="shrink-0 rounded-full bg-primary px-1.5 py-px text-[10px] font-semibold text-primary-foreground">
-+                      <span className="shrink-0 border border-worktree-sidebar-border px-1.5 py-px text-2xs font-medium text-worktree-sidebar-foreground">
-                         {t('auto.components.sidebar.SidebarNav.c86d83b5c3', 'New')}
-                       </span>
-                     ) : null}
+                     onClick={openMobilePage}
+                     aria-current={mobileActive ? 'page' : undefined}
+                     className="flex min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-1.5 text-left"
 diff --git a/src/renderer/src/components/sidebar/chrome/SidebarTaskNavButton.tsx b/src/renderer/src/components/sidebar/chrome/SidebarTaskNavButton.tsx
-index 59957a352c52e4fdb68d8564a0953ec79a2b5c9b..8d24a34e961804da926710e69ef36ac64eb5a87c 100644
+index 559b5831dc3c8c36c3728abb88d558a730173645..5226635c7f27630eadb76dfe428fab2e06c32328 100644
 --- a/src/renderer/src/components/sidebar/chrome/SidebarTaskNavButton.tsx
 +++ b/src/renderer/src/components/sidebar/chrome/SidebarTaskNavButton.tsx
-@@ -163,6 +163,7 @@ export function SidebarTaskNavButton(): React.JSX.Element | null {
+@@ -167,6 +167,7 @@ export function SidebarTaskNavButton(): React.JSX.Element | null {
              onFocus={handlePrefetch}
              aria-current={tasksActive ? 'page' : undefined}
              data-contextual-tour-target="sidebar-tasks"
@@ -183501,10 +183630,10 @@ index 0000000000000000000000000000000000000000..900823a42020ff69dab1f7bb08bf8226
 +  }
 +}
 diff --git a/src/renderer/src/components/sidebar/index.tsx b/src/renderer/src/components/sidebar/index.tsx
-index d38b3053737f09818a2968a3c5ab5c1debd1e210..fab83c891330038cdaa69af66943876d479daaa5 100644
+index 249d0e2c389c330e1e6868db6ddb862145edf696..ffadda8d35ae71a5973ce788cc53c08d929c19da 100644
 --- a/src/renderer/src/components/sidebar/index.tsx
 +++ b/src/renderer/src/components/sidebar/index.tsx
-@@ -2,6 +2,7 @@ import React, { useEffect, useMemo } from 'react'
+@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react'
  import { useAppStore } from '@/store/index'
  import { useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
  import { TooltipProvider } from '@/components/ui/tooltip'
@@ -183512,7 +183641,7 @@ index d38b3053737f09818a2968a3c5ab5c1debd1e210..fab83c891330038cdaa69af66943876d
  import SidebarHeader from './chrome/SidebarHeader'
  import SidebarNav from './chrome/SidebarNav'
  import { ScopedWindowSidebarHost } from './chrome/TabWindowSidebarHost'
-@@ -70,7 +71,7 @@ function Sidebar({
+@@ -69,7 +70,7 @@ function Sidebar({
    const sidebarOpen = useAppStore(selectWorkspaceListOpen)
    // Why the saved choice: a rail page only hides the rows (zero width, inert), so their drafts, open dialogs, sort
    // session and smart-sort latch survive the visit; only the user's own collapse unmounts them.
@@ -183520,8 +183649,8 @@ index d38b3053737f09818a2968a3c5ab5c1debd1e210..fab83c891330038cdaa69af66943876d
 +  const rowsMounted = useSidebarTransitionPresence(useAppStoreKey('sidebarOpen'))
    const hiddenByRailPage = useAppStore(selectRailPageHidesWorkspaceList)
    useRailPageListFocusRelease(hiddenByRailPage)
-   const { setAgentDashboardDrawerOpen, fetchAllWorktrees } = appStoreActions
-@@ -293,12 +294,13 @@ function Sidebar({
+   const { setAgentDashboardDrawerOpen } = appStoreActions
+@@ -284,12 +285,13 @@ function Sidebar({
            data-sidebar-content-shell=""
            // Lets the app-rail shell fill the content panel's rounded corners with the tint (main.css).
            data-sidebar-tinted={leftSidebarStyle ? '' : undefined}
@@ -183869,10 +183998,10 @@ index 6f9b2279523f2bca85e76acd7f221c40e73cf232..feb8e89b44615b8080225f8d851dc587
          )}
        />
 diff --git a/src/renderer/src/components/sidebar/workspace-actions/context-menu/WorktreeContextMenuPopup.tsx b/src/renderer/src/components/sidebar/workspace-actions/context-menu/WorktreeContextMenuPopup.tsx
-index 9b1ad206e0a66ca445b128ccd66ab486878a308b..7dfeda880cb9cc021f5ad4cd25dff5e14740810a 100644
+index ec7264b6e4c7158d54ae7a2f157419f79f8dd56d..2b8ee10a883659362ed5fe55fff06c4161056810 100644
 --- a/src/renderer/src/components/sidebar/workspace-actions/context-menu/WorktreeContextMenuPopup.tsx
 +++ b/src/renderer/src/components/sidebar/workspace-actions/context-menu/WorktreeContextMenuPopup.tsx
-@@ -26,6 +26,7 @@ import {
+@@ -27,6 +27,7 @@ import {
    WslMoveProjectMenuItem
  } from '@/components/wsl-move/WslMoveProjectMenuItem'
  import { WorktreeContextMenuDeleteItems } from './WorktreeContextMenuDeleteItems'
@@ -183880,7 +184009,7 @@ index 9b1ad206e0a66ca445b128ccd66ab486878a308b..7dfeda880cb9cc021f5ad4cd25dff5e1
  import {
    WorktreeCopySubMenu,
    WorktreeLineageSubMenu,
-@@ -205,6 +206,10 @@ export function WorktreeContextMenuPopup({
+@@ -211,6 +212,10 @@ export function WorktreeContextMenuPopup({
                      <Pencil className="size-3.5" />
                      {t('auto.components.sidebar.WorktreeContextMenu.editDetails', 'Edit Details…')}
                    </DropdownMenuItem>
@@ -183888,14 +184017,14 @@ index 9b1ad206e0a66ca445b128ccd66ab486878a308b..7dfeda880cb9cc021f5ad4cd25dff5e1
 +                    entry={{ scope: 'workspace', id: worktree.id }}
 +                    disabled={isDeleting}
 +                  />
-                   <DropdownMenuItem onSelect={handleTogglePin} disabled={isDeleting}>
-                     {worktree.isPinned ? (
-                       <PinOff className="size-3.5" />
+                   {isThreadHome ? null : (
+                     <DropdownMenuItem onSelect={handleTogglePin} disabled={isDeleting}>
+                       {worktree.isPinned ? (
 diff --git a/src/renderer/src/components/sidebar/workspace-card/template/card-identity-parts.tsx b/src/renderer/src/components/sidebar/workspace-card/template/card-identity-parts.tsx
-index 51dbf02ac8f34f5402f284e99bf1342a80375200..a0d7f5e2a5fde6980b3c9bc76c41c39f21f77ff8 100644
+index 3628b9c2d68d7ae62263835388407a4accfd76b8..a30dcfcc6f650b7f63f38a688c6ae6eb49ca8051 100644
 --- a/src/renderer/src/components/sidebar/workspace-card/template/card-identity-parts.tsx
 +++ b/src/renderer/src/components/sidebar/workspace-card/template/card-identity-parts.tsx
-@@ -64,6 +64,7 @@ import { useTranslate } from '@/i18n/use-translate'
+@@ -65,6 +65,7 @@ import { useTranslate } from '@/i18n/use-translate'
  import { cn } from '@/lib/class-names'
  import { observeOffscreenAnimation } from '@/lib/window-activity/offscreen-animation-pause'
  import { handleShimmerAnimationStart } from '@/components/ui/shared-animation-clock'
@@ -183903,7 +184032,7 @@ index 51dbf02ac8f34f5402f284e99bf1342a80375200..a0d7f5e2a5fde6980b3c9bc76c41c39f
  import { cardElement } from './card-template-compiler'
  
  type Card = WorktreeCardController
-@@ -86,25 +87,28 @@ function CardTitle({
+@@ -86,26 +87,29 @@ function CardTitle({
    const unread = card.showUnreadEmphasis || rolledUpUnread
    const quietLine = worktreeLineMark(useWorktreeCardTitleStatus()) === null && card.compactLine
    return (
@@ -183918,6 +184047,7 @@ index 51dbf02ac8f34f5402f284e99bf1342a80375200..a0d7f5e2a5fde6980b3c9bc76c41c39f
 -        quietLine && !unread && !card.isActiveSurface && 'text-muted-foreground'
 -      )}
 -      editingClassName="flex-1"
+-      tooltipSide={props.tooltip === 'top' ? 'top' : 'right'}
 -      titleWrapper={props.tooltip === false ? withoutTitleTooltip : undefined}
 -      onEditingChange={affiliateListMode ? undefined : card.setTitleRenaming}
 -      onRename={card.handleRenameTitle}
@@ -183939,6 +184069,7 @@ index 51dbf02ac8f34f5402f284e99bf1342a80375200..a0d7f5e2a5fde6980b3c9bc76c41c39f
 +          quietLine && !unread && !card.isActiveSurface && 'text-muted-foreground'
 +        )}
 +        editingClassName="flex-1"
++        tooltipSide={props.tooltip === 'top' ? 'top' : 'right'}
 +        titleWrapper={props.tooltip === false ? withoutTitleTooltip : undefined}
 +        onEditingChange={affiliateListMode ? undefined : card.setTitleRenaming}
 +        onRename={card.handleRenameTitle}
@@ -183997,7 +184128,7 @@ index 0e2f614361c5cbb592ee0b8426b43cfd5c4aa15a..61783730bb69b067f262cb073f484fd8
 +  })
 +}
 diff --git a/src/renderer/src/components/sidebar/worktree-list/listing/use-marked-sidebar-rows.ts b/src/renderer/src/components/sidebar/worktree-list/listing/use-marked-sidebar-rows.ts
-index 1e800258b901cba8e12eac6d9077edca0b4ddbfa..fa3bbcff7a0879d05455c4c4413d402c94a57436 100644
+index 0d7cbdc3a0af834a86ca3433c6a8d9fb01011473..8b865cd76e90ff7acea05d108ce157ecfbfaaf58 100644
 --- a/src/renderer/src/components/sidebar/worktree-list/listing/use-marked-sidebar-rows.ts
 +++ b/src/renderer/src/components/sidebar/worktree-list/listing/use-marked-sidebar-rows.ts
 @@ -11,6 +11,7 @@ import {
@@ -184008,7 +184139,7 @@ index 1e800258b901cba8e12eac6d9077edca0b4ddbfa..fa3bbcff7a0879d05455c4c4413d402c
  
  export function useMarkedSidebarRows(
    rowModel: {
-@@ -85,5 +86,6 @@ export function useMarkedSidebarRows(
+@@ -88,5 +89,6 @@ export function useMarkedSidebarRows(
          : getRenderedProjectCollapseKeys(markedSectionRows),
      [groupBy, markedSectionRows, projectWindowScope]
    )
@@ -184037,18 +184168,18 @@ index 354f1f2920a63e27457aba8cbc6a6d3c1ef3ae63..1ee039e866adfd4433e51a53ce984e5b
        {!isSecondaryAppWindow() && (
          <DropdownMenuItem variant="destructive" onSelect={() => onDelete(groupId, label, hostId)}>
 diff --git a/src/renderer/src/components/sidebar/worktree-list/rows/SectionHeader.tsx b/src/renderer/src/components/sidebar/worktree-list/rows/SectionHeader.tsx
-index ae308d9b55cc000c661c0d5f10fb34da6c92d3e3..0bc3d695d7023ce3a691ee3f9b31cdfdca14d63a 100644
+index 5b0bead471809deb38e9619195d4e98715e0486c..5661e47532f7f57f25b444681810cfbb105f72f9 100644
 --- a/src/renderer/src/components/sidebar/worktree-list/rows/SectionHeader.tsx
 +++ b/src/renderer/src/components/sidebar/worktree-list/rows/SectionHeader.tsx
-@@ -2,6 +2,7 @@ import React from 'react'
- import { ProjectHeaderHostLabel, ProjectHeaderHostTooltip } from './ProjectHeaderHostLabel'
+@@ -3,6 +3,7 @@ import { ProjectHeaderHostLabel, ProjectHeaderHostTooltip } from './ProjectHeade
  import type { VirtualItem } from '@tanstack/react-virtual'
  import { cn } from '@/lib/class-names'
+ import { keepPaneFocusPressProps } from '@/lib/overlay-interaction/focus-keeping-press'
 +import { SidebarEntryIcon } from '../../sidebar-entry-icons'
  import { RepoForkIndicator } from '@/components/repo/repo-fork-indicator'
+ import { getRepoForkParent } from '../../../../../../shared/project/host-setup/repo-fork-parent'
  
- import { getRepoExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
-@@ -217,7 +218,9 @@ export function renderWorktreeSectionHeaderRow(
+@@ -235,7 +236,9 @@ export function renderWorktreeSectionHeaderRow(
                  drag.isDraggable && 'cursor-grab active:cursor-grabbing'
                )}
              >
@@ -184057,10 +184188,10 @@ index ae308d9b55cc000c661c0d5f10fb34da6c92d3e3..0bc3d695d7023ce3a691ee3f9b31cdfd
 +                <SidebarEntryIcon entry={{ scope: 'group', id: projectGroupId }} />
 +              ) : (
                  <SectionHeaderIcon
-                   repo={row.repo}
+                   repo={iconRepo}
                    showsRepoColor={Boolean(repoHeaderColor)}
 diff --git a/src/renderer/src/components/stats/share-card-utils.tsx b/src/renderer/src/components/stats/share-card-utils.tsx
-index c18623ceb92aec08e88739378f2dd68d0ce90df0..19f9f32318d05885eefbcb20d65c52f6a937df9f 100644
+index de37acd8b328a741129c8347c9ada80b0e8f1e53..01703446d574246d70988c335b69aa74558e40dc 100644
 --- a/src/renderer/src/components/stats/share-card-utils.tsx
 +++ b/src/renderer/src/components/stats/share-card-utils.tsx
 @@ -1,3 +1,7 @@
@@ -184071,7 +184202,7 @@ index c18623ceb92aec08e88739378f2dd68d0ce90df0..19f9f32318d05885eefbcb20d65c52f6
  import type {
    ClaudeUsageDailyPoint,
    ClaudeUsageSummary
-@@ -142,16 +146,11 @@ export function OrcaLogo(): React.JSX.Element {
+@@ -157,16 +161,11 @@ export function OrcaLogo(): React.JSX.Element {
      <svg
        width={26}
        height={26}
@@ -184182,18 +184313,18 @@ index 769649e396b0c959750e7a4a86c5fcb092ab614f..a6ee3461c4a3dc4a69935e6df672938d
    return <SquareTerminal aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />
  }
 diff --git a/src/renderer/src/components/status-bar/usage/StatusBarProviderSegment.tsx b/src/renderer/src/components/status-bar/usage/StatusBarProviderSegment.tsx
-index dd8de3a6079a4de6b5bd790aca8519103f22b6f9..72b4022d80b649026e518205e3a2e09c8efc3f43 100644
+index 0bb9e52b801102656d2c3aed8eb88b907da99790..6a0682d3a75856967b1faa7dea20c3d1e372334f 100644
 --- a/src/renderer/src/components/status-bar/usage/StatusBarProviderSegment.tsx
 +++ b/src/renderer/src/components/status-bar/usage/StatusBarProviderSegment.tsx
-@@ -34,7 +34,7 @@ import {
+@@ -33,7 +33,7 @@ import {
    isUsageWaitingForCli
  } from '../../../../../shared/agent-usage/status-copy/usage-error-copy'
  import { getTightestUsageSection, getUsageHeadlineSection } from './usage-headline-sections'
 -import { formatBareUsagePercentage } from './usage-percentage-label'
 +import { formatBareUsagePercentage, getQuotaAppearance } from './usage-percentage-label'
  import { getEarlierReadingLabel } from '../../../../../shared/agent-usage/status-copy/earlier-reading-copy'
- import { formatUsageChipTitle } from './usage-chip-title'
- import { ApiSpendChip } from './ApiSpendChip'
+ import { formatUsageChipReading } from './usage-chip-title'
+ import { UsageReadingTooltip } from './UsageReadingTooltip'
 @@ -73,11 +73,18 @@ function WindowLabel({
  }): React.JSX.Element {
    const t = useTranslate()
@@ -184238,7 +184369,7 @@ index dd8de3a6079a4de6b5bd790aca8519103f22b6f9..72b4022d80b649026e518205e3a2e09c
        {text}
        {showLabel && !labelFirst ? ` ${label}` : ''}
 diff --git a/src/renderer/src/components/status-bar/usage/usage-grouped-pools.tsx b/src/renderer/src/components/status-bar/usage/usage-grouped-pools.tsx
-index 0b457d7f0a0ea7e4482ba493fbb45cb66e4af8d8..e4c4fbe7eda56f4d9911d61e4c63c3a2aed4c9d7 100644
+index ec3fccb254e72afea7a7a9858b2e6b19cd2a0c5f..3534432365fb737cef25a606e89c1de457407d49 100644
 --- a/src/renderer/src/components/status-bar/usage/usage-grouped-pools.tsx
 +++ b/src/renderer/src/components/status-bar/usage/usage-grouped-pools.tsx
 @@ -8,7 +8,7 @@ import {
@@ -184271,10 +184402,10 @@ index 0b457d7f0a0ea7e4482ba493fbb45cb66e4af8d8..e4c4fbe7eda56f4d9911d61e4c63c3a2
                )
              })}
 diff --git a/src/renderer/src/components/status-bar/usage/usage-percentage-label.ts b/src/renderer/src/components/status-bar/usage/usage-percentage-label.ts
-index a319a07c38ae772f4a8ca4af79d189c509023662..f78baf8b8146b0c60706d3820205aae24b38fa63 100644
+index fbfee8334fcab14469e0b94ae1a4288fd76a61e6..fcca5783cdaa2c7334336a56209ed70096aa9d2b 100644
 --- a/src/renderer/src/components/status-bar/usage/usage-percentage-label.ts
 +++ b/src/renderer/src/components/status-bar/usage/usage-percentage-label.ts
-@@ -48,6 +48,26 @@ export function formatUsagePercentageLabel(
+@@ -106,6 +106,26 @@ export function formatUsagePercentageLabel(
        })
  }
  
@@ -184302,10 +184433,10 @@ index a319a07c38ae772f4a8ca4af79d189c509023662..f78baf8b8146b0c60706d3820205aae2
    usedPercent: number,
    display: UsagePercentageDisplay,
 diff --git a/src/renderer/src/components/ui/context-menu.tsx b/src/renderer/src/components/ui/context-menu.tsx
-index e46b1f0a905462bf4db72f4de580d5bb2c5f7a34..806287b1c066d6245d2e9623a7678741f9f52afc 100644
+index a44ad2ef8f465ba023452272a540bd3ea7a69815..34b99d7704500ad1a2d0cdeb19b5a115c9ea4f19 100644
 --- a/src/renderer/src/components/ui/context-menu.tsx
 +++ b/src/renderer/src/components/ui/context-menu.tsx
-@@ -10,7 +10,7 @@ import { OverlayFocusScope, useOverlayFocusScope } from './use-overlay-focus-sco
+@@ -11,7 +11,7 @@ import { OverlayFocusScope, useOverlayFocusScope } from './use-overlay-focus-sco
  import { handleImeOverlayEscape } from '@/lib/text-input/ime/ime-overlay-escape'
  import { keepItemFromStealingFocus } from './menu-item-focus-guard'
  import { useMenuPointerHighlight } from './menu-pointer-highlight'
@@ -184314,7 +184445,7 @@ index e46b1f0a905462bf4db72f4de580d5bb2c5f7a34..806287b1c066d6245d2e9623a7678741
  import {
    MENU_ITEM_INDICATOR_CLASS,
    MENU_LABEL_CLASS,
-@@ -77,8 +77,7 @@ function ContextMenuSubTrigger({
+@@ -78,8 +78,7 @@ function ContextMenuSubTrigger({
  const contentAnimationVariants = cva('', {
    variants: {
      animation: {
@@ -184324,7 +184455,7 @@ index e46b1f0a905462bf4db72f4de580d5bb2c5f7a34..806287b1c066d6245d2e9623a7678741
        none: 'data-[state=closed]:pointer-events-none'
      }
    },
-@@ -89,7 +88,7 @@ function ContextMenuSubContent({
+@@ -90,7 +89,7 @@ function ContextMenuSubContent({
    className,
    animation,
    style,
@@ -184334,7 +184465,7 @@ index e46b1f0a905462bf4db72f4de580d5bb2c5f7a34..806287b1c066d6245d2e9623a7678741
    ...props
  }: React.ComponentProps<typeof ContextMenuPrimitive.SubContent> &
 diff --git a/src/renderer/src/components/ui/dialog.tsx b/src/renderer/src/components/ui/dialog.tsx
-index c7b1ffab7aeaa91e8a7936254fcdcf518e03d4fe..86dae3ce44354353271d387e2a3c3637a985f889 100644
+index ba095dff1b17259077ca68f5b088bfabf4eb7af7..2d90319f43eada27ce69eb1918723da6d7942c99 100644
 --- a/src/renderer/src/components/ui/dialog.tsx
 +++ b/src/renderer/src/components/ui/dialog.tsx
 @@ -58,6 +58,7 @@ function DialogOverlay({
@@ -184346,41 +184477,49 @@ index c7b1ffab7aeaa91e8a7936254fcdcf518e03d4fe..86dae3ce44354353271d387e2a3c3637
          'fixed inset-0 z-50 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0',
          // Opened from popover content (z-[60]): stack above the popover, below menus (z-[70]).
 diff --git a/src/renderer/src/components/ui/dropdown-menu.tsx b/src/renderer/src/components/ui/dropdown-menu.tsx
-index b1c00d91ffd79a61f5a474b9cf7ef0b67cc7ccc8..d0976f873bc4009ffe9ae8f943730439562e2ea9 100644
+index 61ce94b82c9a2b8f9266b7a40d401866cf8ab3e4..20e2ad37bb2fa25d776963d0f7fad9a966f9c0e5 100644
 --- a/src/renderer/src/components/ui/dropdown-menu.tsx
 +++ b/src/renderer/src/components/ui/dropdown-menu.tsx
-@@ -1,5 +1,4 @@
+@@ -1,6 +1,5 @@
  import * as React from 'react'
+ import { Portal } from 'radix-ui/portal'
 -import { cva } from 'class-variance-authority'
  import { CheckIcon, ChevronRightIcon, CircleIcon, MinusIcon } from 'lucide-react'
  import * as DropdownMenuPrimitive from 'radix-ui/dropdown-menu'
  import { useControllableState } from 'radix-ui/internal'
-@@ -10,7 +9,7 @@ import { OverlayFocusScope, useOverlayFocusScope } from './use-overlay-focus-sco
- import { handleImeOverlayEscape } from '@/lib/text-input/ime/ime-overlay-escape'
+@@ -13,6 +12,8 @@ import { handleImeOverlayEscape } from '@/lib/text-input/ime/ime-overlay-escape'
  import { keepItemFromStealingFocus } from './menu-item-focus-guard'
  import { useMenuPointerHighlight } from './menu-pointer-highlight'
--import { MENU_SURFACE_CLASS } from './menu-surface'
-+import { dropdownMenuContentVariants, MENU_MOTION_CLASS, MENU_SURFACE_CLASS } from './menu-surface'
- import { SECURITY_SURFACE_CLASS } from './security-surface'
  import {
-   MENU_ITEM_INDICATOR_CLASS,
-@@ -107,7 +106,7 @@ function DropdownMenuContent({
-                 MENU_SURFACE_CLASS,
++  dropdownMenuContentVariants,
++  MENU_MOTION_CLASS,
+   MENU_SURFACE_CLASS,
+   TRANSLUCENT_MENU_SURFACE,
+   TRANSLUCENT_MENU_MOTION
+@@ -116,9 +117,7 @@ function DropdownMenuContent({
+                 surface === 'translucent' && TRANSLUCENT_MENU_SURFACE,
                  surface === 'security' && SECURITY_SURFACE_CLASS,
                  dropdownMenuContentVariants({ density, variant }),
--                'data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in motion-reduce:data-[state=open]:animate-none motion-reduce:data-[state=closed]:animate-none data-[state=open]:fade-in-0 data-[state=open]:duration-150 data-[state=open]:zoom-in-[0.98]',
-+                MENU_MOTION_CLASS,
+-                surface === 'translucent'
+-                  ? TRANSLUCENT_MENU_MOTION
+-                  : 'data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in motion-reduce:data-[state=open]:animate-none motion-reduce:data-[state=closed]:animate-none data-[state=open]:fade-in-0 data-[state=open]:duration-150 data-[state=open]:zoom-in-[0.98]',
++                surface === 'translucent' ? TRANSLUCENT_MENU_MOTION : MENU_MOTION_CLASS,
                  className
                )}
                // Disable native dragging: titlebar drag regions intercept menu clicks regardless of z-index.
-@@ -349,14 +348,6 @@ function DropdownMenuSubTrigger({
+@@ -360,19 +359,6 @@ function DropdownMenuSubTrigger({
    )
  }
  
 -const dropdownMenuContentVariants = cva('', {
 -  variants: {
 -    density: { default: '', compact: '', comfortable: 'p-2' },
--    variant: { default: '', picker: 'p-0' }
+-    variant: {
+-      default: '',
+-      picker: 'p-0',
+-      sectioned:
+-        '[&>[data-slot=dropdown-menu-label]]:px-2 [&>[data-slot=dropdown-menu-label]]:pb-1.5 [&_[data-slot=dropdown-menu-sub-trigger]>svg]:text-muted-foreground [&_[data-slot=dropdown-menu-sub-trigger]>svg]:opacity-60 [&_[data-slot=dropdown-menu-separator]]:mt-3'
+-    }
 -  },
 -  defaultVariants: { density: 'default', variant: 'default' }
 -})
@@ -184388,7 +184527,7 @@ index b1c00d91ffd79a61f5a474b9cf7ef0b67cc7ccc8..d0976f873bc4009ffe9ae8f943730439
  function DropdownMenuSubContent({
    className,
    portalContainer,
-@@ -379,7 +370,9 @@ function DropdownMenuSubContent({
+@@ -395,7 +381,9 @@ function DropdownMenuSubContent({
    const pointerHighlight = useMenuPointerHighlight(props)
    const { ref: focusScopeRef, scope } = useOverlayFocusScope(pointerHighlight.ref)
    const subDensity = useMenuDensity(density)
@@ -184399,7 +184538,7 @@ index b1c00d91ffd79a61f5a474b9cf7ef0b67cc7ccc8..d0976f873bc4009ffe9ae8f943730439
    return (
      <PortalContainerContext value={container}>
        <DropdownMenuPrimitive.Portal container={container ?? undefined}>
-@@ -393,7 +386,7 @@ function DropdownMenuSubContent({
+@@ -409,7 +397,7 @@ function DropdownMenuSubContent({
                className={cn(
                  'z-[70] min-w-[11rem] origin-(--radix-dropdown-menu-content-transform-origin) overflow-hidden',
                  MENU_SURFACE_CLASS,
@@ -184495,10 +184634,10 @@ index f6ee61ab065e7cd7e4afb1acafb73800127678aa..8505f7f57fe6aeb5edc3ab402df715af
    },
    defaultVariants: { density: 'default' }
 diff --git a/src/renderer/src/components/ui/menu-surface.ts b/src/renderer/src/components/ui/menu-surface.ts
-index a99f48624d380e588b4e558d6114ec46c590eaf5..29da67d09556a2a12e2a3252c913344ea105c4d0 100644
+index a286959655fe5036a7675783f65c427f630baa4a..37758154a9faa824ab3b4690d68b03e6fdc0ecbe 100644
 --- a/src/renderer/src/components/ui/menu-surface.ts
 +++ b/src/renderer/src/components/ui/menu-surface.ts
-@@ -1,3 +1,17 @@
+@@ -1,6 +1,12 @@
 +import { cva } from 'class-variance-authority'
 +
  /** Solid --popover so plugin themes tint every menu; blur let busy content muddy the rows. */
@@ -184509,19 +184648,31 @@ index a99f48624d380e588b4e558d6114ec46c590eaf5..29da67d09556a2a12e2a3252c913344e
 +/** A short reveal from the anchor keeps submenu labels at their final scale throughout. */
 +export const MENU_MOTION_CLASS =
 +  'data-[side=bottom]:slide-in-from-top-1 data-[side=left]:slide-in-from-right-1 data-[side=right]:slide-in-from-left-1 data-[side=top]:slide-in-from-bottom-1 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:duration-150 data-[state=open]:ease-out data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:duration-100 data-[state=closed]:pointer-events-none motion-reduce:data-[state=open]:animate-none motion-reduce:data-[state=closed]:animate-none'
+ 
+ export const TRANSLUCENT_MENU_SURFACE =
+   'bg-popover/95 backdrop-blur-sm reduce-effects:bg-popover forced-colors:bg-popover'
+@@ -8,3 +14,16 @@ export const TRANSLUCENT_MENU_SURFACE =
+ // Fade in place so the backdrop and the text over it stay aligned.
+ export const TRANSLUCENT_MENU_MOTION =
+   'data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:duration-200 data-[state=open]:ease-out data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:duration-120 data-[state=closed]:ease-in data-[state=closed]:pointer-events-none motion-reduce:data-[state=open]:animate-none motion-reduce:data-[state=closed]:animate-none'
 +
 +export const dropdownMenuContentVariants = cva('', {
 +  variants: {
 +    density: { default: '', compact: '', comfortable: 'py-2' },
-+    variant: { default: '', picker: 'p-0' }
++    variant: {
++      default: '',
++      picker: 'p-0',
++      sectioned:
++        '[&>[data-slot=dropdown-menu-label]]:px-2 [&>[data-slot=dropdown-menu-label]]:pb-1.5 [&_[data-slot=dropdown-menu-sub-trigger]>svg]:text-muted-foreground [&_[data-slot=dropdown-menu-sub-trigger]>svg]:opacity-60 [&_[data-slot=dropdown-menu-separator]]:mt-3'
++    }
 +  },
 +  defaultVariants: { density: 'default', variant: 'default' }
 +})
 diff --git a/src/renderer/src/components/worktree-creation/PendingNativeChatCreation.tsx b/src/renderer/src/components/worktree-creation/PendingNativeChatCreation.tsx
-index b1c2e2d55c5de842186eae8cc23e3bafc37eb40a..7f4650108c2965b5a8840f3ff989ee01be8a4de5 100644
+index 48450705e1c5e5ee5ee8b31102dbdc8577adc649..a241ce3859d065a88fa9f6b99908bc7a0c70b081 100644
 --- a/src/renderer/src/components/worktree-creation/PendingNativeChatCreation.tsx
 +++ b/src/renderer/src/components/worktree-creation/PendingNativeChatCreation.tsx
-@@ -271,7 +271,6 @@ export default function PendingNativeChatCreation({
+@@ -327,7 +327,6 @@ export default function PendingNativeChatCreation({
                    // Before the first message the steps card is absent, so the empty chat carries the workspace loader.
                    <NativeChatEmptyState
                      kind="empty"
@@ -184530,10 +184681,10 @@ index b1c2e2d55c5de842186eae8cc23e3bafc37eb40a..7f4650108c2965b5a8840f3ff989ee01
                    />
                  )}
 diff --git a/src/renderer/src/components/worktree-creation/WorktreeCreationPanel.tsx b/src/renderer/src/components/worktree-creation/WorktreeCreationPanel.tsx
-index 0250eaceaca6666b69ce7fc1efb3c7431cda1aca..91ba81d827880c34fec0b1dc191ae6f29350071a 100644
+index 3d980b51102b3954207a6e8663a0a36733feda1b..c0c4eafb3dcfb5effda77274b7a3bb975d2821de 100644
 --- a/src/renderer/src/components/worktree-creation/WorktreeCreationPanel.tsx
 +++ b/src/renderer/src/components/worktree-creation/WorktreeCreationPanel.tsx
-@@ -233,11 +233,7 @@ function PreparingChat({ entry }: { entry: PendingWorktreeCreation }): React.JSX
+@@ -246,11 +246,7 @@ function PreparingChat({ entry }: { entry: PendingWorktreeCreation }): React.JSX
          'flex min-h-0 w-full flex-1 flex-col [container-type:size]'
        )}
      >
@@ -184575,20 +184726,10 @@ index 0000000000000000000000000000000000000000..a080f9d49601ed071c6ff695848537d7
 +  return open || retained
 +}
 diff --git a/src/renderer/src/i18n/en-runtime-required.json b/src/renderer/src/i18n/en-runtime-required.json
-index 1362d5af42c452184a9f881f6a2fba08cc0a6ce3..357fec9873026ff36d9cc2991b3c4984a48ef00b 100644
+index 7b72c432a7bccf214ce997ae08e8876e41d406f6..efb5ee6a056bba4b14a6831c2ad791f5d3159225 100644
 --- a/src/renderer/src/i18n/en-runtime-required.json
 +++ b/src/renderer/src/i18n/en-runtime-required.json
-@@ -2597,8 +2597,7 @@
-         "botCount_other": "{{count}} bots",
-         "fileCount_one": "{{count}} file",
-         "fileCount_other": "{{count}} files",
--        "pasteSaving": "Saving pasted text…",
--        "placeholder": "Ask anything, @ to mention files, / for commands"
-+        "pasteSaving": "Saving pasted text…"
-       },
-       "composerErrors": {
-         "commandTakesNoArguments": "Use /{{name}} without arguments.",
-@@ -2926,7 +2925,6 @@
+@@ -2990,7 +2990,6 @@
        },
        "state": {
          "empty": {
@@ -184596,22 +184737,11 @@ index 1362d5af42c452184a9f881f6a2fba08cc0a6ce3..357fec9873026ff36d9cc2991b3c4984
            "title": "Start a chat with {{value0}}"
          },
          "error": {
-@@ -4028,9 +4026,9 @@
-     "wslHosts": {
-       "addErrors": {
-         "alreadyAdded": "{{distro}} is already a host.",
-+        "distroListUnavailable": "Windows didn’t give Orca its list of installed WSL distros. Try again in a moment.",
-         "distroStopped": "{{distro}} stopped since the list was read. Choose Start and add to start it.",
-         "distroUnverifiable": "WSL didn’t answer whether {{distro}} is running. Refresh the list, or add it from the dialog, which starts it if needed.",
--        "distroListUnavailable": "Windows didn’t give Orca its list of installed WSL distros. Try again in a moment.",
-         "notRegistered": "{{distro}} is not an installed WSL distro. Run {{command}} in a Windows terminal to see the installed ones, or reinstall it and try again.",
-         "sshManaged": "{{distro}} already runs the Orca server for “{{server}}”, which this computer reaches over SSH. Remove that server first; moving it to a WSL host isn’t supported yet.",
-         "wsl1": "{{distro}} runs WSL 1, which Orca no longer supports. Convert it to WSL 2 in a Windows terminal with: {{command}}"
 diff --git a/src/renderer/src/i18n/locales/de.json b/src/renderer/src/i18n/locales/de.json
-index 48da19cbf3f1d226d66953e25fe478bd72fa55f7..cbd824c1ed828cdcc3ecae105489b45ad35cfd68 100644
+index e554952dacef407a932176753165ecf207a4a2ef..b4cb3dcb90d7b7e17deb4b4a893058cc5c20c7b4 100644
 --- a/src/renderer/src/i18n/locales/de.json
 +++ b/src/renderer/src/i18n/locales/de.json
-@@ -23895,8 +23895,7 @@
+@@ -24379,8 +24379,7 @@
            "subtitle": "In diesem Terminal läuft kein erkannter Programmieragent."
          },
          "empty": {
@@ -184621,7 +184751,7 @@ index 48da19cbf3f1d226d66953e25fe478bd72fa55f7..cbd824c1ed828cdcc3ecae105489b45a
          }
        },
        "stop": "Agenten stoppen",
-@@ -32813,16 +32812,12 @@
+@@ -33691,16 +33690,12 @@
        "scrollRight": "Nach rechts scrollen · {{amount}} ausgeblendet",
        "title": "Bots",
        "newBot": "Neuer Bot",
@@ -184629,7 +184759,7 @@ index 48da19cbf3f1d226d66953e25fe478bd72fa55f7..cbd824c1ed828cdcc3ecae105489b45a
 -      "emptySkip": "Überspringen",
        "expand": "Bots ausklappen",
        "collapse": "Bots einklappen",
-       "summary": "{{action}}, Bots insgesamt: {{total}}, Hilfe nötig: {{attention}}, ungelesen: {{unread}}, in Arbeit: {{working}}",
+       "summary": "{{action}}, Bots insgesamt: {{total}}, Braucht dich: {{attention}}, ungelesen: {{unread}}, in Arbeit: {{working}}",
        "new": "Neuer Bot oder neue Gruppe",
        "expandAll": "Alle Bots ausklappen",
 -      "collapseAll": "Alle Bots einklappen",
@@ -184640,7 +184770,7 @@ index 48da19cbf3f1d226d66953e25fe478bd72fa55f7..cbd824c1ed828cdcc3ecae105489b45a
      "errors": {
        "nameTaken": "Ein anderer Bot hat bereits diesen Namen.",
 diff --git a/src/renderer/src/i18n/locales/en.json b/src/renderer/src/i18n/locales/en.json
-index 80b342d57f2af734f7cdb5cd184c4021040f8237..1ef611d661bc8440204bfa53ae25bd09d8373eb3 100644
+index 7f75d5a702cdd2debcdd4677ea858029aa19c9f2..2227e563c0d35034bba4273db75f8f88b754ac97 100644
 --- a/src/renderer/src/i18n/locales/en.json
 +++ b/src/renderer/src/i18n/locales/en.json
 @@ -1,4 +1,10 @@
@@ -184665,7 +184795,7 @@ index 80b342d57f2af734f7cdb5cd184c4021040f8237..1ef611d661bc8440204bfa53ae25bd09
      "botsSplit": {
        "resize": "Resize bots and projects"
      },
-@@ -2538,6 +2548,11 @@
+@@ -2898,6 +2908,11 @@
        "permissionDefaultTooltipTeamDisabled": "{{configured}} is turned off by your team, so it starts in {{mode}}."
      },
      "windowMaterial": {
@@ -184677,10 +184807,10 @@ index 80b342d57f2af734f7cdb5cd184c4021040f8237..1ef611d661bc8440204bfa53ae25bd09
        "description": "What shows behind translucent terminals. Requires restart.",
        "off": "Opaque",
        "translucent": "Translucent",
-@@ -3576,6 +3591,15 @@
-     "openIn": {
-       "labelRequired": "Enter a menu label to save this app.",
-       "commandRequired": "Enter a terminal command to save this app."
+@@ -3972,6 +3987,15 @@
+       "newChatsStartIn": "New chats start in",
+       "newChatsStartInDescription": "Last workspace opens where you were. New workspace always starts with its own copy.",
+       "lastWorkspace": "Last workspace"
 +    },
 +    "welcomeWallpaper": {
 +      "title": "Window wallpaper",
@@ -184693,7 +184823,7 @@ index 80b342d57f2af734f7cdb5cd184c4021040f8237..1ef611d661bc8440204bfa53ae25bd09
      }
    },
    "menu": {
-@@ -23798,7 +23822,8 @@
+@@ -24168,7 +24192,8 @@
          "uploadNotSent": "Not sent: can't reach {{host}}.",
          "uploadHostUnreachable": "Can't reach {{host}}.",
          "uploadIncomplete": "{{name}} didn't finish uploading. {{reason}}",
@@ -184703,7 +184833,7 @@ index 80b342d57f2af734f7cdb5cd184c4021040f8237..1ef611d661bc8440204bfa53ae25bd09
        },
        "tool": {
          "exitCode": "exit {{value0}}",
-@@ -24023,8 +24048,8 @@
+@@ -24394,8 +24419,8 @@
            "subtitle": "This terminal is not running a recognized coding agent."
          },
          "empty": {
@@ -184714,12 +184844,12 @@ index 80b342d57f2af734f7cdb5cd184c4021040f8237..1ef611d661bc8440204bfa53ae25bd09
          }
        },
        "stop": "Stop the agent",
-@@ -25543,7 +25568,17 @@
-         "updateHostToSwitchAgents": "Switching needs a newer version on {{host}}",
-         "hostOff": "{{host}} can't switch agents yet",
-         "serverOff": "This server can't switch agents yet",
--        "hostUnreachable": "Can't reach {{host}}, so agents can't be switched right now"
-+        "hostUnreachable": "Can't reach {{host}}, so agents can't be switched right now",
+@@ -25960,7 +25985,17 @@
+         "hostUnreachable": "Can't reach {{host}}, so agents can't be switched right now",
+         "clearUnconfirmed": "Orca couldn't confirm the pending agent switch was cleared. Check the chat.",
+         "clearFailed": "The pending agent switch wasn't cleared.",
+-        "saveFailed": "Couldn't save the agent switch. Try again."
++        "saveFailed": "Couldn't save the agent switch. Try again.",
 +        "localModels": "Local models",
 +        "visibility": "Model visibility",
 +        "visibleProviders": "Visible agents",
@@ -184733,7 +184863,7 @@ index 80b342d57f2af734f7cdb5cd184c4021040f8237..1ef611d661bc8440204bfa53ae25bd09
        },
        "sharedHeld": {
          "waiting": "Waiting for {{owner}}’s computer",
-@@ -31477,6 +31512,7 @@
+@@ -32157,6 +32192,7 @@
        "previousPicture": "Previous picture",
        "nextPicture": "Next picture",
        "pictureMascot": "Mascot {{n}} of {{total}}",
@@ -184741,7 +184871,7 @@ index 80b342d57f2af734f7cdb5cd184c4021040f8237..1ef611d661bc8440204bfa53ae25bd09
        "pictureUpload": "Your image",
        "pictureColor": "Background color",
        "pictureColorCustom": "Custom color",
-@@ -31595,16 +31631,12 @@
+@@ -32276,16 +32312,12 @@
        "scrollRight": "Scroll right · {{amount}} hidden",
        "title": "Bots",
        "newBot": "New bot",
@@ -184760,11 +184890,11 @@ index 80b342d57f2af734f7cdb5cd184c4021040f8237..1ef611d661bc8440204bfa53ae25bd09
      "errors": {
        "nameTaken": "Another bot already has that name.",
 diff --git a/src/renderer/src/i18n/locales/es.json b/src/renderer/src/i18n/locales/es.json
-index 8337192ec017306e7f7cea5a8b080cdbf271c6fb..3a79bb005933e59c9a4a6727a75311e9c68609d6 100644
+index b4905511cb0c7597dfed0b92e02eff5bcbee9b41..4b48d2760ad35c03a632450c8989173c548a6e11 100644
 --- a/src/renderer/src/i18n/locales/es.json
 +++ b/src/renderer/src/i18n/locales/es.json
-@@ -22913,8 +22913,7 @@
-           "subtitle": "Este terminal no está ejecutando un agente de código reconocido."
+@@ -23186,8 +23186,7 @@
+           "subtitle": "Este terminal no está ejecutando un agente de programación reconocido."
          },
          "empty": {
 -          "title": "Iniciar un chat con {{value0}}",
@@ -184773,7 +184903,7 @@ index 8337192ec017306e7f7cea5a8b080cdbf271c6fb..3a79bb005933e59c9a4a6727a75311e9
          }
        },
        "stop": "Detener el agente",
-@@ -33677,16 +33676,12 @@
+@@ -34591,16 +34590,12 @@
        "scrollRight": "Desplazar a la derecha · {{amount}} ocultos",
        "title": "Bots",
        "newBot": "Nuevo bot",
@@ -184792,10 +184922,10 @@ index 8337192ec017306e7f7cea5a8b080cdbf271c6fb..3a79bb005933e59c9a4a6727a75311e9
      "errors": {
        "nameTaken": "Otro bot ya tiene ese nombre.",
 diff --git a/src/renderer/src/i18n/locales/fr.json b/src/renderer/src/i18n/locales/fr.json
-index c824a13f314ce3337097f88f875131ae369bdf8d..d070f02e6f7cbf14b7e032c2af17c1b70e40e89a 100644
+index 7e0c07bab72cf81fca83e94c7ad6b62985bd52d3..f7cd954f0269cd36c9fdd9846cc01f59bdc68223 100644
 --- a/src/renderer/src/i18n/locales/fr.json
 +++ b/src/renderer/src/i18n/locales/fr.json
-@@ -23569,8 +23569,7 @@
+@@ -23971,8 +23971,7 @@
            "subtitle": "Ce terminal n'exécute aucun agent de code reconnu."
          },
          "empty": {
@@ -184805,7 +184935,7 @@ index c824a13f314ce3337097f88f875131ae369bdf8d..d070f02e6f7cbf14b7e032c2af17c1b7
          }
        },
        "stop": "Arrêter l'agent",
-@@ -33444,16 +33443,12 @@
+@@ -34353,16 +34352,12 @@
        "scrollRight": "Défiler vers la droite · {{amount}} masqués",
        "title": "Bots",
        "newBot": "Nouveau bot",
@@ -184824,10 +184954,10 @@ index c824a13f314ce3337097f88f875131ae369bdf8d..d070f02e6f7cbf14b7e032c2af17c1b7
      "errors": {
        "nameTaken": "Un autre bot porte déjà ce nom.",
 diff --git a/src/renderer/src/i18n/locales/ja.json b/src/renderer/src/i18n/locales/ja.json
-index 655718d59441456e5f5f8ffc26bfd79616dba35e..7b3d6005b27e7289f426cedef03bca279c80e2db 100644
+index 1400f06dffb157de120696453543ef383298bbec..c9494c040ff8db4f341870317c665acf1790354d 100644
 --- a/src/renderer/src/i18n/locales/ja.json
 +++ b/src/renderer/src/i18n/locales/ja.json
-@@ -22639,8 +22639,7 @@
+@@ -22928,8 +22928,7 @@
            "subtitle": "このターミナルは認識されたコーディング Agent を実行していません。"
          },
          "empty": {
@@ -184837,7 +184967,7 @@ index 655718d59441456e5f5f8ffc26bfd79616dba35e..7b3d6005b27e7289f426cedef03bca27
          }
        },
        "stop": "Agent を停止",
-@@ -33114,16 +33113,12 @@
+@@ -33993,16 +33992,12 @@
        "scrollRight": "右にスクロール · 非表示 {{amount}} 件",
        "title": "Bots",
        "newBot": "新規ボット",
@@ -184856,7 +184986,7 @@ index 655718d59441456e5f5f8ffc26bfd79616dba35e..7b3d6005b27e7289f426cedef03bca27
      "errors": {
        "nameTaken": "その名前はすでに別のボットが使っています。",
 diff --git a/src/renderer/src/i18n/locales/ko.json b/src/renderer/src/i18n/locales/ko.json
-index c2788481c49b4d6dd919b61a2f6a2912c70dcf14..1eb1223f566550f76112cbb85e22dfab640b9c87 100644
+index 1f473e87b9975188b0c10c7654f3582d3cb75e74..c686b111e66c4897d8a2b9ba4f150f631f6a012a 100644
 --- a/src/renderer/src/i18n/locales/ko.json
 +++ b/src/renderer/src/i18n/locales/ko.json
 @@ -1,4 +1,10 @@
@@ -184870,7 +185000,7 @@ index c2788481c49b4d6dd919b61a2f6a2912c70dcf14..1eb1223f566550f76112cbb85e22dfab
    "agentLaunch": {
      "connectSsh": "이 워크스페이스의 SSH 호스트에 연결한 후 다시 시도하세요.",
      "sshUnavailable": "이 SSH 호스트에서는 터미널 실행을 사용할 수 없습니다. 워크스페이스에서 터미널을 열고 에이전트를 시작하세요.",
-@@ -1403,6 +1409,11 @@
+@@ -1591,6 +1597,11 @@
        "askAgentSwitchDescription": "홈 채팅에서 에이전트를 전환하면 봇의 기본 에이전트도 변경됩니다."
      },
      "windowMaterial": {
@@ -184882,10 +185012,10 @@ index c2788481c49b4d6dd919b61a2f6a2912c70dcf14..1eb1223f566550f76112cbb85e22dfab
        "description": "반투명 터미널 뒤에 보이는 것을 정합니다. 다시 시작해야 합니다.",
        "off": "불투명",
        "translucent": "반투명",
-@@ -2402,6 +2413,15 @@
-     "openIn": {
-       "labelRequired": "이 앱을 저장하려면 메뉴 레이블을 입력하세요.",
-       "commandRequired": "이 앱을 저장하려면 터미널 명령을 입력하세요."
+@@ -2656,6 +2667,15 @@
+       "newChatsStartIn": "새 채팅 시작 위치",
+       "newChatsStartInDescription": "마지막 워크스페이스는 이전 위치에서 엽니다. 새 워크스페이스는 항상 자체 사본으로 시작합니다.",
+       "lastWorkspace": "마지막 워크스페이스"
 +    },
 +    "welcomeWallpaper": {
 +      "title": "창 배경 이미지",
@@ -184898,16 +185028,16 @@ index c2788481c49b4d6dd919b61a2f6a2912c70dcf14..1eb1223f566550f76112cbb85e22dfab
      }
    },
    "menu": {
-@@ -6734,7 +6754,7 @@
+@@ -6986,7 +7006,7 @@
            },
            "usageUnitLabel": {
              "used": "사용",
 -            "remaining": "남음"
 +            "remaining": "잔여량"
            },
-           "UsagePercentageDisplayChangeNotice": {
-             "title": "사용량이 이제 사용된 %로 표시됩니다",
-@@ -22447,7 +22467,8 @@
+           "UsageRosterPanel": {
+             "wslUsageNotShown": "WSL 사용량은 아직 표시되지 않습니다",
+@@ -22734,7 +22754,8 @@
          "uploadNotSent": "보내지 않음: {{host}}에 연결할 수 없습니다.",
          "uploadHostUnreachable": "{{host}}에 연결할 수 없습니다.",
          "uploadIncomplete": "{{name}} 업로드를 완료하지 못했습니다. {{reason}}",
@@ -184917,7 +185047,7 @@ index c2788481c49b4d6dd919b61a2f6a2912c70dcf14..1eb1223f566550f76112cbb85e22dfab
        },
        "tool": {
          "result": "결과",
-@@ -22639,8 +22660,8 @@
+@@ -22930,8 +22951,8 @@
            "subtitle": "이 터미널은 인식된 코딩 에이전트를 실행하고 있지 않습니다."
          },
          "empty": {
@@ -184928,12 +185058,12 @@ index c2788481c49b4d6dd919b61a2f6a2912c70dcf14..1eb1223f566550f76112cbb85e22dfab
          }
        },
        "stop": "에이전트 중지",
-@@ -24338,7 +24359,17 @@
-         "updateHostToSwitchAgents": "전환하려면 {{host}}에 더 최신 버전이 필요합니다",
-         "hostOff": "{{host}}에서는 아직 에이전트를 전환할 수 없음",
-         "serverOff": "이 서버에서는 아직 에이전트를 전환할 수 없음",
--        "hostUnreachable": "{{host}}에 연결할 수 없어 지금은 에이전트를 전환할 수 없음"
-+        "hostUnreachable": "{{host}}에 연결할 수 없어 지금은 에이전트를 전환할 수 없음",
+@@ -24676,7 +24697,17 @@
+         "hostUnreachable": "{{host}}에 연결할 수 없어 지금은 에이전트를 전환할 수 없음",
+         "clearUnconfirmed": "Orca가 보류 중인 에이전트 전환이 지워졌는지 확인하지 못했습니다. 채팅을 확인하세요.",
+         "clearFailed": "보류 중인 에이전트 전환을 지우지 못했습니다.",
+-        "saveFailed": "에이전트 전환을 저장하지 못했습니다. 다시 시도하세요."
++        "saveFailed": "에이전트 전환을 저장하지 못했습니다. 다시 시도하세요.",
 +        "localModels": "로컬 모델",
 +        "visibility": "모델 표시 설정",
 +        "visibleProviders": "표시할 에이전트",
@@ -184947,7 +185077,7 @@ index c2788481c49b4d6dd919b61a2f6a2912c70dcf14..1eb1223f566550f76112cbb85e22dfab
        },
        "attachment": {
          "preview": "첨부 파일 미리보기"
-@@ -32204,6 +32235,7 @@
+@@ -33094,6 +33125,7 @@
        "previousPicture": "이전 사진",
        "nextPicture": "다음 사진",
        "pictureMascot": "마스코트 {{total}}개 중 {{n}}",
@@ -184955,7 +185085,7 @@ index c2788481c49b4d6dd919b61a2f6a2912c70dcf14..1eb1223f566550f76112cbb85e22dfab
        "pictureUpload": "내 이미지",
        "validation": {
          "addName": "이름을 입력하세요",
-@@ -33054,16 +33086,12 @@
+@@ -33952,16 +33984,12 @@
        "scrollRight": "오른쪽으로 스크롤 · 숨겨진 봇 {{amount}}개",
        "title": "Bots",
        "newBot": "새 봇",
@@ -184974,10 +185104,10 @@ index c2788481c49b4d6dd919b61a2f6a2912c70dcf14..1eb1223f566550f76112cbb85e22dfab
      "errors": {
        "nameTaken": "다른 봇이 이미 그 이름을 사용하고 있습니다.",
 diff --git a/src/renderer/src/i18n/locales/pt.json b/src/renderer/src/i18n/locales/pt.json
-index 1de65137ab935e2240367c682f2f0e5fd5b40456..5304688d000e44355f2780bc4119e0e2106cd16f 100644
+index ca4f3666e8674a2e8b9a5183cee4ca1f14d34725..16c866ab62b4b247321a25893bd1158f66feeac7 100644
 --- a/src/renderer/src/i18n/locales/pt.json
 +++ b/src/renderer/src/i18n/locales/pt.json
-@@ -24891,8 +24891,7 @@
+@@ -25373,8 +25373,7 @@
            "subtitle": "Este terminal não está executando um agente de código reconhecido."
          },
          "empty": {
@@ -184987,8 +185117,8 @@ index 1de65137ab935e2240367c682f2f0e5fd5b40456..5304688d000e44355f2780bc4119e0e2
          }
        },
        "stop": "Parar o agente",
-@@ -34055,16 +34054,12 @@
-       "scrollRight": "Rolar para a direita · {{amount}} ocultos",
+@@ -34979,16 +34978,12 @@
+       "scrollRight": "Rolar para a direita · Ocultos: {{amount}}",
        "title": "Bots",
        "newBot": "Novo bot",
 -      "emptyCardTitle": "Seu colega de equipe de IA",
@@ -185006,10 +185136,10 @@ index 1de65137ab935e2240367c682f2f0e5fd5b40456..5304688d000e44355f2780bc4119e0e2
      "settingsView": {
        "project": "Projeto",
 diff --git a/src/renderer/src/i18n/locales/ru.json b/src/renderer/src/i18n/locales/ru.json
-index 632a8eb41b0ce90c246e544c8eb082811b90bf4e..679c699c12209cab2c0e4b6c4aa6208d32183025 100644
+index 5f44194328408bf895127cadfeb6209102359382..73ed24e943e2b4479290b25f43f70c838a220dcd 100644
 --- a/src/renderer/src/i18n/locales/ru.json
 +++ b/src/renderer/src/i18n/locales/ru.json
-@@ -24859,8 +24859,7 @@
+@@ -25228,8 +25228,7 @@
            "subtitle": "В этом терминале не запущен известный Orca агент для работы с кодом."
          },
          "empty": {
@@ -185019,7 +185149,7 @@ index 632a8eb41b0ce90c246e544c8eb082811b90bf4e..679c699c12209cab2c0e4b6c4aa6208d
          }
        },
        "stop": "Остановить агента",
-@@ -34302,16 +34301,12 @@
+@@ -35010,16 +35009,12 @@
        "scrollRight": "Прокрутить вправо · скрыто: {{amount}}",
        "title": "Bots",
        "newBot": "Новый бот",
@@ -185038,10 +185168,10 @@ index 632a8eb41b0ce90c246e544c8eb082811b90bf4e..679c699c12209cab2c0e4b6c4aa6208d
      "slack": {
        "setup": {
 diff --git a/src/renderer/src/i18n/locales/tr.json b/src/renderer/src/i18n/locales/tr.json
-index 5395f4911cd54e11102d84a60bfecddfcc39fa18..abe75f8c9c7c568e38a6a9bcc606234a834670af 100644
+index 3323ecc7a4756166eb5e1aff16db31208a38af74..428bc6141a1e88b5613beeab7666a4c5fb9e98a0 100644
 --- a/src/renderer/src/i18n/locales/tr.json
 +++ b/src/renderer/src/i18n/locales/tr.json
-@@ -23898,8 +23898,7 @@
+@@ -24379,8 +24379,7 @@
            "subtitle": "Bu terminalde tanınan bir kodlama ajanı çalışmıyor."
          },
          "empty": {
@@ -185051,7 +185181,7 @@ index 5395f4911cd54e11102d84a60bfecddfcc39fa18..abe75f8c9c7c568e38a6a9bcc606234a
          }
        },
        "stop": "Ajanı durdur",
-@@ -32805,16 +32804,12 @@
+@@ -33657,16 +33656,12 @@
        "scrollRight": "Sağa kaydır · {{amount}} gizli",
        "title": "Bots",
        "newBot": "Yeni bot",
@@ -185070,10 +185200,10 @@ index 5395f4911cd54e11102d84a60bfecddfcc39fa18..abe75f8c9c7c568e38a6a9bcc606234a
      "settingsView": {
        "project": "Proje",
 diff --git a/src/renderer/src/i18n/locales/zh-Hant.json b/src/renderer/src/i18n/locales/zh-Hant.json
-index 18a4b342128b265cd8a9af002e3e95c2364b6cfa..5c99666abaa510db7d77fd09dba5d03516c29d3d 100644
+index bce9ae7b0ba3d07f76a6af620178451d212e7458..1831a6b721fc081d35eceb99e754c8a719eb96d5 100644
 --- a/src/renderer/src/i18n/locales/zh-Hant.json
 +++ b/src/renderer/src/i18n/locales/zh-Hant.json
-@@ -23995,8 +23995,7 @@
+@@ -24378,8 +24378,7 @@
            "subtitle": "此終端機未執行可辨識的程式設計代理程式。"
          },
          "empty": {
@@ -185083,7 +185213,7 @@ index 18a4b342128b265cd8a9af002e3e95c2364b6cfa..5c99666abaa510db7d77fd09dba5d035
          }
        },
        "stop": "停止代理程式",
-@@ -33065,16 +33064,12 @@
+@@ -33736,16 +33735,12 @@
        "scrollRight": "向右捲動 · 隱藏 {{amount}} 個",
        "title": "Bots",
        "newBot": "新 bot",
@@ -185102,10 +185232,10 @@ index 18a4b342128b265cd8a9af002e3e95c2364b6cfa..5c99666abaa510db7d77fd09dba5d035
      "errors": {
        "nameTaken": "已有其他 bot 使用該名稱。",
 diff --git a/src/renderer/src/i18n/locales/zh.json b/src/renderer/src/i18n/locales/zh.json
-index c69d90c05029e75d5e5e3780f53f53663de0bb80..dc55a0be7b18ccc1717642caf0013de7543c512d 100644
+index fef6382f5cf132cbb92d30a16166c26ee55df83d..93e4fd7c877586a6449c435c6d7539e8517d9332 100644
 --- a/src/renderer/src/i18n/locales/zh.json
 +++ b/src/renderer/src/i18n/locales/zh.json
-@@ -22628,8 +22628,7 @@
+@@ -22810,8 +22810,7 @@
            "subtitle": "此终端未运行可识别的编码智能体"
          },
          "empty": {
@@ -185115,7 +185245,7 @@ index c69d90c05029e75d5e5e3780f53f53663de0bb80..dc55a0be7b18ccc1717642caf0013de7
          }
        },
        "stop": "停止智能体",
-@@ -34210,16 +34209,12 @@
+@@ -34898,16 +34897,12 @@
        "scrollRight": "向右滚动 · 隐藏 {{amount}} 个",
        "title": "Bots",
        "newBot": "新建 bot",
@@ -185243,10 +185373,10 @@ index ab71a19d3844b4b5131842ff20090b0ce78802dc..89c06a641781ce6976de404160166f4b
        <img
          src={preset.iconUrl}
 diff --git a/src/renderer/src/web/main.tsx b/src/renderer/src/web/main.tsx
-index de4fe8cb05d35dcc49faff4d6cba21d15e5339ee..eb5b28d21f3a4f9bace9f4fcfabdbb5454e79aad 100644
+index 724d51a2a8f92fed954e7ad3ad4b6f2145f3ba7c..b7d786054ba9bcd5e115610fb4c7d235ef1f846c 100644
 --- a/src/renderer/src/web/main.tsx
 +++ b/src/renderer/src/web/main.tsx
-@@ -25,7 +25,9 @@ import { useTranslate } from '@/i18n/use-translate'
+@@ -28,7 +28,9 @@ import { useTranslate } from '@/i18n/use-translate'
  import { installOsFileDropCancellationGuard } from '../lib/files/drop/os-file-drop-cancellation-guard'
  import { installBodyOverlayAttributes } from '../lib/overlay-interaction/body-overlay-attributes'
  import { installAppKeyboardRouter } from '../lib/keyboard/app-keyboard-router'
@@ -185270,7 +185400,7 @@ index 397d12f2c56869a000cf3e4971da7a6445b1e42a..0d996b8df8cd23498f3f93629e8504d1
    </head>
    <body>
 diff --git a/src/shared/agent-usage/display/usage-percentage-display.ts b/src/shared/agent-usage/display/usage-percentage-display.ts
-index 41b01fb5ffa04e989bfad6f708799b6d3173f304..c542f47d4f0e0f26152699356a7d025d2c66f761 100644
+index 4a56dfac8004a8057d60de03cee1a7d0ae8d3f63..2a6d105850b3134613dc8645317dd8d5b062c775 100644
 --- a/src/shared/agent-usage/display/usage-percentage-display.ts
 +++ b/src/shared/agent-usage/display/usage-percentage-display.ts
 @@ -1,7 +1,6 @@
@@ -186842,10 +186972,10 @@ literal 0
 HcmV?d00001
 
 diff --git a/src/shared/orca-profiles/constants.ts b/src/shared/orca-profiles/constants.ts
-index bc22bb0d1f89f6b1b621a0187f93d5e0ca838b59..ac82643c0ed58af98ce3edd3a43a14d1e6857d38 100644
+index 295e4531d781dbaf880dfd415b2f7b3e9d6792e8..a306e4838b852771eff1f5547afa6652126a20f6 100644
 --- a/src/shared/orca-profiles/constants.ts
 +++ b/src/shared/orca-profiles/constants.ts
-@@ -188,6 +188,7 @@ export function getDefaultUIState(): PersistedUIState {
+@@ -189,6 +189,7 @@ export function getDefaultUIState(): PersistedUIState {
      statusBarItems: [...DEFAULT_STATUS_BAR_ITEMS],
      statusBarVisible: true,
      usagePercentageDisplay: DEFAULT_USAGE_PERCENTAGE_DISPLAY,
@@ -186854,10 +186984,10 @@ index bc22bb0d1f89f6b1b621a0187f93d5e0ca838b59..ac82643c0ed58af98ce3edd3a43a14d1
      statusBarUsageFormat: { ...DEFAULT_STATUS_BAR_USAGE_FORMAT },
      dismissedUpdateVersion: null,
 diff --git a/src/shared/orca-profiles/persisted-ui-state-types.ts b/src/shared/orca-profiles/persisted-ui-state-types.ts
-index b2be49da6524fac642e89d83619c05803cff4d69..80bca53d5e42cc25b148e8f11a90227e759bcab6 100644
+index 1af9aaf26ce6137b3bebb8a74076209e1ee0312b..e642ab831eca312fa3a1332f93b155eaa14bfaf5 100644
 --- a/src/shared/orca-profiles/persisted-ui-state-types.ts
 +++ b/src/shared/orca-profiles/persisted-ui-state-types.ts
-@@ -183,6 +183,7 @@ export type PersistedUIState = {
+@@ -193,6 +193,7 @@ export type PersistedUIState = {
    _antigravityStatusBarDefaultAdded?: boolean
    /** One-shot migration flag for restoring the default-on Antigravity status item after PR #50137 removed it. */
    _antigravityStatusBarDefaultRestored?: boolean
@@ -186878,7 +187008,7 @@ index 4d31078c11bede25bbcd91fd472b959e1abfe63c..c7b969b911e6669141a4aab57c3bef6d
    _cursorStatusBarDefaultAdded: OptionalBoolean,
    _copilotStatusBarDefaultAdded: OptionalBoolean,
 diff --git a/src/shared/settings/default-global-settings.ts b/src/shared/settings/default-global-settings.ts
-index 66cf251e300ea2306a78fad91dbfe88c28252cfa..f5b821315dcc4648ce7477bd9fd2640f70f94c5e 100644
+index a0e4087e56c8d3ebdc60e7a278adba7585a320f4..132762697be7e5140e441a1c20f6400470908e5b 100644
 --- a/src/shared/settings/default-global-settings.ts
 +++ b/src/shared/settings/default-global-settings.ts
 @@ -5,6 +5,10 @@ import { getDefaultNativeChatSettings } from './default-native-chat-settings'
@@ -186943,11 +187073,11 @@ index 32e6fba59636ab5caa44d58c2fdb9f5180029c61..13ef8cd03c0e3ea232d7618145873072
 +export const DEFAULT_TERMINAL_THEME_LIGHT = 'Orca White'
  export const TERMINAL_THEME_NAME_MAX_LENGTH = 256
 diff --git a/src/shared/wsl-move/wsl-move-ui-dispositions.ts b/src/shared/wsl-move/wsl-move-ui-dispositions.ts
-index ae4ec56d6df96a9ddcd82c7eef04bea523321612..5342292e83c12e1d8e05a15cd92ce3f87cfe5868 100644
+index bd61b08b394f889c63585594416321bf3d675e96..72fbcaa2e2f49c247bcd327ffc723681a8952385 100644
 --- a/src/shared/wsl-move/wsl-move-ui-dispositions.ts
 +++ b/src/shared/wsl-move/wsl-move-ui-dispositions.ts
 @@ -219,6 +219,7 @@ export const UI_STATE_GLOBAL_FIELDS = [
-   'osc52ClipboardDefaultOnNoticePending',
+   '_agentsReadFilterDefaultedToUnread',
    '_antigravityStatusBarDefaultAdded',
    '_antigravityStatusBarDefaultRestored',
 +  '_orcaRemainingUsageDefaultApplied',
