@@ -1,6 +1,6 @@
 # ORCA-Minimal for Mac
 
-[Orca v1.4.323](https://github.com/stablyai/orca/tree/d0ea8932dcc60124d16507afa9c7b3b31a541d27)에 적용하는 macOS용 소스 패치입니다. [공통 UI 패치](https://github.com/iismn/ORCA-Minimal/tree/8e54861d33caa96510c93211e090c9e537c44bf6)를 바탕으로 맥 창과 채팅 모델 선택기를 다듬었습니다.
+[Orca v1.4.328](https://github.com/stablyai/orca/tree/4f816346f01766765b7f5898dac160e3fed0160a)에 적용하는 macOS용 소스 패치입니다. Mac 브랜치 하나로 Minimal 화면과 새 아이콘을 적용할 수 있습니다.
 
 ## 모델 선택기
 
@@ -14,23 +14,28 @@
 - 검색, 봇, 프로젝트 행과 왼쪽 아이콘의 간격을 맞췄습니다. 프로젝트 이름은 폴더에서 이어지는 선으로 구분합니다.
 - 상태 표시줄에 Antigravity를 포함한 제공자의 남은 할당량을 백분율로 표시합니다. 여유가 많으면 초록색, 적으면 주황색과 빨간색으로 표시합니다.
 
-macOS 창 제목에는 Orca-minimal이 표시됩니다. 직각 패널, 어두운 배경의 밝은 글자, 창 배경과 봇 아바타를 적용했습니다. 글꼴 라이선스는 패치 안의 `src/renderer/src/app-shell/appearance/fonts/`에 있습니다.
+창 제목은 Orca-minimal로 표시됩니다. 앱, 메뉴 막대와 모바일에 같은 점눈 범고래 아이콘을 사용합니다. 글꼴 라이선스는 패치 안의 `src/renderer/src/app-shell/appearance/fonts/`에 있습니다.
 
 ## 적용과 실행
 
-Node.js 24와 pnpm 12.18.0을 사용합니다. 새 폴더에서 다음 명령을 실행하세요. Mac 패치에는 공통 UI가 포함되어 있으므로 다른 브랜치의 패치를 먼저 적용할 필요가 없습니다.
+Node.js 24와 pnpm 12.18.0을 사용합니다. 새 폴더에서 다음 명령을 실행하세요.
 
 ```sh
-git clone --depth 1 --branch v1.4.323 https://github.com/stablyai/orca.git orca
+git clone --depth 1 --branch v1.4.328 https://github.com/stablyai/orca.git orca
 git clone --depth 1 --branch Mac https://github.com/iismn/ORCA-Minimal.git orca-mac
 cd orca
 git apply --check ../orca-mac/orca-custom.patch
 git apply ../orca-mac/orca-custom.patch
 pnpm install --frozen-lockfile
+(cd mobile && pnpm install --frozen-lockfile)
 pnpm dev
 ```
 
-macOS 패키지는 [원본 빌드 안내](https://github.com/stablyai/orca/blob/v1.4.323/.github/CONTRIBUTING.md)를 참고해 `pnpm run build:mac`으로 빌드할 수 있습니다. 배포용 앱 이름, 번들 ID와 코드 서명은 별도의 패키징 설정입니다.
+macOS 패키지는 [원본 빌드 안내](https://github.com/stablyai/orca/blob/v1.4.328/.github/CONTRIBUTING.md)를 참고해 `pnpm run build:mac`으로 빌드할 수 있습니다. 배포용 앱 이름, 번들 ID와 코드 서명은 별도의 패키징 설정입니다.
+
+## 업데이트
+
+공식 버전 알림과 릴리스 노트는 유지됩니다. 공식 패키지로 덮어쓰지 않도록 다운로드와 자동 설치를 막고 Mac 패치 링크를 표시합니다. 다음 버전은 이 브랜치의 대상 버전을 확인한 뒤 해당 소스에 패치를 적용하고 빌드하세요.
 
 ## 모바일에서 Pi 대화 이어가기
 
